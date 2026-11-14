@@ -7,33 +7,57 @@ const TRAME_Exporteur = (function() {
     function htmlToMarkdown(htmlString) {
         if (!htmlString) return '';
 
-        // Pré-nettoyage des retours HTML et espaces insécables
         let propre = htmlString
             .replace(/<br\s*\/?>/gi, ' ')
             .replace(/&nbsp;|\xa0/g, ' ')
             .replace(/\u200b/g, '');
 
         const parser = new DOMParser();
-        const doc = parser.parseFromString(`<div>${propre}</div>`, 'text/html');
-        const root = doc.body.firstElementChild;
+        const doc = parser.parseFromString(propre, 'text/html');
+        const root = doc.body;
 
-        // Suppression des balises d'interface et des conteneurs vides
+        // 1. Suppression des balises d'interface et conteneurs vides
         root.querySelectorAll('script, style, .card-start, .card-end, .page-break, .legal-notice, .page-number, .empty-line').forEach(el => el.remove());
 
-        // Normalisation stricte des listes sans interligne superflu
-        root.querySelectorAll('.pseudo-li').forEach(el => {
-            el.textContent = `\n- ${el.textContent.trim()}`;
+        // 2. Préservation du gras et de l'italique
+        root.querySelectorAll('strong, b').forEach(el => {
+            const txt = el.textContent.trim();
+            if (txt) el.replaceWith(doc.createTextNode(`**${txt}**`));
+            else el.remove();
         });
-        root.querySelectorAll('.pseudo-li-level2').forEach(el => {
-            el.textContent = `\n  - ${el.textContent.trim()}`;
+        root.querySelectorAll('em, i').forEach(el => {
+            const txt = el.textContent.trim();
+            if (txt) el.replaceWith(doc.createTextNode(`*${txt}*`));
+            else el.remove();
         });
 
-        // Conversion compacte des tableaux
-        root.querySelectorAll('table').forEach(table => {
+        // 3. Étiquettes du Bestiaire (Échelon / Dangerosité)
+        root.querySelectorAll('.tag-echelon, .tag-danger').forEach(el => {
+            el.textContent = ` [${el.textContent.trim()}]`;
+        });
+
+        // 4. Conversion des grilles CSS (*-grid et rangs-table) en tableaux Markdown
+        const gridItems = Array.from(root.querySelectorAll('.rule-item[class*="-grid"], .rule-item.rangs-table'));
+        let i = 0;
+        while (i < gridItems.length) {
+            const group = [gridItems[i]];
+            let next = gridItems[i].nextElementSibling;
+            while (next && (next.matches('.rule-item[class*="-grid"], .rule-item.rangs-table'))) {
+                group.push(next);
+                next = next.nextElementSibling;
+            }
+
             let mdTable = '\n\n';
-            const rows = Array.from(table.querySelectorAll('tr'));
-            rows.forEach((row, idx) => {
-                const cells = Array.from(row.querySelectorAll('th, td')).map(c => c.textContent.trim().replace(/\s+/g, ' ').replace(/\|/g, '\\|'));
+            group.forEach((row, idx) => {
+                let cells;
+                if (row.classList.contains('rangs-table')) {
+                    cells = Array.from(row.querySelectorAll('.rang-pair'))
+                        .map(p => p.textContent.trim().replace(/\s+/g, ' ').replace(/\|/g, '\\|'))
+                        .filter(Boolean);
+                } else {
+                    cells = Array.from(row.children)
+                        .map(c => c.textContent.trim().replace(/\s+/g, ' ').replace(/\|/g, '\\|'));
+                }
                 if (cells.length > 0) {
                     mdTable += `| ${cells.join(' | ')} |\n`;
                     if (idx === 0) {
@@ -42,30 +66,60 @@ const TRAME_Exporteur = (function() {
                 }
             });
             mdTable += '\n';
-            const textNode = doc.createTextNode(mdTable);
-            table.parentNode.replaceChild(textNode, table);
+
+            group[0].replaceWith(doc.createTextNode(mdTable));
+            for (let j = 1; j < group.length; j++) group[j].remove();
+            i += group.length;
+        }
+
+        // 5. Conversion des éventuelles balises <table> classiques
+        root.querySelectorAll('table').forEach(table => {
+            let mdTable = '\n\n';
+            const rows = Array.from(table.querySelectorAll('tr'));
+            rows.forEach((row, idx) => {
+                const cells = Array.from(row.querySelectorAll('th, td'))
+                    .map(c => c.textContent.trim().replace(/\s+/g, ' ').replace(/\|/g, '\\|'));
+                if (cells.length > 0) {
+                    mdTable += `| ${cells.join(' | ')} |\n`;
+                    if (idx === 0) {
+                        mdTable += `| ${cells.map(() => '---').join(' | ')} |\n`;
+                    }
+                }
+            });
+            mdTable += '\n';
+            table.replaceWith(doc.createTextNode(mdTable));
         });
 
-        // Conversion des titres
+        // 6. Normalisation des listes (pseudo-li et vraies balises li)
+        root.querySelectorAll('.pseudo-li').forEach(el => {
+            el.textContent = `\n- ${el.textContent.trim()}`;
+        });
+        root.querySelectorAll('.pseudo-li-level2').forEach(el => {
+            el.textContent = `\n  - ${el.textContent.trim()}`;
+        });
+        root.querySelectorAll('li').forEach(el => {
+            el.textContent = `\n- ${el.textContent.trim()}`;
+        });
+
+        // 7. Conversion des titres (en retirant le double gras superflu dans les titres)
         ['h6', 'h5', 'h4', 'h3', 'h2', 'h1'].forEach(tag => {
             const level = '#'.repeat(parseInt(tag[1]));
             root.querySelectorAll(tag).forEach(el => {
-                el.textContent = `\n\n${level} ${el.textContent.trim()}\n\n`;
+                const titre = el.textContent.trim().replace(/\*\*/g, '');
+                el.textContent = `\n\n${level} ${titre}\n\n`;
             });
         });
 
+        // 8. Espacement des paragraphes standards
+        root.querySelectorAll('p:not(.pseudo-li):not(.pseudo-li-level2)').forEach(el => {
+            el.textContent = `\n\n${el.textContent.trim()}\n\n`;
+        });
+
         let texte = root.textContent;
-
-        // 1. Uniformiser les espaces et tabulations horizontales sur chaque ligne
         texte = texte.replace(/[ \t]+/g, ' ');
-
-        // 2. Nettoyer les lignes qui ne contiennent que des espaces
         texte = texte.replace(/^[ \t]+$/gm, '');
-
-        // 3. Compacter les listes à puces (aucune ligne vide entre deux puces)
         texte = texte.replace(/\n\s*-\s+/g, '\n- ');
-
-        // 4. Réduire toute suite de 3 sauts de ligne (ou plus) à 2 maximum
+        texte = texte.replace(/\n\s{2,}-\s+/g, '\n  - ');
         texte = texte.replace(/\n{3,}/g, '\n\n');
 
         return texte.trim();
