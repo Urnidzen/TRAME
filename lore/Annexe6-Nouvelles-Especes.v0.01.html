@@ -3,12 +3,13 @@
     "id": "nouvelles-especes",
     "icon": "📖",
     "title": "Nouvelles Espèces",
-    "subtitle": "Archipel de la Matrice Précurseur",
+    "subtitle": "Archipel des Continents Brisés",
     "index": [
-        {"id": "section-especes-exotiques", "title": "1. Espèces Exotiques", "level": 1},
-        {"id": "section-silphes", "title": "Les Silphes", "level": 2},
-        {"id": "section-barytes", "title": "Les Barytes", "level": 2},
-        {"id": "section-nereides", "title": "Les Néréides", "level": 2},
+        {"id": "section-especes-jouables", "title": "1. Espèces Jouables", "level": 1},
+        {"id": "section-especes-communes", "title": "Espèces Communes", "level": 2},
+        {"id": "section-silphes", "title": "Les Silphes", "level": 3},
+        {"id": "section-barytes", "title": "Les Barytes", "level": 3},
+        {"id": "section-nereides", "title": "Les Néréides", "level": 3},
         {"id": "section-creation", "title": "2. Création de personnage", "level": 1},
         {"id": "section-espece", "title": "Étape 1 : Espèce", "level": 2}
     ]
@@ -18,7 +19,7 @@
 <style>
 .rule-item.especes-grid {
   display: grid;
-  grid-template-columns: 0.8fr 2fr 2fr 1.2fr;
+  grid-template-columns: 0.9fr 2fr 2fr 1.1fr;
   gap: 0.5rem 1.5rem;
   align-items: baseline;
   font-size: 0.95rem;
@@ -50,73 +51,108 @@
   text-align: left;
   padding-right: 0.5rem;
 }
+
+a.codex-link {
+  color: #7c2d12;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+a.codex-link:hover {
+  color: #9a3412;
+  text-decoration-style: solid;
+}
 </style>
 
 <!-- CONTENU HTML -->
 
-<h2 id="section-especes-exotiques" class="content-section">1. Espèces Exotiques — Archipel de la Matrice Précurseur</h2>
+<h2 id="section-especes-jouables" class="content-section">1. Espèces Jouables — Archipel des Continents Brisés</h2>
+
+<p><strong>Les peuples de l'Archipel des Continents Brisés :</strong> L'Archipel des Continents Brisés abrite l'ensemble des espèces déjà connues dans les contrées de l'Atlas : les espèces communes (<a href="Livret2-Creation.v0.75.html#section-humains" class="codex-link">Humains</a>, <a href="Livret2-Creation.v0.75.html#section-nains" class="codex-link">Nains</a>, <a href="Livret2-Creation.v0.75.html#section-elfes" class="codex-link">Elfes</a>, <a href="Livret2-Creation.v0.75.html#section-orques" class="codex-link">Orques</a>) ainsi que les espèces exotiques (<a href="Livret2-Creation.v0.75.html#section-pagures" class="codex-link">Pagures</a>, <a href="Livret2-Creation.v0.75.html#section-ogres-mages" class="codex-link">Ogres-Mages</a>, <a href="Livret2-Creation.v0.75.html#section-cordyciens" class="codex-link">Cordyciens</a>). À ce peuplement s'ajoutent <strong>trois nouvelles espèces jouables</strong> — les <strong>Silphes</strong>, les <strong>Barytes</strong> et les <strong>Néréides</strong> — qui comptent parmi les <strong>espèces communes</strong> de cet archipel-continent, mais demeurent <strong>quasi absentes</strong> des terres décrites dans l'Atlas.</p>
+
+<p>Cette quasi-absence s'explique par l'isolement extrême séparant les deux régions : la distance océanique est trop vaste pour être franchie sans cap ni destination connus, et la haute mer est infestée de prédateurs marins géants — tels que les <strong>Serpents de Mer Géants</strong> (trente à quarante mètres) qui éventrent les grands navires, les <strong>Méduses Géantes Luminescentes</strong> et les <strong>Grands Requins Blancs</strong>. De plus, la navigation devient périlleuse dès que l'on approche des eaux de l'archipel en raison des <strong>gravités variables</strong> générées par l'objet stellaire ou extra-planaire enfoui : les variations soudaines d'intensité et d'orientation de la pesanteur alourdissent brutalement les coques, soulèvent des masses d'eau ou dérèglent les courants et les vents, rendant toute traversée quasi impossible.</p>
+
+<h4>Catégorie Commune</h4>
+<p>Ces espèces constituent le socle des aventuriers et des peuples de l'Archipel des Continents Brisés. Elles sont courantes, bien intégrées dans la société locale et ne nécessitent aucune justification particulière.</p>
+
+<div class="card-start"></div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Silphes</strong> <em>(espèce commune native de l'archipel — <a href="#section-silphes" class="codex-link">voir la fiche détaillée ci-dessous</a>)</em>.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Barytes</strong> <em>(espèce commune native de l'archipel — <a href="#section-barytes" class="codex-link">voir la fiche détaillée ci-dessous</a>)</em>.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Néréides</strong> <em>(espèce commune native de l'archipel — <a href="#section-nereides" class="codex-link">voir la fiche détaillée ci-dessous</a>)</em>.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Humains</strong> <em>(espèce commune connue — <a href="Livret2-Creation.v0.75.html#section-humains" class="codex-link">voir les détails dans le Livret 2</a>)</em>.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Nains</strong> <em>(espèce commune connue — <a href="Livret2-Creation.v0.75.html#section-nains" class="codex-link">voir les détails dans le Livret 2</a>)</em>.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Elfes</strong> <em>(espèce commune connue — <a href="Livret2-Creation.v0.75.html#section-elfes" class="codex-link">voir les détails dans le Livret 2</a>)</em>.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Orques</strong> <em>(espèce commune connue — <a href="Livret2-Creation.v0.75.html#section-orques" class="codex-link">voir les détails dans le Livret 2</a>)</em>.</p>
+</div>
+<div class="card-end"></div>
 
 <h4>Catégorie Exotique</h4>
 <p>Ces espèces sont extrêmement rares, souvent considérées comme mythiques ou originaires de contrées lointaines et dangereuses. Elles sont mécaniquement plus puissantes et déséquilibrées par rapport aux races communes.</p>
 
 <div class="card-start"></div>
 <div class="rule-item">
-    <p class="pseudo-li">Pagures.</p>
+    <p class="pseudo-li"><strong>Pagures</strong> <em>(<a href="Livret2-Creation.v0.75.html#section-pagures" class="codex-link">voir les détails dans le Livret 2</a>)</em>.</p>
 </div>
 <div class="rule-item">
-    <p class="pseudo-li">Ogres-Mages.</p>
+    <p class="pseudo-li"><strong>Ogres-Mages</strong> <em>(<a href="Livret2-Creation.v0.75.html#section-ogres-mages" class="codex-link">voir les détails dans le Livret 2</a>)</em>.</p>
 </div>
 <div class="rule-item">
-    <p class="pseudo-li">Silphes.</p>
-</div>
-<div class="rule-item">
-    <p class="pseudo-li">Barytes.</p>
-</div>
-<div class="rule-item">
-    <p class="pseudo-li">Néréides.</p>
-</div>
-<div class="rule-item">
-    <p class="pseudo-li">Cordyciens.</p>
+    <p class="pseudo-li"><strong>Cordyciens</strong> <em>(<a href="Livret2-Creation.v0.75.html#section-cordyciens" class="codex-link">voir les détails dans le Livret 2</a>)</em>.</p>
 </div>
 <div class="card-end"></div>
 
 <p>Jouer une espèce exotique demande un véritable effort de roleplay : le joueur et le Maître du Jeu doivent collaborer pour créer un background riche, cohérent et crédible qui explique et justifie la présence de ce personnage au milieu des espèces communes. L’objectif est toujours d’enrichir l’histoire, l’immersion et la profondeur de la campagne. La motivation principale doit rester l’envie d’incarner cette étrangeté et cette rareté pour s’amuser à faire du roleplay, et non le simple désir de puissance. Le MJ peut refuser un choix d’espèce exotique si la motivation semble uniquement mécanique.</p>
 
-<p><strong>Les peuples de l'Archipel de la Matrice Précurseur :</strong> Parmi ces espèces exotiques, les <strong>Silphes</strong>, les <strong>Barytes</strong> et les <strong>Néréides</strong> forment un ensemble à part. Loin à l'ouest, par-delà les récifs de la Mer de Jade et l'Archipel des Tempêtes, s'étend un titanesque continent-archipel façonné par les anomalies gravitationnelles d'un fragment majeur de l'engin stellaire précurseur. Isolé par des océans infranchissables, cet archipel ignore tout des contrées de l'Atlas — tout comme Ardélie, Varethis et l'Enclave des Cinq Trônes ignorent son existence. Ces trois peuples autochtones sont donc <strong>quasi absents du monde connu</strong> : hormis l'hypothèse rarissime d'un naufragé ayant survécu à une dérive impossible, nul habitant de l'Atlas n'a jamais posé les yeux sur eux. Ils constituent en revanche les civilisations natives des trois strates verticales de ce continent-archipel pour toute aventure qui s'y déroule.</p>
-
 <div class="page-break"></div>
+
+<h3 id="section-especes-communes">Espèces Communes (Archipel des Continents Brisés)</h3>
 
     <h3 id="section-silphes">Les Silphes — L'Harmonie des Cimes</h3>
 
         <h4><strong>Physique</strong></h4>
-        <p>Branche cousine des Elfes ayant évolué sur les îles flottantes de la Strate Céleste, les Silphes conservent éternellement l'éclat de jeunes adultes à la silhouette élancée et harmonieuse. Leur peau douce est parsemée de taches de rousseur lumineuses et porte un parfum naturel où se mêlent la forêt chaude et les fleurs séchées. Leurs yeux aux iris éclatants — d'ambre, d'émeraude, de violet ou d'or pur — sont dotés d'une pupille à double amplitude, capable aussi bien de se dilater à l'extrême pour percer l'obscurité totale que de se rétracter en une fente fine pour supporter sans éblouissement la lumière crue des hautes altitudes. Leur très longue chevelure, descendant jusqu'aux genoux et maintenue en coiffures tressées complexes, arbore toujours des teintes claires. Toutefois, leur apparence se divise en deux lignées héréditaires distinctes selon la face des plateaux célestes qu'ils habitent : les <strong>Silphes des Cimes</strong>, établis sur la face supérieure baignée en permanence par le soleil au-dessus des nuages, arborent une peau d'un bronze profond et hâlé ainsi que des cheveux blond polaire, or pâle ou soleil clair ; les <strong>Silphes des Voûtes</strong>, vivant dans l'ombre quasi perpétuelle de la face inférieure soumise à une gravité inversée, possèdent une peau d'un blanc très pâle, presque laiteux, et une chevelure blanc nuage ou argent pur.</p>
+        <p>Branche cousine des Elfes ayant évolué sur les îles flottantes de la Strate Céleste, les Silphes conservent éternellement l'éclat de jeunes adultes au physique très attirant : une silhouette harmonieuse, svelte aux courbes généreuses. Leur peau douce exhale un parfum naturel attirant, façonné par leur milieu — mêlant l'air vif des hauteurs, les fleurs d'altitude et la sève résineuse chez les <strong>Silphes des Cimes</strong>, ou évoquant la pierre humide, la mousse d'ombre et les spores délicates chez les <strong>Silphes des Voûtes</strong>. Leurs yeux aux iris éclatants — d'ambre, d'émeraude, de violet ou d'or pur — sont dotés d'une pupille à double amplitude, capable aussi bien de se dilater à l'extrême pour voir dans le noir total que de se rétracter en une fente fine pour supporter sans éblouissement une lumière intense. Leur très longue chevelure, descendant jusqu'aux genoux et maintenue en coiffures tressées complexes, arbore toujours des teintes claires. Toutefois, leur apparence se divise en deux lignées distinctes selon la face des plateaux célestes qu'ils habitent : les <strong>Silphes des Cimes</strong>, établis sur la face supérieure exposée au soleil au-dessus des nuages, ont une peau très bronzée ainsi que des cheveux blond polaire, or pâle ou soleil clair ; les <strong>Silphes des Voûtes</strong>, vivant quasi toujours dans l'obscurité sur la face inférieure soumise à une gravité inversée, ont une peau très blanche et une chevelure blanc nuage ou argent pur.</p>
 
         <h4><strong>Vieillissement et reproduction</strong></h4>
-        <p>À l'image de leurs cousins terrestres, les Silphes ne meurent pas de vieillesse et gardent indéfiniment la vigueur de la jeunesse. Pourtant, dépasser les trois cent cinquante ans demeure exceptionnel : les chutes dans le vide, les tempêtes d'altitude et les affrontements aériens prélèvent un tribut constant sur leur peuple.<br>
-        Leur fécondité est faible et soumise à leur volonté consciente. Une Silphe ne peut concevoir que lorsqu'elle le décide activement, un don symbiotique qui permet à chaque clan d'ajuster strictement sa population aux ressources limitées et à la surface habitable de son île flottante. Chaque naissance est ainsi mûrement préparée et célébrée par l'ensemble du plateau.</p>
+        <p>À l'image de leurs cousins terrestres, les Silphes ne meurent pas de vieillesse et gardent indéfiniment la vigueur de la jeunesse. Pourtant, dépasser les trois cent cinquante ans reste rare : les chutes dans le vide, les tempêtes d'altitude, les affrontements et la traite prélèvent un tribut constant sur leur peuple.<br>
+        Leur fécondité est faible et soumise à leur volonté consciente : une Silphes ne peut concevoir que lorsqu'elle le décide activement. Si ce don permet à chaque clan d'ajuster strictement ses naissances aux ressources limitées et à la surface habitable de son île flottante, il condamne aussi leur peuple à un déclin démographique constant dès qu'il subit des pertes. Comme aucune Silphes réduite en esclavage n'accepte d'enfanter en captivité, chaque individu capturé par les trafiquants représente une perte irréversible pour sa lignée.</p>
 
     <div class="page-break"></div>
     <img src="silphe.png" alt="Illustration des Silphes TRAME" style="width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: block; margin-top: 2rem;">
     <div class="page-break"></div>
 
         <h4><strong>Relations avec les autres peuples</strong></h4>
-        <p>Dans les contrées connues de l'Atlas, l'existence même des Silphes est totalement ignorée : aucun érudit n'en a jamais consigné la trace et nul voyageur ne soupçonne leur présence au-delà des océans occidentaux, si bien qu'un éventuel naufragé serait pris pour un Elfe étrange aux mœurs incompréhensibles. Sur le continent-archipel de la Matrice Précurseur, en revanche, les Silphes entretiennent des rapports contrastés avec les peuples des strates inférieures. Lorsqu'ils descendent vers les forêts primaires de la Strate Médiane, ils reconnaissent immédiatement les enclaves d'<strong>Elfes</strong> comme des cousins de sang partageant la même langue, le <em>Shae'van</em>, bien que les Elfes terrestres les jugent imprudents face au vide et peinent à supporter le vertige des cimes. Avec les <strong>Barytes</strong> des cratères, les échanges demeurent distants et strictement utilitaires : les Silphes troquent des fibres légères, des plantes d'altitude et des repérages aériens contre des outils métalliques forgés, mais évitent de séjourner dans les zones de gravité élevée qui écrasent leurs membres graciles. Envers les cités <strong>Humaines</strong> expansionnistes et esclavagistes de la Strate Médiane, l'hostilité est ouverte et sanglante, alors que le troc avec les clans <strong>Orques</strong> des steppes s'avère direct et franc lorsque les courants rapprochent une île dérivante des plaines. Enfin, les Silphes des Voûtes maintiennent des contacts rares mais vitaux avec les <strong>Néréides</strong> des profondeurs, échangeant des matériaux des cimes contre des boutures d'<em>Éther-Basalte</em> indispensables à l'éclairage de leurs abris inversés.</p>
+        <p>Dans les contrées connues de l'Atlas, l'existence même des Silphes est totalement ignorée : aucun érudit n'en a jamais consigné la trace et nul voyageur ne soupçonne leur présence au-delà des océans occidentaux, si bien qu'un éventuel naufragé serait pris pour un Elfe étrange aux mœurs incompréhensibles. Sur l'Archipel des Continents Brisés, en revanche, les Silphes entretiennent des rapports contrastés avec les peuples des strates inférieures. Lorsqu'ils descendent vers les forêts primaires de la Strate Médiane, ils reconnaissent immédiatement les enclaves d'<strong>Elfes</strong> comme des cousins de sang partageant la même langue, le <em>Shae'van</em>, bien que les Elfes terrestres les jugent imprudents face au vide et peinent à supporter le vertige des cimes. Avec les <strong>Barytes</strong> des cratères, les échanges demeurent distants et strictement utilitaires : les Silphes troquent des fibres légères, des plantes d'altitude et des repérages aériens contre des outils métalliques forgés, mais évitent de séjourner dans les zones de gravité élevée qui écrasent leurs membres. Envers les cités <strong>Humaines</strong> et les réseaux esclavagistes de la Strate Médiane, la vigilance est permanente et l'hostilité ouverte : convoités pour leur beauté éternelle et leurs facultés magiques, les Silphes savent que la captivité condamne les leurs à ne plus jamais enfanter et précipite le déclin de leurs clans, ce qui les pousse à abattre sans pitié tout trafiquant s'approchant des cimes. À l'inverse, le troc avec les clans <strong>Orques</strong> des steppes s'avère direct et franc lorsque les courants rapprochent une île dérivante des plaines. Enfin, les Silphes des Voûtes maintiennent des contacts rares mais vitaux avec les <strong>Néréides</strong> des profondeurs, échangeant des matériaux des cimes contre des boutures d'<em>Éther-Basalte</em> indispensables à l'éclairage de leurs abris inversés.</p>
 
         <h4><strong>Habitat et mode de vie</strong></h4>
         <p>Le mode de vie des Silphes épouse la dualité verticale des îles flottantes qui dérivent entre mille et cinq mille mètres d'altitude. Sur les plateaux à gravité faible, les <strong>Silphes des Cimes</strong> reçoivent pleinement la lumière du soleil et façonnent des <em>Hauts-Canopées</em> suspendus au cœur des arbres anciens. Frugivores, ils ne pratiquent ni labour ni élevage terrestre, mais apprivoisent les gigantesques <em>Raies-Nuages</em> dérivant dans les courants ascendants pour en faire des cargos vivants capables de transporter des charges lourdes entre les îles. À l'inverse, sur les plateaux soumis à une gravité inversée, les <strong>Silphes des Voûtes</strong> vivent la tête en bas sur la face inférieure rocheuse, privée d'astre solaire et d'arbres. Ils y creusent des abris protégés des bourrasques, cultivent des champignonnières adaptées à la pénombre et éclairent leurs galeries à la douce lueur bleutée de boutures d'<em>Éther-Basalte</em>, en observant un interdit absolu sur toute flamme libre qui déclencherait une prolifération végétale explosive et destructrice.</p>
 
         <h4><strong>Société et coutumes</strong></h4>
-        <p>La culture silphe repose sur une inflexion aérienne de la <em>Parole d'Harmonie</em>, le <em>Shae'van</em>, modulée pour porter dans le vent sans jamais couvrir le chant des courants. Des conseils d'Anciens aux cheveux blancs gouvernent chaque clan, scrutent les nuages et prédisent les <em>Saisons de Ponts</em> — lorsque deux îles dérivantes croisent leurs trajectoires à portée de saut — ainsi que les <em>Saisons d'Éclipses</em>, lorsqu'un plateau supérieur plonge les terres basses dans l'ombre. Lors des Saisons de Ponts, les clans pacifiques célèbrent la <em>Rencontre des Cimes</em> par des joutes aériennes ritualisées, des échanges de boutures et des unions destinées à briser l'isolement des plateaux, tandis que les Saisons d'Éclipses donnent lieu à un jeûne silencieux chez les Cimes et à des explorations nocturnes sur les corniches supérieures chez les Voûtes. Chaque lignée cultive par ailleurs ses propres rites : les <strong>Silphes des Cimes</strong> apprécient tout particulièrement les bains de soleil prolongés sur les hautes branches ou les roches chaudes, qu'ils pratiquent intégralement nus, sans la moindre gêne ni pudeur, savourant la chaleur directe sur leur peau bronzée avant de célébrer les <em>Veillées Lunaires</em> par des danses allégées par la magie. Les <strong>Silphes des Voûtes</strong>, quant à eux, se recueillent lors de la <em>Veillée d'Éther</em> autour des alcôves bioluminescentes et consacrent le passage à l'âge adulte par l'<em>Épreuve de la Bascule</em>, un saut rituel consistant à franchir en chute contrôlée la frontière invisible où la gravité s'inverse.</p>
+        <p>La culture des Silphes repose sur une inflexion aérienne de la <em>Parole d'Harmonie</em>, le <em>Shae'van</em>, modulée pour porter dans le vent sans jamais couvrir le chant des courants. Des conseils d'Anciens aux cheveux blancs gouvernent chaque clan, scrutent les nuages et prédisent les <em>Saisons de Ponts</em> — lorsque deux îles dérivantes croisent leurs trajectoires à portée de saut — ainsi que les <em>Saisons d'Éclipses</em>, lorsqu'un plateau supérieur plonge les terres basses dans l'ombre. Lors des Saisons de Ponts, les clans pacifiques célèbrent la <em>Rencontre des Cimes</em> par des joutes aériennes ritualisées, des échanges de boutures et des unions destinées à briser l'isolement des plateaux, tandis que les Saisons d'Éclipses donnent lieu à un jeûne silencieux chez les Cimes et à des explorations nocturnes sur les corniches supérieures chez les Voûtes. Chaque lignée cultive par ailleurs ses propres rites : les <strong>Silphes des Cimes</strong> apprécient tout particulièrement les bains de soleil prolongés sur les hautes branches ou les roches chaudes, qu'ils pratiquent intégralement nus, sans la moindre gêne ni pudeur, savourant la chaleur directe sur leur peau bronzée avant de célébrer les <em>Veillées Lunaires</em> par des danses allégées par la magie. Les <strong>Silphes des Voûtes</strong>, quant à eux, se recueillent lors de la <em>Veillée d'Éther</em> autour des alcôves bioluminescentes et consacrent le passage à l'âge adulte par l'<em>Épreuve de la Bascule</em>, un saut rituel consistant à franchir en chute contrôlée la frontière invisible où la gravité s'inverse.</p>
 
         <h4><strong>Rapport au combat</strong></h4>
-        <p>Les Silphes ont adapté l'art martial <em>Veyn-sul</em> au combat tridimensionnel et aux abords du vide. Ils privilégient les arcs longs, les javelines et les lances légères pour frapper depuis les hauteurs en gravité faible, chevauchant parfois des <em>Wyvernes des Courants</em> lors de raids éclair contre les îles inférieures. Au corps à corps comme à distance, ils canalisent leur magie gravitationnelle innée pour exécuter des bonds démesurés, amortir une chute vertigineuse ou projeter un adversaire déséquilibré par-dessus le rebord d'un plateau.</p>
+        <p>Les Silphes ont adapté l'art martial <em>Veyn-sul</em> au combat tridimensionnel et aux abords du vide. Ils privilégient les arcs longs, les javelines et les lances légères pour frapper depuis les hauteurs en gravité faible, chevauchant parfois des <em>Wyvernes</em> lors de raids éclair contre les îles inférieures. Au corps à corps comme à distance, ils mettent à profit leur aptitude naturelle à manipuler la gravité par la magie pour exécuter des bonds démesurés, amortir une chute vertigineuse ou projeter un adversaire déséquilibré par-dessus le rebord d'un plateau.</p>
 
 <div class="page-break"></div>
 
     <h3 id="section-barytes">Les Barytes — Le Poids de la Roche</h3>
 
         <h4><strong>Physique</strong></h4>
-        <p>Branche cousine des Nains ayant évolué autour des cratères d'impact et des failles à forte gravité de la Strate Médiane, les Barytes sont légèrement plus petits que leurs cousins terrestres (1m30 à 1m50), mais nettement plus larges et trapus. Leur ossature et leur musculature présentent une densité minérale extrême : un Baryte pèse presque le double d'un Humain pourtant bien plus grand que lui. Leur peau épaisse et rugueuse évoque la pierre volcanique sombre ou le granit gris, et leurs yeux aux iris d'obsidienne distinguent parfaitement les formes dans l'obscurité totale grâce aux contours thermiques des roches. Contrairement aux Nains chez qui la barbe est sacrée, les Barytes sont totalement dépourvus de pilosité — ils n'ont ni barbe, ni cheveux, ni sourcils : sous l'effet d'une pesanteur écrasante, le moindre poids capillaire tire douloureusement sur le cuir et gêne le travail dans les puits et les forges. Pour afficher leurs exploits de forge et leur rang — fonction tenue par les anneaux de barbe chez les Nains —, ils portent des bracelets massifs, des torques épais ou des rivets métalliques incrustés au front, tous forgés de leurs propres mains.</p>
+        <p>Branche cousine des Nains ayant évolué autour des cratères d'impact et des failles à forte gravité de la Strate Médiane, les Barytes sont légèrement plus petits que leurs cousins terrestres (1m30 à 1m50), mais nettement plus larges et trapus. Leur ossature et leur musculature présentent une densité minérale extrême : un Baryte pèse presque le double d'un Humain pourtant bien plus grand que lui. Leur peau épaisse et rugueuse évoque la pierre volcanique sombre ou le granit gris, et leurs yeux aux iris d'obsidienne distinguent parfaitement les formes dans l'obscurité totale grâce aux contours thermiques des roches. Contrairement aux Nains chez qui la barbe est sacrée, les Barytes sont totalement dépourvus de pilosité — ils n'ont ni barbe, ni cheveux, ni sourcils : sous l'effet d'une pesanteur écrasante, le moindre poids capillaire tire douloureusement sur le cuir et gêne le travail dans les puits et les forges. Pour afficher leurs exploits de forge et leur rang — fonction tenue par les anneaux de barbe chez les Nains —, ils portent des bracelets massifs ou des rivets métalliques directement incrustés dans la peau, chacun choisissant librement l'emplacement qui lui plaît tant que ces marques demeurent visibles, tous forgés de leurs propres mains.</p>
 
         <h4><strong>Vieillissement et reproduction</strong></h4>
         <p>Comme les Nains, les Barytes atteignent l'âge adulte vers quarante ans et vivent environ deux cent cinquante ans. Dépourvus de barbe blanchissante, ils voient le passage des siècles se graver directement dans le grain de leur peau minérale, qui se patine, se fissure légèrement et prend une teinte calcaire claire avec le grand âge.<br>
@@ -127,7 +163,7 @@
     <div class="page-break"></div>
 
         <h4><strong>Relations avec les autres peuples</strong></h4>
-        <p>Inconnus des peuples de l'Atlas, où nul voyageur n'a jamais foulé leurs cratères occidentaux, les Barytes entretiennent sur le continent-archipel des relations façonnées par la solidité et le troc. Ils reconnaissent les clans de <strong>Nains</strong> établis dans les chaînes montagneuses de la Strate Médiane comme des frères de sang : si les Nains sont d'abord déconcertés par ce menton imberbe et ce crâne lisse, ils vouent un respect quasi religieux à la densité prodigieuse des alliages barytes forgés sous forte pesanteur. Avec les <strong>Silphes</strong> des îles célestes, les contacts restent distants et purement utilitaires, les Barytes troquant des outils métalliques contre des matériaux légers des cimes tout en considérant ces visiteurs aériens comme des êtres fragiles incapables de supporter le vrai poids du monde. Ils commercent également ponctuellement avec les <strong>Néréides</strong> des dômes abyssaux, échangeant des métaux lourds contre des perles des grands fonds, des coraux sculptés et de l'<em>Éther-Basalte</em>. Envers les cités <strong>Humaines</strong> de la Strate Médiane, les Barytes manifestent une méfiance prononcée : ils vendent volontiers à prix d'or leurs métaux comprimés aux marchands humains, mais méprisent leur obsession du paraître et ces ornements superflus qui fragilisent les lames, peinant à comprendre des êtres capables de changer de métier ou d'avis du jour au lendemain sans rien graver dans la pierre. À l'inverse, l'honnêteté brute des clans <strong>Orques</strong> des steppes et l'impossibilité physique de mentir imposée par le <em>Graal</em> s'accordent merveilleusement avec la parole de pierre des Barytes, facilitant un troc franc et sans détour malgré l'incompréhension des Barytes face au nomadisme des Kraals.</p>
+        <p>Inconnus des peuples de l'Atlas, où nul voyageur n'a jamais foulé leurs cratères occidentaux, les Barytes entretiennent sur l'Archipel des Continents Brisés des relations façonnées par la solidité et le troc. Ils reconnaissent les clans de <strong>Nains</strong> établis dans les chaînes montagneuses de la Strate Médiane comme des frères de sang : si les Nains sont d'abord déconcertés par ce menton imberbe et ce crâne lisse, ils vouent un respect quasi religieux à la densité prodigieuse des alliages barytes forgés sous forte pesanteur. Avec les <strong>Silphes</strong> des îles célestes, les contacts restent distants et purement utilitaires, les Barytes troquant des outils métalliques contre des matériaux légers des cimes tout en considérant ces visiteurs aériens comme des êtres fragiles incapables de supporter le vrai poids du monde. Ils commercent également ponctuellement avec les <strong>Néréides</strong> des dômes abyssaux, échangeant des métaux lourds contre des perles des grands fonds, des coraux sculptés et de l'<em>Éther-Basalte</em>. Envers les cités <strong>Humaines</strong> de la Strate Médiane, les Barytes manifestent une méfiance prononcée : ils vendent volontiers à prix d'or leurs métaux comprimés aux marchands humains, mais méprisent leur obsession du paraître et ces ornements superflus qui fragilisent les lames, peinant à comprendre des êtres capables de changer de métier ou d'avis du jour au lendemain sans rien graver dans la pierre. À l'inverse, l'honnêteté brute des clans <strong>Orques</strong> des steppes et l'impossibilité physique de mentir imposée par le <em>Graal</em> s'accordent merveilleusement avec la parole de pierre des Barytes, facilitant un troc franc et sans détour malgré l'incompréhension des Barytes face au nomadisme des Kraals.</p>
 
         <h4><strong>Habitat et mode de vie</strong></h4>
         <p>Les Barytes creusent leurs cités-puits à même les parois rocheuses bordant les cratères d'impact et les failles à gravité élevée de la Strate Médiane. Leurs forges, jamais éteintes, captent les courants d'air brûlants des profondeurs pour travailler des minerais comprimés d'une densité inégalée. Pour hisser les lingots et les blocs hors des fosses de gravité élevée ou extrême, ils érigent de monumentales tours-treuils à contrepoids et des réseaux d'engrenages titanesques. Brassée avec les eaux souterraines chargées de minéraux, une bière épaisse et nourrissante constitue leur boisson quotidienne, leur remède et leur monnaie d'échange courante.</p>
@@ -143,21 +179,21 @@
     <h3 id="section-nereides">Les Néréides — L'Harmonie des Abysses</h3>
 
         <h4><strong>Physique</strong></h4>
-        <p>Branche cousine des Elfes ayant évolué dans les dômes sous-marins de la Strate Abyssale, les Néréides partagent exactement la même morphologie harmonieuse que leurs cousins de la surface : ils conservent éternellement l'éclat de jeunes adultes à la silhouette élancée et gracieuse, parsemée de taches de rousseur lumineuses, et exhalent un parfum naturel mêlant les embruns frais et la flore aquatique. Vivant dans l'obscurité quasi permanente des grands fonds, leur peau douce est d'un blanc très pâle, presque laiteux — identique à celle des Silphes des Voûtes —, tandis que leur très longue chevelure, coiffée en tresses complexes descendant jusqu'aux genoux, arbore exclusivement des teintes vertes ou bleues, du vert d'eau et du vert algue au turquoise profond et au bleu abyssal. Leurs yeux aux iris éclatants d'ambre, d'émeraude, de violet ou d'or pur possèdent des pupilles capables d'une dilatation extrême pour percer le noir absolu des abysses. Contrairement aux créatures marines, ils ne sont pas amphibies : dépourvus de branchies, d'écailles ou de nageoires, ils s'appuient sur leur magie innée pour respirer et se mouvoir sous l'eau. N'éprouvant ni le froid glacial des fosses ni la chaleur étouffante des failles, et passant une grande partie de leur existence dans l'eau où les étoffes s'alourdissent et entravent les mouvements, les Néréides vivent nus et ne portent pratiquement aucun vêtement. Leur corps est uniquement paré de bijoux façonnés dans le corail vivant, la nacre ou les coquillages — colliers fins, tours de taille, bracelets de bras ou de chevilles — qui soulignent leurs lignes sans jamais chercher à dissimuler leur poitrine, leurs fesses ou leur sexe. Lorsqu'un Néréides voyage sur la terre ferme ou traverse une société vêtue, il consent à porter des habits légers uniquement pour éviter les regards insistants, les réactions gênées ou les remontrances des habitants, mais il déteste le contact et l'entrave du tissu sur sa peau et s'en débarrasse dès que possible.</p>
+        <p>Branche cousine des Elfes ayant évolué dans les dômes sous-marins de la Strate Abyssale, les Néréides partagent exactement la même morphologie que leurs cousins de la surface : ils conservent éternellement l'éclat de jeunes adultes au physique très attirant, avec une silhouette harmonieuse, svelte aux courbes généreuses, et exhalent un parfum naturel attirant mêlant les embruns frais et la flore aquatique. Vivant dans l'obscurité quasi permanente des grands fonds, leur peau douce est d'un blanc très pâle — identique à celle des Silphes des Voûtes —, tandis que leur très longue chevelure, coiffée en tresses complexes descendant jusqu'aux genoux, arbore exclusivement des teintes vertes ou bleues, du vert d'eau et du vert algue au turquoise profond et au bleu abyssal. Leurs yeux aux iris éclatants d'ambre, d'émeraude, de violet ou d'or pur possèdent des pupilles capables d'une dilatation extrême pour percer le noir absolu des abysses. Contrairement aux créatures marines, ils ne sont pas amphibies : dépourvus de branchies, d'écailles ou de nageoires, ils s'appuient sur leur aptitude naturelle à utiliser la magie pour respirer et se mouvoir sous l'eau. N'éprouvant ni le froid glacial des fosses ni la chaleur étouffante des failles, et passant une grande partie de leur existence dans l'eau où les étoffes s'alourdissent et entravent les mouvements, les Néréides vivent nus et ne portent pratiquement aucun vêtement. Leur corps est uniquement paré de bijoux façonnés dans le corail vivant, la nacre ou les coquillages — colliers fins, tours de taille, bracelets de bras ou de chevilles — qui soulignent leurs lignes sans jamais chercher à dissimuler leur poitrine, leurs fesses ou leur sexe. Lorsqu'un Néréides voyage sur la terre ferme ou traverse une société vêtue, il consent à porter des habits légers uniquement pour éviter les regards insistants, les réactions gênées ou les remontrances des habitants, mais il déteste le contact et l'entrave du tissu sur sa peau et s'en débarrasse dès que possible.</p>
 
         <h4><strong>Vieillissement et reproduction</strong></h4>
-        <p>À l'instar des Elfes et des Silphes, les Néréides ne meurent pas de vieillesse mais dépassent rarement trois cent cinquante ans en raison des prédateurs abyssaux, des effondrements de dômes et des conflits sous-marins.<br>
-        Leur fécondité est faible et soumise à leur volonté consciente : une Néréides ne conçoit que lorsqu'elle le décide activement. Cette maîtrise biologique permet à chaque cité-dôme d'ajuster strictement sa population à l'étendue des zones tempérées par les failles géothermiques et aux ressources disponibles dans les profondeurs.</p>
+        <p>À l'instar des Elfes et des Silphes, les Néréides ne meurent pas de vieillesse mais dépassent rarement trois cent cinquante ans en raison des prédateurs abyssaux, des effondrements de dômes, des conflits sous-marins et de la traite.<br>
+        Leur fécondité est faible et soumise à leur volonté consciente : une Néréides ne conçoit que lorsqu'elle le décide activement. Si cette maîtrise biologique permet à chaque cité-dôme d'ajuster strictement sa population à l'étendue des zones tempérées par les failles géothermiques et aux ressources disponibles dans les profondeurs, elle condamne aussi leur peuple à un déclin démographique constant dès qu'il subit des pertes. Comme aucune Néréides réduite en esclavage n'accepte d'enfanter en captivité, chaque individu capturé par les trafiquants constitue une perte irréversible pour sa lignée.</p>
 
     <div class="page-break"></div>
     <img src="nereide.png" alt="Illustration des Néréides TRAME" style="width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: block; margin-top: 2rem;">
     <div class="page-break"></div>
 
         <h4><strong>Relations avec les autres peuples</strong></h4>
-        <p>Inconnus des royaumes et des chroniques de l'Atlas, où nul marin n'a jamais exploré les fosses de l'archipel occidental, les Néréides entretiennent des rapports contrastés avec les autres peuples du continent de la Matrice Précurseur. Lorsqu'ils remontent jusqu'aux côtes de la Strate Médiane, ils reconnaissent les <strong>Elfes</strong> des forêts primaires comme des cousins de sang parlant le même <em>Shae'van</em>, bien que les Elfes terrestres supportent mal l'oppression des profondeurs et la voûte d'océan suspendue au-dessus de leurs têtes. Ils entretiennent en revanche des échanges réguliers avec les <strong>Silphes des Voûtes</strong>, qui descendent jusqu'aux accès des dômes pour troquer des matériaux des cimes contre des boutures d'<em>Éther-Basalte</em> indispensables à l'éclairage de leurs abris inversés, ainsi que des relations commerciales ponctuelles avec les <strong>Barytes</strong>, échangeant perles abyssales et coraux sculptés contre des outils et métaux lourds. Avec les <strong>Humains</strong> de la Strate Médiane, la méfiance est réciproque : obsédés par le paraître et l'ostentation vestimentaire, les marchands et marins humains interprètent souvent à tort la nudité ordinaire des Néréides comme une provocation ou une marque de sauvagerie, tandis que les Néréides jugent absurde l'encombrement des étoffes humaines. Enfin, au sein même des dômes sombres, ils partagent une coexistence prudente avec les <strong>Myconides Abyssaux</strong>, maintenant des trêves commerciales avec les colonies pacifiques tout en combattant sans relâche les Souverains hostiles qui relèvent les morts sous forme de zombies fongiques.</p>
+        <p>Inconnus des royaumes et des chroniques de l'Atlas, où nul marin n'a jamais exploré les fosses de l'archipel occidental, les Néréides entretiennent des rapports contrastés avec les autres peuples de l'Archipel des Continents Brisés. Lorsqu'ils remontent jusqu'aux côtes de la Strate Médiane, ils reconnaissent les <strong>Elfes</strong> des forêts primaires comme des cousins de sang parlant le même <em>Shae'van</em>, bien que les Elfes terrestres supportent mal l'oppression des profondeurs et la voûte d'océan suspendue au-dessus de leurs têtes. Ils entretiennent en revanche des échanges réguliers avec les <strong>Silphes des Voûtes</strong>, qui descendent jusqu'aux accès des dômes pour troquer des matériaux des cimes contre des boutures d'<em>Éther-Basalte</em> indispensables à l'éclairage de leurs abris inversés, ainsi que des relations commerciales ponctuelles avec les <strong>Barytes</strong>, échangeant perles abyssales et coraux sculptés contre des outils et métaux lourds. Avec les <strong>Humains</strong> et les réseaux esclavagistes de la Strate Médiane, la méfiance et l'hostilité sont marquées : obsédés par le paraître et l'ostentation vestimentaire, les marchands et marins humains interprètent souvent à tort la nudité ordinaire des Néréides comme une provocation ou une marque de sauvagerie, tandis que les trafiquants cherchent à capturer des Néréides pour leur beauté éternelle et leurs facultés magiques, sachant pourtant que la captivité condamne les leurs à ne jamais enfanter et précipite le déclin de leurs cités. Enfin, au sein même des dômes sombres, ils partagent une coexistence prudente avec les <strong>Myconides Abyssaux</strong>, maintenant des trêves commerciales avec les colonies pacifiques tout en combattant sans relâche les Souverains hostiles qui relèvent les morts sous forme de zombies fongiques.</p>
 
         <h4><strong>Habitat et mode de vie</strong></h4>
-        <p>Les Néréides habitent les terres sèches des <em>Dômes Abyssaux</em>, entre cinq cents et trois mille mètres de profondeur, sous une voûte d'océan plaquée au plafond par les anomalies gravitationnelles. Privés d'arbres millénaires, ils ont reporté leur symbiose magique elfique sur les coraux vivants, qu'ils façonnent patiemment pour ériger leurs demeures, leurs ateliers et leurs parures, ainsi que sur la culture de l'<em>Éther-Basalte</em> autour des failles géothermiques chaudes. Cette plante bioluminescente baigne leurs cités d'une douce clarté bleutée et tempère l'air des cavernes ; tout feu libre est strictement proscrit de leurs cités afin d'éviter une prolifération végétale explosive et destructrice. Grâce à leur magie vitale, ils franchissent librement les parois d'eau des dômes pour chasser la faune marine, récolter des perles ou explorer les fosses glacées.</p>
+        <p>Les Néréides habitent les terres sèches des <em>Dômes Abyssaux</em>, entre cinq cents et trois mille mètres de profondeur, sous une voûte d'océan plaquée au plafond par les anomalies gravitationnelles. Privés d'arbres millénaires, ils ont reporté leur symbiose magique elfique sur les coraux vivants, qu'ils façonnent patiemment pour ériger leurs demeures, leurs ateliers et leurs parures, ainsi que sur la culture de l'<em>Éther-Basalte</em> autour des failles géothermiques chaudes. Cette plante bioluminescente baigne leurs cités d'une douce clarté bleutée et tempère l'air des cavernes ; tout feu libre est strictement proscrit de leurs cités afin d'éviter une prolifération végétale explosive et destructrice. Grâce à leur aptitude naturelle à utiliser la magie, ils franchissent librement les parois d'eau des dômes pour chasser la faune marine, récolter des perles ou explorer les fosses glacées.</p>
 
         <h4><strong>Société et coutumes</strong></h4>
         <p>La culture des Néréides s'articule autour d'une variante fluide de la <em>Parole d'Harmonie</em>, le <em>Shae'van</em>, murmurée de manière à se fondre dans le ruissellement continu des parois aquatiques. La nudité constituant leur état naturel et fonctionnel, toute forme de pudeur vestimentaire leur est étrangère : le corps nu n'appelle ni gêne ni dissimulation, et les parures de corail ou de nacre ont une vocation purement esthétique, identitaire ou artisanale, signalant l'appartenance à un dôme ou la maîtrise de la sculpture corallienne. Des conseils d'Anciens aux cheveux blancs gouvernent chaque cité, veillent sur l'équilibre thermique des failles chaudes et rythment les <em>Veillées Bioluminescentes</em>, où les communautés dansent au bord des parois d'eau à la lueur des floraisons d'<em>Éther-Basalte</em>.</p>
@@ -170,7 +206,61 @@
 <h2 id="section-creation" class="content-section">2. Création de personnage</h2>
 
     <h4 id="section-espece">Étape 1 : Choisissez son espèce</h4>
-    <p>Vous débutez en ayant hérité des facultés innées de vos ancêtres. Choisissez d'abord si vous incarnez une espèce commune ou, avec l'accord de votre Maître du Jeu, une espèce exotique.</p>
+    <p>Vous débutez en ayant hérité des facultés de vos ancêtres. Choisissez d'abord si vous incarnez une espèce commune de l'Archipel des Continents Brisés ou, avec l'accord de votre Maître du Jeu, une espèce exotique.</p>
+
+<p><strong>Les Espèces Communes (Archipel des Continents Brisés)</strong><br>
+Peuplant majoritairement l'Archipel des Continents Brisés. Vous pouvez choisir l'une de ces espèces librement.</p>
+
+<div class="card-start"></div>
+<div class="rule-item especes-grid header">
+    <div>Race</div>
+    <div>Talents</div>
+    <div>Compétences</div>
+    <div>Rôle</div>
+</div>
+<div class="rule-item especes-grid">
+    <div><strong><a href="#section-silphes" class="codex-link">Silphes</a></strong></div>
+    <div>Aptitude Féline +1, Perception +1, Survie +1 (Cimes) ou Savoir Académique +1 (Voûtes)</div>
+    <div>Tronc +1 et 1 au choix à +1 ; Capacités : Vision double amplitude, Spécialisation magique</div>
+    <div>Voltigeur &amp; Mage des cimes</div>
+</div>
+<div class="rule-item especes-grid">
+    <div><strong><a href="#section-barytes" class="codex-link">Baryte</a></strong></div>
+    <div>Athlétisme +1 (max +2), Mécanique +1, Savoir Académique +1, Aptitude Féline -1 (max 0)</div>
+    <div>Résistance Tronc +1 et 1 au choix à +1 ; Capacité : Densité Lithique</div>
+    <div>Bastion &amp; Forgeron</div>
+</div>
+<div class="rule-item especes-grid">
+    <div><strong><a href="#section-nereides" class="codex-link">Néréides</a></strong></div>
+    <div>Aptitude Féline +1, Perception +1, Survie +1</div>
+    <div>Tronc +1 et 1 au choix à +1 ; Capacités : Affinité Vitale et Aquatique, Tolérance Thermique</div>
+    <div>Chasseur &amp; Mage des flots</div>
+</div>
+<div class="rule-item especes-grid">
+    <div><strong><a href="Livret2-Creation.v0.75.html#section-elfes" class="codex-link">Elfe</a></strong></div>
+    <div>Aptitude Féline +1, Perception +1, Survie +1</div>
+    <div>2 au choix à +1</div>
+    <div>Furtif et fin limier</div>
+</div>
+<div class="rule-item especes-grid">
+    <div><strong><a href="Livret2-Creation.v0.75.html#section-nains" class="codex-link">Nain</a></strong></div>
+    <div>Athlétisme +1, Mécanique +1, Savoir Académique +1</div>
+    <div>2 au choix à +1</div>
+    <div>Pilier et ingénieur</div>
+</div>
+<div class="rule-item especes-grid">
+    <div><strong><a href="Livret2-Creation.v0.75.html#section-orques" class="codex-link">Orque</a></strong></div>
+    <div>Athlétisme +1, Survie +1</div>
+    <div>Saisie +1 et 2 autres</div>
+    <div>Corps-à-corps résilient</div>
+</div>
+<div class="rule-item especes-grid">
+    <div><strong><a href="Livret2-Creation.v0.75.html#section-humains" class="codex-link">Humain</a></strong></div>
+    <div>2 au choix à +1</div>
+    <div>2 au choix à +1</div>
+    <div>Adaptable et polyvalent</div>
+</div>
+<div class="card-end"></div>
 
 <p><strong>Les Espèces Exotiques</strong><br>
 Rares, souvent redoutées ou méconnues, ces espèces requièrent une excellente justification narrative validée par le MJ.</p>
@@ -183,55 +273,39 @@ Rares, souvent redoutées ou méconnues, ces espèces requièrent une excellente
     <div>Rôle</div>
 </div>
 <div class="rule-item especes-grid">
-    <div><strong>Pagure</strong></div>
+    <div><strong><a href="Livret2-Creation.v0.75.html#section-pagures" class="codex-link">Pagure</a></strong></div>
     <div>Aptitude Féline +1, 1 au choix à +1</div>
     <div>2 au choix à +1 ; Capacité : Dualité Morphologique</div>
     <div>Golem ou Infiltration</div>
 </div>
 <div class="rule-item especes-grid">
-    <div><strong>Ogre-Mage</strong></div>
+    <div><strong><a href="Livret2-Creation.v0.75.html#section-ogres-mages" class="codex-link">Ogre-Mage</a></strong></div>
     <div>Savoir Académique +1, Athlétisme +1</div>
     <div>2 au choix à +1 ; Capacité : Magie innée</div>
     <div>Guerrier-Mage</div>
 </div>
 <div class="rule-item especes-grid">
-    <div><strong>Silphe</strong></div>
-    <div>Aptitude Féline +1, Perception +1, Survie +1 (Cimes) ou Savoir Académique +1 (Voûtes)</div>
-    <div>Tronc +1 et 1 au choix à +1 ; Capacités : Vision double amplitude, Spécialisation magique</div>
-    <div>Voltigeur &amp; Mage des cimes</div>
-</div>
-<div class="rule-item especes-grid">
-    <div><strong>Baryte</strong></div>
-    <div>Athlétisme +1 (max +2), Mécanique +1, Savoir Académique +1, Aptitude Féline -1 (max 0)</div>
-    <div>Résistance Tronc +1 et 1 au choix à +1 ; Capacité : Densité Lithique</div>
-    <div>Bastion &amp; Forgeron</div>
-</div>
-<div class="rule-item especes-grid">
-    <div><strong>Néréides</strong></div>
-    <div>Aptitude Féline +1, Perception +1, Survie +1</div>
-    <div>Tronc +1 et 1 au choix à +1 ; Capacités : Affinité Vitale et Aquatique, Tolérance Thermique</div>
-    <div>Chasseur &amp; Mage des flots</div>
-</div>
-<div class="rule-item especes-grid">
-    <div><strong>Cordycien</strong></div>
+    <div><strong><a href="Livret2-Creation.v0.75.html#section-cordyciens" class="codex-link">Cordycien</a></strong></div>
     <div style="font-style: italic; color: #78716c;">(Contenu en cours de création)</div>
     <div style="font-style: italic; color: #78716c;">(Contenu en cours de création)</div>
     <div style="font-style: italic; color: #78716c;">(Contenu en cours de création)</div>
 </div>
 <div class="card-end"></div>
 
+<p><em>Pour consulter le détail des capacités mythiques des espèces exotiques (Dualité Morphologique des Pagures, Magie Innée et Règle de la Métamorphose des Ogres-Mages), reportez-vous au <a href="Livret2-Creation.v0.75.html#section-espece" class="codex-link">Livret 2 — Chapitre 3, Étape 1</a>.</em></p>
+
 <div class="card-start"></div>
 <div class="rule-item">
-    <p><strong>Capacités Raciales des Silphes.</strong> En plus des bonus de base de sa lignée (<strong>Lignée des Cimes :</strong> <em>Aptitude Féline +1, Perception +1, Survie +1</em> ; <strong>Lignée des Voûtes :</strong> <em>Aptitude Féline +1, Perception +1, Savoir Académique +1</em>), le Silphe bénéficie des traits suivants :</p>
+    <p><strong>Capacités Raciales des Silphes.</strong> En plus des bonus de base de sa lignée (<strong>Lignée des Cimes :</strong> <em>Aptitude Féline +1, Perception +1, Survie +1</em> ; <strong>Lignée des Voûtes :</strong> <em>Aptitude Féline +1, Perception +1, Savoir Académique +1</em>), un Silphes bénéficie des traits suivants :</p>
 </div>
 <div class="rule-item">
     <p class="pseudo-li"><strong>Vision double amplitude :</strong> Ses pupilles adaptatives lui permettent de voir parfaitement dans l'obscurité totale comme en pleine lumière aveuglante d'altitude sans aucun malus.</p>
 </div>
 <div class="rule-item">
-    <p class="pseudo-li"><strong>Spécialisation magique étroite :</strong> Le Silphe peut lancer à mains nues (<strong>sans focalisateur et sans malus</strong>) tout sort faisant appel à la cible <strong>Tronc</strong> pour manipuler la vie (soins, croissance végétale) ou la gravité exercée sur un corps (via <em>Saisie + Tronc</em>). En contrepartie, il subit un <strong>malus de -1 à tous les autres sorts</strong> (même lorsqu'il tient un focalisateur magique).</p>
+    <p class="pseudo-li"><strong>Spécialisation magique étroite :</strong> Grâce à son aptitude naturelle à utiliser la magie, le Silphes peut lancer à mains nues (<strong>sans focalisateur et sans malus</strong>) tout sort faisant appel à la cible <strong>Tronc</strong> pour manipuler la vie (soins, croissance végétale) ou la gravité exercée sur un corps (via <em>Saisie + Tronc</em>). En contrepartie, il subit un <strong>malus de -1 à tous les autres sorts</strong> (même lorsqu'il tient un focalisateur magique).</p>
 </div>
 <div class="rule-item">
-    <p class="pseudo-li"><strong>Équilibre inversé (Lignée des Voûtes uniquement) :</strong> Habitué à évoluer sur la face inférieure des plateaux célestes, un Silphe des Voûtes bénéficie d'un <strong>Avantage Tactique (+1)</strong> sur ses tests d'<em>Aptitude Féline</em> lors du franchissement d'une ligne de bascule gravitationnelle.</p>
+    <p class="pseudo-li"><strong>Équilibre inversé (Lignée des Voûtes uniquement) :</strong> Habitué à évoluer sur la face inférieure des plateaux célestes, un Silphes des Voûtes bénéficie d'un <strong>Avantage Tactique (+1)</strong> sur ses tests d'<em>Aptitude Féline</em> lors du franchissement d'une ligne de bascule gravitationnelle.</p>
 </div>
 <div class="card-end"></div>
 
@@ -249,10 +323,10 @@ Rares, souvent redoutées ou méconnues, ces espèces requièrent une excellente
 
 <div class="card-start"></div>
 <div class="rule-item">
-    <p><strong>Capacités Raciales des Néréides.</strong> Adapté à la vie dans les dômes sous-marins des grands fonds, un Néréides dispose des deux facultés innées suivantes :</p>
+    <p><strong>Capacités Raciales des Néréides.</strong> Adapté à la vie dans les dômes sous-marins des grands fonds, un Néréides dispose des deux aptitudes naturelles suivantes :</p>
 </div>
 <div class="rule-item">
-    <p class="pseudo-li"><strong>Affinité Vitale et Aquatique :</strong> Le Néréides peut lancer à mains nues (<strong>sans focalisateur et sans malus</strong>) tout sort faisant appel à la cible <strong>Tronc</strong> pour manipuler la vie (soins, croissance des coraux et de l'<em>Éther-Basalte</em>), adapter son corps à la respiration sous-marine ou façonner et canaliser l'eau (via <em>Saisie + Tronc</em>). En contrepartie, il subit un <strong>malus de -1 à tous les autres sorts</strong> (même lorsqu'il tient un focalisateur magique).</p>
+    <p class="pseudo-li"><strong>Affinité Vitale et Aquatique :</strong> Grâce à son aptitude naturelle à utiliser la magie, le Néréides peut lancer à mains nues (<strong>sans focalisateur et sans malus</strong>) tout sort faisant appel à la cible <strong>Tronc</strong> pour manipuler la vie (soins, croissance des coraux et de l'<em>Éther-Basalte</em>), adapter son corps à la respiration sous-marine ou façonner et canaliser l'eau (via <em>Saisie + Tronc</em>). En contrepartie, il subit un <strong>malus de -1 à tous les autres sorts</strong> (même lorsqu'il tient un focalisateur magique).</p>
 </div>
 <div class="rule-item">
     <p class="pseudo-li"><strong>Tolérance Thermique :</strong> Il supporte naturellement les écarts de température extrêmes des grands fonds — aussi bien les eaux glacées des fosses abyssales que la chaleur étouffante des failles géothermiques — sans subir d'épuisement ni de gêne climatique (il ne s'agit toutefois pas d'une immunité : une flamme directe le brûle normalement et un froid intense ou magique le givre tout autant).</p>
