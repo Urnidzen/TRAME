@@ -1,0 +1,223 @@
+<script type="application/json" id="doc-index">
+{
+    "id": "livret1-1",
+    "icon": "🧭",
+    "title": "Livret 1.1 : Milieux Extrêmes",
+    "subtitle": "Archipel des Continents Brisés",
+    "index": [
+        {"id": "section-intro-milieux", "title": "0. Introduction & Principes", "level": 1},
+        {"id": "section-gravite", "title": "1. Zones Gravitationnelles", "level": 1},
+        {"id": "section-temperatures", "title": "2. Températures Extrêmes", "level": 1},
+        {"id": "section-altitude-air", "title": "3. Raréfaction de l'Air", "level": 1},
+        {"id": "section-visibilite", "title": "4. Visibilité & Éblouissement", "level": 1},
+        {"id": "section-bti-milieux", "title": "5. Intégration au BTI (Livret 6)", "level": 1}
+    ]
+}
+</script>
+
+<style>
+.rule-item.gravite-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.8fr 2.1fr;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.rule-item.gravite-grid.header,
+.rule-item.gravite-grid:first-of-type {
+  font-weight: bold;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #1c1917;
+  padding-top: 0;
+}
+
+.rule-item.gravite-grid:last-of-type {
+  border-bottom: none;
+}
+
+.rule-item.gravite-grid > :first-child {
+  color: #7c2d12;
+  font-weight: 600;
+  padding-left: 0.5rem;
+}
+
+.rule-item.gravite-grid > :last-child {
+  padding-right: 0.5rem;
+}
+
+a.codex-link {
+  color: #7c2d12;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+a.codex-link:hover {
+  color: #9a3412;
+  text-decoration-style: solid;
+}
+</style>
+
+<!-- CONTENU HTML -->
+
+<h2 id="section-intro-milieux" class="content-section">0. Introduction &amp; Principes</h2>
+
+<p>Ce livret rassemble les règles environnementales complémentaires dédiées aux milieux hostiles et aux anomalies physiques de l'<strong>Archipel des Continents Brisés</strong> (gravité étrange, températures extrêmes, haute altitude et visibilité critique).</p>
+
+<div class="card-start"></div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Complément aux règles de base</strong><br>
+    Les règles de ce livret <strong>ne remplacent pas</strong> celles du <a href="javascript:void(0)" onclick="navigateToDocSection('livret1', 'section-exploration', 'livret1-1', 'section-intro-milieux', 'Livret 1.1 : Milieux Extrêmes')" class="codex-link">Livret 1 : Mécanismes</a> : elles s'y ajoutent <strong>en complément</strong> selon l'environnement traversé, en s'appuyant sur les seuils standard du système (<em>Talent vs Difficulté</em>, <em>Compteur D6</em> et <em>Désavantage de -1</em>).</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Primauté du descriptif (en l'absence de règle dédiée)</strong><br>
+    Les contraintes de ce livret s'appliquent par défaut aux êtres ordinaires. Toutefois, <strong>le descriptif biologique ou narratif d'une espèce, d'une créature ou d'un équipement prime sur la règle générale dès lors qu'aucune règle chiffrée n'encadre déjà cette particularité</strong>.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Lorsque le narratif prime (aucune règle chiffrée)</strong><br>
+    La résistance naturelle au froid des <strong>Silphes</strong>, la tolérance thermique des <strong>Néréides</strong>, leurs pupilles à double amplitude (obscurité totale et lumière aveuglante) ou la perception thermique des <strong>Barytes</strong> dans le noir ne font l'objet d'aucun bonus chiffré dans le <a href="javascript:void(0)" onclick="navigateToDocSection('lore_especes', 'section-especes', 'livret1-1', 'section-intro-milieux', 'Livret 1.1 : Milieux Extrêmes')" class="codex-link">Livret 2.1 : Nouvelles Espèces</a> ; le narratif s'applique donc pleinement et les dispense des tests correspondants.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Lorsque la règle chiffrée prime (particularité déjà encadrée)</strong><br>
+    L'adaptation des <strong>Barytes</strong> aux fortes pesanteurs est déjà traduite mécaniquement par leur capacité raciale <em>Densité Lithique</em> (+1 en <em>Athlétisme</em> avec plafond porté à +2). Les règles de gravité s'appliquent donc normalement à eux : leur score de +2 compense naturellement le malus de -1 en <em>Gravité Élevée</em> (les maintenant à +1) et leur permet de survivre et d'agir en <em>Gravité Extrême</em> (malus de -2 les ramenant à 0), sans pour autant les rendre immunisés.</p>
+</div>
+<div class="card-end"></div>
+
+<div class="page-break"></div>
+
+<h2 id="section-gravite" class="content-section">1. Zones Gravitationnelles</h2>
+
+<p>Dans l'Archipel des Continents Brisés, l'intensité de la pesanteur varie considérablement d'un lieu à l'autre — de la quasi-apesanteur à une gravité écrasante — et son orientation peut être normale, inversée, perpendiculaire ou oblique. Ces anomalies modifient directement les Talents concernés afin que les règles standard produisent d'elles-mêmes leurs effets.</p>
+
+<div class="card-start"></div>
+<div class="rule-item gravite-grid header">
+    <div>Zone</div>
+    <div>Effets physiques et narratifs</div>
+    <div>Modificateurs et ajouts (TRAME)</div>
+</div>
+<div class="rule-item gravite-grid">
+    <div>Gravité Infime<br><em style="font-weight: normal; color: #57534e; font-size: 0.85rem;">(Quelle que soit la direction)</em></div>
+    <div>On ne ressent quasi plus aucune direction ni pesanteur ; les corps et les objets flottent dans les airs sans effort, privés d'appui solide. Le moindre geste mal dosé fait dériver le corps ou échapper un objet.</div>
+    <div><strong>Athlétisme et Aptitude Féline n'ont plus d'usage</strong> (tout flotte sans effort ni appui au sol). Un test de <strong>Fourberie</strong> <em>(motricité fine)</em> de <strong>Difficulté 1</strong> est nécessaire pour se déplacer avec précision ou manipuler/pousser un objet : en cas d'échec, l'action est approximative (le déplacement n'aboutit pas à l'endroit voulu, l'objet dévie ou échappe des mains).</div>
+</div>
+<div class="rule-item gravite-grid">
+    <div>Gravité Faible<br><em style="font-weight: normal; color: #57534e; font-size: 0.85rem;">(Quelle que soit la direction)</em></div>
+    <div>Le poids des corps et des charges est fortement allégé, facilitant les bonds amples et les mouvements acrobatiques.</div>
+    <div><strong>+1 en Athlétisme et en Aptitude Féline</strong> <em>(permettant d'atteindre plus aisément le seuil +1 requis pour allonger les charges/sauts ou se désengager, avec un plafond porté à +2 dans la zone)</em>.</div>
+</div>
+<div class="rule-item gravite-grid">
+    <div>Gravité Normale ou Direction Anormale<br><em style="font-weight: normal; color: #57534e; font-size: 0.85rem;">(Inversée, latérale…)</em></div>
+    <div>L'intensité de la pesanteur reste ordinaire, même si le « bas » est orienté vers un plafond ou une paroi.</div>
+    <div><strong>Aucun ajustement</strong> aux statistiques. Seul le franchissement brutal d'une <strong>ligne de bascule</strong> entre deux orientations opposées peut exiger un test d'<strong>Aptitude Féline</strong> <em>(Difficulté 0 ou 1 selon l'urgence ou le danger du vide)</em> pour réceptionner sa chute et rétablir son équilibre.</div>
+</div>
+<div class="rule-item gravite-grid">
+    <div>Gravité Élevée<br><em style="font-weight: normal; color: #57534e; font-size: 0.85rem;">(Quelle que soit la direction)</em></div>
+    <div>Chaque geste et chaque fardeau pèsent lourdement sur les muscles et l'équilibre.</div>
+    <div><strong>-1 en Athlétisme et en Aptitude Féline</strong> <em>(un individu à 0 tombe à -1 et échoue automatiquement aux efforts simples de Difficulté 0 ; un combattant à +1 tombe à 0 et perd l'accès aux capacités ou armures lourdes exigeant Athlétisme +1)</em>.</div>
+</div>
+<div class="rule-item gravite-grid">
+    <div>Gravité Extrême<br><em style="font-weight: normal; color: #57534e; font-size: 0.85rem;">(Quelle que soit la direction)</em></div>
+    <div>Pesanteur écrasante : les membres sont cloués au sol et la cage thoracique peine à se soulever pour inspirer.</div>
+    <div><strong>-2 en Athlétisme et en Aptitude Féline</strong>. Déplacement impossible sans au moins <strong>+2 en Athlétisme</strong> avant malus. Tout être dépourvu d'au moins <strong>+2 en Athlétisme</strong> s'effondre au sol et risque une <strong>mort rapide par asphyxie</strong>, incapable de mouvoir sa cage thoracique pour respirer.</div>
+</div>
+<div class="card-end"></div>
+
+<div class="page-break"></div>
+
+<h2 id="section-temperatures" class="content-section">2. Températures Extrêmes</h2>
+
+<p>Les variations climatiques ordinaires (pluie, vent, fraîcheur nocturne) relèvent de la simple narration. En revanche, une exposition prolongée à un <strong>froid glacial</strong> (plateaux enneigés de haute altitude, vents polaires) ou à une <strong>chaleur écrasante</strong> (failles géothermiques, déserts arides) met l'organisme à l'épreuve.</p>
+
+<div class="card-start"></div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Prévention (Équipement et Survie)</strong><br>
+    Disposer d'un équipement adapté (fourrures, vêtements amples, réserves d'eau) ou aménager un abri (<em>Survie</em> Difficulté 0 ou 1 selon le terrain) annule les effets d'un climat rigoureux ordinaire.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Exposition sans protection ou milieu extrême</strong><br>
+    Le MJ fixe une <strong>Difficulté</strong> (généralement <strong>1</strong> pour un environnement extrême) et l'oppose au Talent <strong>Survie</strong> (ou <strong>Athlétisme</strong> pour un effort brutal et court) du personnage :</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Supériorité</strong><br>
+    Le personnage gère son effort, son hydratation ou sa protection thermique sans subir de pénalité.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Égalité (Test de Compteur D6)</strong><br>
+    Le jet de <strong>1D6</strong> indique le nombre d'heures (ou de tours en situation critique) durant lesquelles le personnage résiste avant de subir les effets du climat.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Infériorité (ou compteur à 0)</strong><br>
+    Le personnage subit un <strong>désavantage constant de -1 à toutes ses actions</strong> (engourdissement, déshydratation, épuisement). Si l'exposition se poursuit sans abri, feu, eau ni soins, cet état évolue vers une <strong>hypothermie</strong> ou une <strong>insolation</strong> entraînant la mort à court terme.</p>
+</div>
+<div class="card-end"></div>
+
+<h2 id="section-altitude-air" class="content-section">3. Raréfaction de l'Air</h2>
+
+<p>Sur les îles flottantes culminant à plusieurs milliers de mètres d'altitude, ou au fond d'un dôme abyssal dont les failles d'aération sont obstruées, la raréfaction de l'oxygène entrave les organismes non adaptés.</p>
+
+<div class="card-start"></div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Air raréfié (Haute altitude)</strong><br>
+    L'essoufflement gagne rapidement les organismes non acclimatés. Tout personnage ne disposant pas d'au moins <strong>+1 en Athlétisme</strong> ou <strong>+1 en Survie</strong> (et dont le descriptif d'espèce n'indique pas une adaptation aux hautes altitudes) subit un <strong>désavantage de -1 à toutes ses actions physiques</strong> dès qu'il engage un effort soutenu (combat, sprint, escalade). Après plusieurs jours passés en altitude et un test de <em>Survie</em> ou <em>Athlétisme</em> de <strong>Difficulté 1</strong> réussi, le personnage s'acclimate et perd cette pénalité.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Air vicié ou quasi absent (Asphyxie)</strong><br>
+    Dans une poche d'air épuisée, une fumée toxique ou sous l'écrasement d'une <em>Gravité Extrême</em>, un <strong>Compteur de Tours (1D6)</strong> est lancé (modifié par le score d'<strong>Athlétisme</strong>, minimum 1 tour) : une fois le compteur à zéro, le personnage subit un <strong>désavantage de -1</strong> au tour suivant, puis sombre dans l'inconscience et la <strong>mort par asphyxie</strong> s'il n'atteint pas une zone respirable.</p>
+</div>
+<div class="card-end"></div>
+
+<div class="page-break"></div>
+
+<h2 id="section-visibilite" class="content-section">4. Visibilité &amp; Éblouissement</h2>
+
+<p>Lorsqu'un personnage ne dispose pas d'une physiologie adaptée (comme les pupilles à double amplitude des Silphes et des Néréides ou la perception thermique des Barytes dans le noir), l'altération de la vue entraîne les effets suivants.</p>
+
+<div class="card-start"></div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Pénombre ou Brouillard épais</strong><br>
+    Ne modifie pas directement les scores de combat, mais offre un <strong>Avantage Tactique (+1)</strong> à toute action de dissimulation (<em>Aptitude Féline</em>) ou d'embuscade pour celui qui sait en tirer parti.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Obscurité Totale (Noir complet)</strong></p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Localisation des protagonistes</strong><br>
+    Pour repérer la position d'un ou plusieurs adversaires et/ou alliés à l'ouïe, le personnage doit consacrer <strong>un tour complet</strong> (action <strong>Autre</strong>) à un test de <strong>Perception</strong> de <strong>Difficulté 1</strong> — <strong>sauf si l'adversaire possède un score d'Aptitude Féline supérieur à +1</strong>, auquel cas la Difficulté est égale à ce score (par exemple Difficulté 2 pour un adversaire à +2). Tant qu'il n'a pas localisé sa cible, il ne peut pas diriger d'attaque ni de sort ciblé contre elle.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Actions nécessitant la vue</strong><br>
+    Le personnage subit un <strong>désavantage de -1 à toutes les actions qui nécessitent de voir</strong> — aussi bien en combat et en magie (attaques, défenses, sorts ciblés) que hors combat (crochetage, escalade, fouille, déplacements précis).</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li"><strong>Lumière Trop Intense (Éblouissement)</strong></p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Éblouissement continu (neige d'altitude, désert blanc, lumière persistante)</strong><br>
+    Le personnage subit un <strong>désavantage de -1 à toutes les actions qui nécessitent de voir</strong> tant qu'il ne protège pas ses yeux.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li-level2"><strong>Flash soudain</strong><br>
+    Peut infliger la conséquence narrative <strong>Aveuglement</strong> (<em>désavantage de -1 à toutes les actions</em> jusqu'à ce que la vue revienne, conformément au <a href="javascript:void(0)" onclick="navigateToDocSection('livret1', 'section-impact', 'livret1-1', 'section-visibilite', 'Livret 1.1 : Milieux Extrêmes')" class="codex-link">Livret 1</a>).</p>
+</div>
+<div class="card-end"></div>
+
+<h2 id="section-bti-milieux" class="content-section">5. Intégration au Bilan Tactique Initial (Livret 6)</h2>
+
+<div class="card-start"></div>
+<div class="rule-item">
+    <p>Lorsqu'une scène d'action ou de combat se déroule dans un milieu extrême, la section <strong>Facteurs environnementaux</strong> du <code>[BTI-TRANSMISSION]</code> précise explicitement :</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li">La <strong>zone gravitationnelle</strong> active (<em>Gravité Infime, Faible, Normale, Inversée, Élevée, Extrême</em>) ainsi que la présence éventuelle d'une <strong>ligne de bascule</strong> ou de parois à gravité anormale.</p>
+</div>
+<div class="rule-item">
+    <p class="pseudo-li">Les <strong>conditions climatiques et d'altitude</strong> (froid glacial, chaleur écrasante, air raréfié ou vicié), l'état de la <strong>visibilité</strong> (pénombre, noir complet, lumière aveuglante) et les dangers physiques (rebord d'île flottante, plafond d'eau suspendu), sans jamais chiffrer de malus, de difficulté ni de statistique dans le BTI.</p>
+</div>
+<div class="card-end"></div>
