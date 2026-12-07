@@ -1564,7 +1564,7 @@
                 if (doc.isLore) {
                     if (!renderedLoreFolder) {
                         renderedLoreFolder = true;
-                        const isFolderActive = ['lore_atlas', 'lore_cartes', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'lore_especes', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_ia7'].includes(currentDoc);
+                        const isFolderActive = ['lore_atlas', 'lore_cartes', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'livret1-1', 'lore_especes', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_ia7'].includes(currentDoc);
                         html += `
                             <div class="doc-item">
                                 <div class="doc-header ${isFolderActive ? 'active' : ''}" onclick="toggleLoreFolder()">
@@ -1755,6 +1755,19 @@
                 <div class="index-item ${isEthActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isEthActive ? '600' : 'normal'};" onclick="selectDocument('lore_annexe5')">
                     <span>${docEth.icon} ${docEth.title}</span>
                 </div>
+            `;
+
+            // 6 bis. Livret 1.1 : Milieux Extrêmes
+            const docMilieux = documents.find(d => d.id === 'livret1-1');
+            const isMilieuxActive = currentDoc === 'livret1-1';
+            let milieuxAccordion = (isMilieuxActive && expandedId === 'livret1-1' && currentIndex && currentIndex.length > 0)
+                ? `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderIndexAccordion()}</div>`
+                : '';
+            html += `
+                <div class="index-item ${isMilieuxActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isMilieuxActive ? '600' : 'normal'};" onclick="selectDocument('livret1-1')">
+                    <span>${docMilieux.icon} ${docMilieux.title}</span>
+                </div>
+                ${milieuxAccordion}
             `;
 
             // 6 bis. Annexe 6 : Nouvelles Espèces
