@@ -147,6 +147,16 @@ const TRAME_Exporteur = (function() {
             );
         }
 
+        // Cas C bis : Le Bestiaire de l'Archipel (HTML introductif + data JS)
+        if (doc.id === 'livret5-1' && window.TRAME_Bestiaire_Archipel) {
+            const res = await fetch(doc.file);
+            const raw = await res.text();
+            return raw.replace(
+                '<div id="bestiaire-archipel-dynamic-container">',
+                '<div id="bestiaire-archipel-dynamic-container">' + window.TRAME_Bestiaire_Archipel.renderView('type')
+            );
+        }
+
         // Cas D : Fichier Markdown direct (.md)
         if (doc.file.endsWith('.md')) {
             const res = await fetch(doc.file);
@@ -273,7 +283,8 @@ const TRAME_Exporteur = (function() {
                 const brut = await recupererContenuDocument(doc);
                 const mdTxt = doc.file.endsWith('.md') ? brut.trim() : htmlToMarkdown(brut);
                 if (mdTxt) {
-                    chapitres.push(mdTxt);
+                    const entete = mdTxt.startsWith('# ') ? '' : `# ${doc.title}\n\n`;
+                    chapitres.push(entete + mdTxt);
                 }
             }
 
