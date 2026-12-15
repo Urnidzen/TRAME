@@ -1648,7 +1648,7 @@
                         let isPagureSansExoTalentBonus = isPagureSansExo && (t.id === 'aptitude_feline');
                         let isPagureSansExoTalentMalus = isPagureSansExo && (t.id === 'mecanique' || t.id === 'fourberie');
                         
-                        let displayedBonusInt = baseBonusInt + (isDragonTalent ? 1 : 0) + polymorphMalus + (isPagureSansExoTalentBonus ? 1 : 0) - (isPagureSansExoTalentMalus ? 1 : 0);
+                        let displayedBonusInt = baseBonusInt + (isDragonTalent ? 1 : 0) + (isPagureSansExoTalentBonus ? 1 : 0) - (isPagureSansExoTalentMalus ? 1 : 0);
                         
                         let currentBonus = displayedBonusInt === 0 ? "" : (displayedBonusInt > 0 ? "+" + displayedBonusInt : displayedBonusInt.toString());
 
