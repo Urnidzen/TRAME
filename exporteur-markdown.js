@@ -125,6 +125,298 @@ const TRAME_Exporteur = (function() {
         return texte.trim();
     }
 
+    // 1 bis. Conversion complète d'un profil de personnage (TRAME_Registre) en Markdown
+    const FICHE_DATA = {
+        WEAPONS: {
+            "Dragon": { stats: { init: "-", magie: 0 }, items: ["Griffes ou Morsure", "Souffle"] },
+            "Pagure": { stats: { init: "4", magie: 0 }, items: ["Tentacules"] },
+            "Distance": { stats: { init: "1/7", magie: -1 }, items: ["Arc", "Arbalète", "Fronde", "Arc en Bois de Tréant"] },
+            "Focalisateur": { stats: { init: "6", magie: 0 }, items: ["Grimoire", "Chapelet", "Bâton", "Grimoire de l'Érudit"] },
+            "Longue": { stats: { init: "4", magie: -1 }, items: ["Lance (Longue)", "Épée à deux mains", "Hache à deux mains", "Masse à deux mains", "Lance Diam. (Longue)", "Hache Lun. (2 mains)", "Épée à deux mains lun."] },
+            "Moyenne": { stats: { init: "5", magie: -1 }, items: ["Épée", "Hache", "Masse", "Lance (1 main)", "Fléau", "Épée Lun.", "Hache Lun.", "Lance Diam. (1 main)"] },
+            "Courte": { stats: { init: "6", magie: -1 }, items: ["Dague", "Épée courte", "Torche", "Main Libre"] }
+        },
+        MAGIC_EFFECTS: {
+            "Arc en Bois de Tréant": "+1 Attaque Directe",
+            "Épée Lun.": "+1 Attaque Circulaire",
+            "Épée à deux mains lun.": "+1 Attaque Circulaire",
+            "Hache Lun.": "+1 Attaque Circulaire",
+            "Hache Lun. (2 mains)": "+1 Attaque Circulaire",
+            "Lance Diam. (1 main)": "+1 Attaque Directe",
+            "Lance Diam. (Longue)": "+1 Attaque Directe",
+            "Grimoire de l'Érudit": "+1 Savoir Académique"
+        },
+        ARMORS: {
+            "Aucune": { label: "Sans Armure", dur: 0, res: 0, malus: [] },
+            "Naturelle_Cuir_Ecailles": { label: "Naturelle (cuir et écailles)", dur: 20, res: 3, malus: [] },
+            "Gambison": { label: "Gambison sans Casque", dur: 6, res: 1, malus: ["magie"] },
+            "Gambison_Casque": { label: "Gambison avec Casque", dur: 6, res: 1, malus: ["magie", "perception", "aptitude_feline"] },
+            "Cuir": { label: "Cuir sans Casque", dur: 6, res: 1, malus: ["magie"] },
+            "Cuir_Casque": { label: "Cuir avec Casque", dur: 6, res: 1, malus: ["magie", "perception", "aptitude_feline"] },
+            "Cotte_Maille": { label: "Cotte de mailles sans Casque", dur: 8, res: 2, malus: ["magie", "mecanique", "fourberie"] },
+            "Cotte_Maille_Casque": { label: "Cotte de mailles avec Casque", dur: 8, res: 2, malus: ["magie", "mecanique", "fourberie", "perception", "aptitude_feline"] },
+            "Brigandine": { label: "Brigandine sans Casque", dur: 8, res: 2, malus: ["magie", "aptitude_feline", "athletisme"] },
+            "Brigandine_Casque": { label: "Brigandine avec Casque", dur: 8, res: 2, malus: ["magie", "aptitude_feline", "athletisme", "perception", "aptitude_feline"] },
+            "Harnois": { label: "Harnois sans Casque", dur: 10, res: 3, malus: ["magie", "mecanique", "fourberie", "aptitude_feline", "athletisme", "perception"] },
+            "Harnois_Casque": { label: "Harnois avec Casque", dur: 10, res: 3, malus: ["magie", "mecanique", "fourberie", "aptitude_feline", "athletisme", "perception", "perception", "aptitude_feline"] },
+            "Carapace_Pagure_1": { label: "Carapace fine (+1) sans Casque", dur: 6, res: 1, malus: ["magie", "mecanique", "fourberie"] },
+            "Carapace_Pagure_1_Casque": { label: "Carapace fine (+1) avec Casque", dur: 6, res: 1, malus: ["magie", "mecanique", "fourberie", "perception", "aptitude_feline"] },
+            "Carapace_Pagure_2": { label: "Carapace épaisse (+2) sans Casque", dur: 8, res: 2, malus: ["magie", "mecanique", "fourberie"] },
+            "Carapace_Pagure_2_Casque": { label: "Carapace épaisse (+2) avec Casque", dur: 8, res: 2, malus: ["magie", "mecanique", "fourberie", "perception", "aptitude_feline"] },
+            "Carapace_Pagure_3": { label: "Carapace titan (+3) sans Casque", dur: 10, res: 3, malus: ["magie", "mecanique", "fourberie"] },
+            "Carapace_Pagure_3_Casque": { label: "Carapace titan (+3) avec Casque", dur: 10, res: 3, malus: ["magie", "mecanique", "fourberie", "perception", "aptitude_feline"] },
+            "Cuir_Dragon": { label: "Cuir de dragon sans Casque", dur: 6, res: 1, malus: [] },
+            "Cuir_Dragon_Casque": { label: "Cuir de dragon avec Casque", dur: 6, res: 1, malus: ["perception", "aptitude_feline"] },
+            "Cotte_Maille_Elfique": { label: "Cotte de mailles elfique sans Casque", dur: 8, res: 2, malus: ["magie"] },
+            "Cotte_Maille_Elfique_Casque": { label: "Cotte de mailles elfique avec Casque", dur: 8, res: 2, malus: ["magie", "perception", "aptitude_feline"] },
+            "Cotte_Maille_Elfique_Draconique": { label: "Cotte de mailles elf. draco. sans Casque", dur: 8, res: 2, malus: [] },
+            "Cotte_Maille_Elfique_Draconique_Casque": { label: "Cotte de mailles elf. draco. avec Casque", dur: 8, res: 2, malus: ["perception", "aptitude_feline"] },
+            "Gambison_Nain": { label: "Gambison nain sans Casque", dur: 20, res: 2, malus: ["magie"] },
+            "Gambison_Nain_Casque": { label: "Gambison nain avec Casque", dur: 20, res: 2, malus: ["magie", "perception", "aptitude_feline"] },
+            "Gambison_Nain_Draconique": { label: "Gambison nain draco. sans Casque", dur: 20, res: 2, malus: [] },
+            "Gambison_Nain_Draconique_Casque": { label: "Gambison nain draco. avec Casque", dur: 20, res: 2, malus: ["perception", "aptitude_feline"] },
+            "Plaques_Naine": { label: "Plaques naines sans Casque", dur: 22, res: 3, malus: ["magie", "aptitude_feline", "athletisme"] },
+            "Plaques_Naine_Casque": { label: "Plaques naines avec Casque", dur: 22, res: 3, malus: ["magie", "aptitude_feline", "athletisme", "perception", "aptitude_feline"] },
+            "Harnois_Draconique": { label: "Harnois draco. sans Casque", dur: 10, res: 3, malus: ["mecanique", "fourberie", "aptitude_feline", "athletisme", "perception"] },
+            "Harnois_Draconique_Casque": { label: "Harnois draco. avec Casque", dur: 10, res: 3, malus: ["mecanique", "fourberie", "aptitude_feline", "athletisme", "perception", "perception", "aptitude_feline"] },
+            "Harnois_Elfique": { label: "Harnois elfique sans Casque", dur: 10, res: 3, malus: ["magie", "aptitude_feline", "athletisme", "perception"] },
+            "Harnois_Elfique_Casque": { label: "Harnois elfique avec Casque", dur: 10, res: 3, malus: ["magie", "aptitude_feline", "athletisme", "perception", "perception", "aptitude_feline"] },
+            "Harnois_Nain": { label: "Harnois nain sans Casque", dur: 24, res: 4, malus: ["magie", "mecanique", "fourberie", "aptitude_feline", "athletisme", "perception"] },
+            "Harnois_Nain_Casque": { label: "Harnois nain avec Casque", dur: 24, res: 4, malus: ["magie", "mecanique", "fourberie", "aptitude_feline", "athletisme", "perception", "perception", "aptitude_feline"] },
+            "Harnois_Elfique_Draconique": { label: "Harnois elf. draco. sans Casque", dur: 10, res: 3, malus: ["aptitude_feline", "athletisme", "perception"] },
+            "Harnois_Elfique_Draconique_Casque": { label: "Harnois elf. draco. avec Casque", dur: 10, res: 3, malus: ["aptitude_feline", "athletisme", "perception", "perception", "aptitude_feline"] },
+            "Harnois_Nain_Draconique": { label: "Harnois nain draco. sans Casque", dur: 24, res: 4, malus: ["mecanique", "fourberie", "aptitude_feline", "athletisme", "perception"] },
+            "Harnois_Nain_Draconique_Casque": { label: "Harnois nain draco. avec Casque", dur: 24, res: 4, malus: ["mecanique", "fourberie", "aptitude_feline", "athletisme", "perception", "perception", "aptitude_feline"] },
+            "Harnois_Nain_Elfique_Draconique": { label: "Harnois nain, elf., draco. sans Casque", dur: 24, res: 4, malus: ["aptitude_feline", "athletisme", "perception"] },
+            "Harnois_Nain_Elfique_Draconique_Casque": { label: "Harnois nain, elf., draco. avec Casque", dur: 24, res: 4, malus: ["aptitude_feline", "athletisme", "perception", "perception", "aptitude_feline"] }
+        },
+        TALENTS: [
+            { id: 'athletisme', label: 'Athlétisme' },
+            { id: 'aptitude_feline', label: 'Aptitude Féline' },
+            { id: 'mecanique', label: 'Mécanique' },
+            { id: 'fourberie', label: 'Fourberie' },
+            { id: 'perception', label: 'Perception' },
+            { id: 'survie', label: 'Survie' },
+            { id: 'savoir_acad', label: 'Savoir Académique' }
+        ],
+        RACE_LABELS: {
+            "HUMAIN": "Humain",
+            "ELFE": "Elfe",
+            "NAIN": "Nain",
+            "ORQUE": "Orque",
+            "PAGURE": "Pagure",
+            "OGRE_MAGE": "Ogre-Mage",
+            "DRAGON": "Dragon Noble"
+        }
+    };
+
+    function getWeaponInfo(weaponName) {
+        if (["Grimoire", "Chapelet", "Bâton", "Grimoire de l'Érudit"].includes(weaponName)) {
+            return { cat: "Focalisateur", init: "6", magie: 0 };
+        }
+        if (weaponName === "Griffes ou Morsure") return { cat: "Dragon", init: "4", magie: 0 };
+        if (weaponName === "Souffle") return { cat: "Dragon", init: "2/8", magie: 0 };
+        for (const [cat, group] of Object.entries(FICHE_DATA.WEAPONS)) {
+            if (group.items.includes(weaponName)) {
+                return { cat, init: group.stats.init, magie: group.stats.magie };
+            }
+        }
+        return { cat: "Courte", init: "-", magie: 0 };
+    }
+
+    function personnageToMarkdown(profile) {
+        const d = profile.content || {};
+        const nom = (d['char-name'] || profile.name || 'Sans Nom').trim();
+        const raceCode = d['race-select'] || 'HUMAIN';
+        const genre = d['gender-select'] || 'MASCULIN';
+        const pa = d['val-pa'] || '0';
+        const blood = d['magical-blood-select'] || '';
+        const shape = d['shape-select'] || '';
+        const yeux = (d['identity-eyes'] || '').trim() || '—';
+        const cheveux = (d['identity-hair'] || '').trim() || '—';
+
+        const isOgreMage = blood === "Sang d'Ogre Mage" || raceCode === "OGRE_MAGE";
+        const isDragon = blood === "Dragon";
+        const isPagure = raceCode === "PAGURE";
+        const isDragonTrueForm = isDragon && (shape === "DRAGON" || !shape);
+        const isPagureSansExo = isPagure && shape === "SANS_EXOSQUELETTE";
+
+        // Normalisation des armes (y compris anciens noms)
+        const weaponLegacy = {
+            "Épée Lunaire": "Épée Lun.",
+            "Hache Lunaire": "Hache Lun.",
+            "Hache Lunaire (2 mains)": "Hache Lun. (2 mains)",
+            "Lance Diamantine (1 main)": "Lance Diam. (1 main)",
+            "Lance Diamantine (Longue)": "Lance Diam. (Longue)",
+            "Épée à deux mains lunaire": "Épée à deux mains lun."
+        };
+        const normWeapon = (val, fallback) => {
+            const v = val || fallback;
+            return weaponLegacy[v] || v;
+        };
+
+        let w1 = normWeapon(d['weapon-select-1'], 'Main Libre');
+        let o1 = normWeapon(d['offhand-select-1'], 'Main Libre');
+        let w2 = normWeapon(d['weapon-select-2'], 'Main Libre');
+        let o2 = normWeapon(d['offhand-select-2'], 'Main Libre');
+
+        if (isDragonTrueForm) {
+            w1 = "Griffes ou Morsure"; o1 = "Occupée";
+            w2 = "Souffle"; o2 = "Occupée";
+        } else if (isPagureSansExo) {
+            w1 = "Tentacules";
+            w2 = "Tentacules";
+        }
+
+        const equipped = [w1, o1, w2, o2];
+
+        const evalWeaponSet = (wp, off) => {
+            const info = getWeaponInfo(wp);
+            const isRightFree = wp === "Main Libre";
+            const isLeftFree = off && (off.includes("Libre") || off.includes("Occupée"));
+            const hasFreeHand = isRightFree || isLeftFree || isPagureSansExo;
+
+            const isRightCat = !["Main Libre", "Torche"].includes(wp);
+            const isLeftCat = off && !["Main Libre", "Main Libre (Incantation)", "Bouclier", "Torche", "Occupée", "Occupée ou Libre"].includes(off);
+            const hasCatalyst = isRightCat || isLeftCat || isOgreMage || isDragon || isPagureSansExo;
+            const canCast = hasFreeHand && hasCatalyst;
+
+            let initTxt = info.init;
+            if (canCast) {
+                const wpInit = (wp === "Bâton") ? "5 (1m) / 4 (2m)" : info.init;
+                initTxt = `Arme ${wpInit} / Sort 2 (lib) 8 (eng)`;
+            } else if (info.init.includes('/')) {
+                const [v1, v2] = info.init.split('/');
+                initTxt = `${v1} (lib) / ${v2} (eng)`;
+            }
+
+            let magieTxt = "imp.";
+            if (hasFreeHand && hasCatalyst) {
+                const val = (info.cat === "Focalisateur" || isOgreMage || isDragon || isPagureSansExo) ? 0 : info.magie;
+                magieTxt = val === 0 ? "0" : val.toString();
+            }
+
+            const effets = [FICHE_DATA.MAGIC_EFFECTS[wp], FICHE_DATA.MAGIC_EFFECTS[off]].filter(Boolean);
+            return { wp, off, initTxt, magieTxt, effets };
+        };
+
+        const set1 = evalWeaponSet(w1, o1);
+        const set2 = evalWeaponSet(w2, o2);
+
+        // Normalisation de l'armure
+        const armorLegacy = {
+            "Légère": "Cuir", "Légère_Heaume": "Cuir_Casque",
+            "Moyenne": "Cotte_Maille", "Moyenne_Heaume": "Cotte_Maille_Casque",
+            "Plaques": "Brigandine", "Plaques_Heaume": "Brigandine_Casque",
+            "Lourde": "Harnois", "Lourde_Heaume": "Harnois_Casque",
+            "Carapace_Pagure": "Carapace_Pagure_2"
+        };
+        let armorKey = d['armor-select'] || 'Aucune';
+        if (armorLegacy[armorKey]) armorKey = armorLegacy[armorKey];
+        if (isDragonTrueForm) armorKey = "Naturelle_Cuir_Ecailles";
+        else if (isPagureSansExo) armorKey = "Aucune";
+
+        const armorData = FICHE_DATA.ARMORS[armorKey] || FICHE_DATA.ARMORS["Aucune"];
+        const baseRes = armorData.res;
+        const headRes = (armorKey.includes("_Heaume") || armorKey.includes("_Casque") || armorKey === "Naturelle_Cuir_Ecailles") ? baseRes : 0;
+        const malusMagieArmure = armorData.malus.includes("magie") ? "-1" : "+0";
+
+        // Caractéristiques d'attaque et de défense
+        const attDirect = d['__clean_input_0'] || '0';
+        const attCircu = d['__clean_input_1'] || '0';
+        const attSaisie = d['stat-att-saisie'] || '0';
+        const attTete = d['__clean_input_2'] || '0';
+        const attTronc = d['stat-att-tronc'] || '0';
+        const attMembres = d['__clean_input_3'] || '0';
+
+        const defDirect = d['__clean_input_4'] || '0';
+        const defCircu = d['__clean_input_5'] || '0';
+        const defSaisie = d['__clean_input_6'] || '0';
+
+        const resNatTete = d['res-nat-tete'] || '0';
+        const resNatTronc = d['res-nat-tronc'] || '0';
+        const resNatMembres = d['res-nat-membres'] || '0';
+
+        // Libellés d'identité
+        const raceLabel = FICHE_DATA.RACE_LABELS[raceCode] || raceCode;
+        const genreLabel = genre.charAt(0) + genre.slice(1).toLowerCase();
+        const labelPoils = isDragonTrueForm ? "Écailles et aura" : (isPagure ? "Tentacules" : "Cheveux");
+
+        let md = `# ${nom}\n\n`;
+        md += `## Identité\n\n`;
+        md += `- **Espèce :** ${raceLabel}\n`;
+        md += `- **Genre :** ${genreLabel}\n`;
+        md += `- **PA :** ${pa}\n`;
+        if (blood) md += `- **Particularité :** ${blood}\n`;
+        if (isDragon && shape) {
+            const shapeLabel = FICHE_DATA.RACE_LABELS[shape] || shape;
+            md += `- **Forme actuelle :** ${shapeLabel}\n`;
+        } else if (isPagure && shape) {
+            md += `- **Forme actuelle :** ${shape === "SANS_EXOSQUELETTE" ? "Sans exosquelette" : "Exosquelette"}\n`;
+        }
+        md += `- **Couleur des yeux :** ${yeux}\n`;
+        md += `- **${labelPoils} :** ${cheveux}\n\n`;
+
+        md += `## Combat\n\n`;
+        md += `| Attaque (Type) | Score | Attaque (Cible) | Score | Défense | Score | Résistance | Nat. | Arm. |\n`;
+        md += `| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n`;
+        md += `| Direct | ${attDirect} | Tête | ${attTete} | vs Direct | ${defDirect} | Tête | ${resNatTete} | +${headRes} |\n`;
+        md += `| Circulaire | ${attCircu} | Tronc | ${attTronc} | vs Circulaire | ${defCircu} | Tronc | ${resNatTronc} | +${baseRes} |\n`;
+        md += `| Saisie | ${attSaisie} | Membres | ${attMembres} | vs Saisie | ${defSaisie} | Membres | ${resNatMembres} | +${baseRes} |\n\n`;
+
+        md += `## Équipement\n\n`;
+        md += `### Armes\n\n`;
+        md += `| Configuration | Main Droite | Main Gauche | Initiative | Malus Magie | Effets |\n`;
+        md += `| --- | --- | --- | --- | --- | --- |\n`;
+        md += `| Configuration 1 | ${set1.wp} | ${set1.off} | ${set1.initTxt} | ${set1.magieTxt} | ${set1.effets.join(', ') || '—'} |\n`;
+        md += `| Configuration 2 | ${set2.wp} | ${set2.off} | ${set2.initTxt} | ${set2.magieTxt} | ${set2.effets.join(', ') || '—'} |\n\n`;
+
+        md += `### Armure\n\n`;
+        md += `- **Type d'armure :** ${armorData.label}\n`;
+        md += `- **Durabilité :** ${armorData.dur}/${armorData.dur}\n`;
+        md += `- **Malus Magie :** ${malusMagieArmure}\n\n`;
+
+        md += `## Talents\n\n`;
+        md += `| Talent | Base | Bonus ou malus | Total sans armure | Armure | Total avec armure |\n`;
+        md += `| --- | --- | --- | --- | --- | --- |\n`;
+
+        const savedTalents = d.__state_talents || {};
+        FICHE_DATA.TALENTS.forEach(t => {
+            const isChecked = !!savedTalents[t.id];
+            const baseScore = isChecked ? 1 : 0;
+            const armorMalus = -(armorData.malus.filter(m => m === t.id).length);
+            const magicBonus = (t.id === 'savoir_acad' && equipped.includes("Grimoire de l'Érudit")) ? 1 : 0;
+            const baseBonusInt = parseInt(savedTalents[t.id + "_bonus"]) || 0;
+            const isDragonTalent = isDragon && (t.id === 'athletisme' || t.id === 'perception');
+            const isPagureBonus = isPagureSansExo && (t.id === 'aptitude_feline');
+            const isPagureMalus = isPagureSansExo && (t.id === 'mecanique' || t.id === 'fourberie');
+
+            const totalBonusInt = baseBonusInt + magicBonus + (isDragonTalent ? 1 : 0) + (isPagureBonus ? 1 : 0) - (isPagureMalus ? 1 : 0);
+            const bonusDisplay = totalBonusInt === 0 ? "0" : (totalBonusInt > 0 ? `+${totalBonusInt}` : `${totalBonusInt}`);
+            const totalSansArmure = baseScore + totalBonusInt;
+            const totalAvecArmure = totalSansArmure + armorMalus;
+            const armorDisplay = armorMalus === 0 ? "0" : `${armorMalus}`;
+            const coche = isChecked ? "[x]" : "[ ]";
+
+            md += `| ${coche} ${t.label} | ${baseScore} | ${bonusDisplay} | ${totalSansArmure} | ${armorDisplay} | ${totalAvecArmure} |\n`;
+        });
+
+        const notesMain = (d['__area_0'] || '').trim();
+        const notesExtra = (d['notes-extra'] || '').trim();
+        const hasExtraPage = d['notes-page-enabled'] === '1' || d['notes-page-enabled'] === true || d['notes-page-enabled'] === 'true';
+
+        if (notesMain || (hasExtraPage && notesExtra)) {
+            md += `\n## Notes\n\n`;
+            if (notesMain) md += `${notesMain}\n`;
+            if (hasExtraPage && notesExtra) {
+                if (notesMain) md += `\n### Notes supplémentaires\n\n`;
+                md += `${notesExtra}\n`;
+            }
+        }
+
+        return md.trim();
+    }
+
     // 2. Récupération du contenu de chaque document du site
     async function recupererContenuDocument(doc) {
         // Cas A : L'Atlas (généré par les scripts en mémoire)
@@ -233,6 +525,29 @@ const TRAME_Exporteur = (function() {
             `;
         });
 
+        const profils = (typeof TRAME_Registre !== 'undefined') ? TRAME_Registre.getAllProfiles() : [];
+        if (profils.length > 0) {
+            html += `
+                <div style="margin-top:12px; margin-bottom:8px; border-top:2px solid #7c2d12; border-bottom:1px dashed rgba(0,0,0,0.2); padding:8px 0 6px 0;">
+                    <label style="cursor:pointer; font-weight:bold; color:#7c2d12; font-family:'Cinzel',serif; font-size:0.85rem; display:flex; align-items:center; gap:8px;">
+                        <input type="checkbox" id="exportPersosMasterCb" onchange="TRAME_Exporteur.cocherTousPersos(this.checked)" style="width:16px; height:16px; cursor:pointer;">
+                        Fiches de Personnages (${profils.length})
+                    </label>
+                </div>
+            `;
+            profils.forEach(p => {
+                const nomPerso = (p.content && p.content['char-name']) || p.name || 'Sans Nom';
+                html += `
+                    <div style="margin-bottom:4px; padding-left:6px;">
+                        <label style="cursor:pointer; display:flex; align-items:center; gap:8px;">
+                            <input type="checkbox" class="export-perso-cb" value="${p.id}" style="width:16px; height:16px; cursor:pointer;">
+                            <span>📝 ${nomPerso}</span>
+                        </label>
+                    </div>
+                `;
+            });
+        }
+
         html += `
                 </div>
 
@@ -259,27 +574,51 @@ const TRAME_Exporteur = (function() {
         document.querySelectorAll('.export-doc-cb').forEach(cb => cb.checked = etat);
     }
 
+    function cocherTousPersos(etat) {
+        document.querySelectorAll('.export-perso-cb').forEach(cb => cb.checked = etat);
+    }
+
     // 5. Exécution de l'exportation
     async function executerExport(mode) {
-        const coches = Array.from(document.querySelectorAll('.export-doc-cb:checked')).map(cb => cb.value);
-        if (coches.length === 0) {
-            alert('Veuillez cocher au moins un document.');
+        const cochesDocs = Array.from(document.querySelectorAll('.export-doc-cb:checked')).map(cb => cb.value);
+        const cochesPersos = Array.from(document.querySelectorAll('.export-perso-cb:checked')).map(cb => cb.value);
+
+        if (cochesDocs.length === 0 && cochesPersos.length === 0) {
+            alert('Veuillez cocher au moins un document ou un personnage.');
             return;
         }
 
         fermerModale();
         const liste = (typeof documents !== 'undefined') ? documents : (window.documents || []);
-        const selection = liste.filter(d => coches.includes(d.id));
+        const selectionDocs = liste.filter(d => cochesDocs.includes(d.id));
+        const tousProfils = (typeof TRAME_Registre !== 'undefined') ? TRAME_Registre.getAllProfiles() : [];
+        const selectionPersos = tousProfils.filter(p => cochesPersos.includes(p.id));
 
         if (mode === 'unique') {
-            let texteGlobal = '# Sommaire de la Compilation\n\n**Documents inclus dans ce fichier :**\n';
-            selection.forEach((doc, i) => {
-                texteGlobal += `${i + 1}. ${doc.title} — ${doc.subtitle}\n`;
-            });
-            texteGlobal += '\n---\n\n';
+            let texteGlobal = '# Sommaire de la Compilation\n\n';
+            let idx = 1;
+
+            if (selectionDocs.length > 0) {
+                texteGlobal += '**Documents inclus dans ce fichier :**\n';
+                selectionDocs.forEach(doc => {
+                    texteGlobal += `${idx++}. ${doc.title} — ${doc.subtitle}\n`;
+                });
+                texteGlobal += '\n';
+            }
+
+            if (selectionPersos.length > 0) {
+                texteGlobal += '**Fiches de personnages incluses :**\n';
+                selectionPersos.forEach(p => {
+                    const nom = (p.content && p.content['char-name']) || p.name || 'Sans Nom';
+                    texteGlobal += `${idx++}. Fiche de personnage : ${nom}\n`;
+                });
+                texteGlobal += '\n';
+            }
+
+            texteGlobal += '---\n\n';
 
             const chapitres = [];
-            for (const doc of selection) {
+            for (const doc of selectionDocs) {
                 const brut = await recupererContenuDocument(doc);
                 const mdTxt = doc.file.endsWith('.md') ? brut.trim() : htmlToMarkdown(brut);
                 if (mdTxt) {
@@ -288,17 +627,39 @@ const TRAME_Exporteur = (function() {
                 }
             }
 
+            for (const perso of selectionPersos) {
+                chapitres.push(personnageToMarkdown(perso));
+            }
+
             texteGlobal += chapitres.join('\n\n---\n\n');
-            telechargerMarkdown('Compilation_TRAME.md', texteGlobal);
+            const nomSortie = (selectionDocs.length === 0 && selectionPersos.length === 1)
+                ? `TRAME_Heros_${((selectionPersos[0].content && selectionPersos[0].content['char-name']) || selectionPersos[0].name || 'Sans_Nom').replace(/[^\wÀ-ÿ0-9-_]/g, '_')}.md`
+                : 'Compilation_TRAME.md';
+            telechargerMarkdown(nomSortie, texteGlobal);
 
         } else if (mode === 'zip' && typeof JSZip !== 'undefined') {
             const zip = new JSZip();
 
-            for (const doc of selection) {
+            for (const doc of selectionDocs) {
                 const brut = await recupererContenuDocument(doc);
                 const mdTxt = doc.file.endsWith('.md') ? brut.trim() : htmlToMarkdown(brut);
                 const nomFichier = `${doc.title.replace(/[^\wÀ-ÿ0-9-_]/g, '_')}.md`;
                 zip.file(nomFichier, mdTxt);
+            }
+
+            const nomsUtilises = {};
+            for (const perso of selectionPersos) {
+                let baseNom = ((perso.content && perso.content['char-name']) || perso.name || 'Sans_Nom')
+                    .trim()
+                    .replace(/[^\wÀ-ÿ0-9-_]/g, '_');
+                if (nomsUtilises[baseNom]) {
+                    nomsUtilises[baseNom]++;
+                    baseNom = `${baseNom}_(${nomsUtilises[baseNom]})`;
+                } else {
+                    nomsUtilises[baseNom] = 1;
+                }
+                const chemin = selectionDocs.length > 0 ? `Personnages/TRAME_Heros_${baseNom}.md` : `TRAME_Heros_${baseNom}.md`;
+                zip.file(chemin, personnageToMarkdown(perso));
             }
 
             const blob = await zip.generateAsync({ type: 'blob' });
@@ -317,6 +678,7 @@ const TRAME_Exporteur = (function() {
         ouvrir: ouvrirModale,
         fermerModale: fermerModale,
         cocherTout: cocherTout,
+        cocherTousPersos: cocherTousPersos,
         executerExport: executerExport
     };
 
