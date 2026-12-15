@@ -1014,7 +1014,7 @@
             
             { id: 'lore_ia7', file: 'lore/Livret7-IA.v0.03.md', icon: '🤖', title: 'Livret 7 : Automatisation IA', subtitle: 'Protocoles Mode A / B', isLore: true },
             
-            { id: 'fiche', file: 'Fiche de personnage.v0.93.html', icon: '📝', title: 'Fiche de Personnage', subtitle: 'Interactive' },
+            { id: 'fiche', file: 'Fiche de personnage.v0.94.html', icon: '📝', title: 'Fiche de Personnage', subtitle: 'Interactive' },
             { id: 'contact', file: 'contact.html', icon: '💬', title: 'Contact & Discussions', subtitle: "Échangez sur le TRAME" }
         ];
 
@@ -2117,7 +2117,7 @@
             printIframe.style.left = '-9999px';
             printIframe.style.width = '794px';
             printIframe.style.height = '1123px';
-            printIframe.src = `Fiche de personnage.v0.93.html?uid=${id}`;
+            printIframe.src = `Fiche de personnage.v0.94.html?uid=${id}`;
 
             // 1. On prépare l'écouteur d'impression AVANT de fermer le document
           printIframe.onload = () => {
@@ -2229,7 +2229,7 @@
           const allProfiles = TRAME_Registre.getAllProfiles();
           const profiles = allProfiles.filter(p => selectedIds.includes(p.id));
 
-          const response = await fetch('Fiche de personnage.v0.93.html');
+          const response = await fetch('Fiche de personnage.v0.94.html');
           const htmlText = await response.text();
 
           const parser = new DOMParser();
