@@ -1597,10 +1597,23 @@
                 const container = find('talents-container');
                 if (container) {
                     container.innerHTML = '';
+                    const hideArmorCols = (armor === "Aucune" || armor === "Naturelle_Cuir_Ecailles");
                     const table = document.createElement('table');
                     table.style.cssText = "width:100%; border-collapse:collapse; table-layout:fixed;";
                     
-                    table.innerHTML = `
+                    table.innerHTML = hideArmorCols ? `
+                        <colgroup>
+                            <col style="width: auto;">
+                            <col style="width: 45px;">
+                            <col style="width: 60px;">
+                            <col style="width: 55px;">
+                        </colgroup>
+                        <tr style="border-bottom: 1px solid rgba(0, 0, 0, 0.4);">
+                            <th class="text-[8px] font-black uppercase text-black text-left" style="vertical-align:bottom; padding-bottom: 2px;"></th>
+                            <th class="text-[8px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 2px;">Base</th>
+                            <th class="text-[8px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 2px;">Bonus ou malus</th>
+                            <th class="text-[8px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 2px;">Total</th>
+                        </tr>` : `
                         <colgroup>
                             <col style="width: auto;">
                             <col style="width: 38px;">
@@ -1652,6 +1665,11 @@
 
                         const cellStyle = "padding:2px 0; border-bottom:1px solid rgba(0,0,0,0.2); text-align:center; font-weight:700; font-size:1.2rem; line-height:1.2; vertical-align:middle; font-family:'Spectral', serif; color:#000000;";
 
+                        const armorCellsHtml = hideArmorCols
+                            ? ''
+                            : `<td class="clickable-cell" style="${cellStyle} cursor:pointer;">${armorDisplay}</td>
+                               <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${totalAvecArmure}</td>`;
+
                         row.innerHTML = `
                             <td class="clickable-cell" style="padding:2px 0; border-bottom:1px solid rgba(0,0,0,0.2); vertical-align:middle; cursor:pointer;">
                                 <div class="check-box ${isChecked ? 'active' : ''}"></div>
@@ -1670,8 +1688,7 @@
                                 </select>
                             </td>
                             <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${totalSansArmure}</td>
-                            <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${armorDisplay}</td>
-                            <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${totalAvecArmure}</td>
+                            ${armorCellsHtml}
                         `;
 
                         row.querySelectorAll('.clickable-cell').forEach(cell => {
