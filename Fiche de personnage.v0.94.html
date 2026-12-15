@@ -176,8 +176,8 @@
             background-color: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(0, 0, 0, 0.3);
             width: 100%; 
-            height: 330px; 
-            resize: none;
+            height: 60mm; 
+            resize: none; 
             padding: 0 8px;
             font-family: 'Cormorant Garamond', serif; 
             font-weight: 600; 
@@ -583,8 +583,8 @@
                                 </td>
 
                                 <td style="width: 35%; padding-left: 2%; border-left: 2px solid rgba(0, 0, 0, 0.2); vertical-align: top;">
-                                    <h2 class="font-title text-sm font-black uppercase border-b-2 border-black/40 pb-1 mb-1 text-black">Notes</h2>
-                                    <textarea class="area-textarea"></textarea>
+                                    <h2 class="font-title text-sm font-black uppercase border-b-2 border-black/40 pb-1 mb-2 text-black">Talents</h2>
+                                    <div data-id="talents-container"></div>
                                 </td>
                             </tr>
                         </table>
@@ -595,14 +595,10 @@
 
                 <tr>
                     <td colspan="2">
-                        <h2 class="font-title text-xl font-black uppercase border-l-4 border-black pl-3 mb-2 text-black">🎯 Talents</h2>
-                        <table style="width:100%; border:1px solid rgba(0, 0, 0, 0.3); background-color: rgba(0,0,0,0.05); border-radius:4px;">
-                            <tr>
-                                <td style="padding:10px;">
-                                    <div data-id="talents-container"></div>
-                                </td>
-                            </tr>
-                        </table>
+                        <div style="width: 100%;">
+                            <h3 class="font-title text-xs font-black uppercase mb-1 text-black">Notes</h3>
+                            <textarea class="area-textarea"></textarea>
+                        </div>
                     </td>
                 </tr>
             </table>
@@ -1226,12 +1222,12 @@
 
         const talentsList = [
             { id: 'athletisme', label: 'Athlétisme' },
-            { id: 'aptitude_feline', label: 'Aptitude Féline' },
+            { id: 'aptitude_feline', label: 'Apti. Féline' },
             { id: 'mecanique', label: 'Mécanique' },
             { id: 'fourberie', label: 'Fourberie' },
             { id: 'perception', label: 'Perception' },
             { id: 'survie', label: 'Survie' },
-            { id: 'savoir_acad', label: 'Savoir Académique' }
+            { id: 'savoir_acad', label: 'Savoir Acad.' }
         ];
 
         function initWeaponSelect() {
@@ -1606,6 +1602,8 @@
 
                 const container = find('talents-container');
                 if (container) {
+                    const hasArmor = armorEl.value !== "Aucune";
+
                     container.innerHTML = '';
                     const table = document.createElement('table');
                     table.style.cssText = "width:100%; border-collapse:collapse; table-layout:fixed;";
@@ -1613,26 +1611,22 @@
                     table.innerHTML = `
                         <colgroup>
                             <col style="width: auto;">
-                            <col style="width: 75px;">
-                            <col style="width: 75px;">
-                            <col style="width: 105px;">
-                            <col style="width: 75px;">
-                            <col style="width: 105px;">
+                            <col style="width: 30px;">
+                            ${hasArmor ? '<col style="width: 30px;">' : ''}
+                            <col style="width: 30px;">
                         </colgroup>
                         <tr style="border-bottom: 1px solid rgba(0, 0, 0, 0.4);">
-                            <th class="text-[9px] font-black uppercase text-black text-left" style="vertical-align:bottom; padding-bottom: 3px;">Talent</th>
-                            <th class="text-[9px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 3px;">Base</th>
-                            <th class="text-[9px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 3px;">Bonus</th>
-                            <th class="text-[9px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 3px;">Total sans armure</th>
-                            <th class="text-[9px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 3px;">Armure</th>
-                            <th class="text-[9px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 3px;">Total avec armure</th>
+                            <td class="text-[8px] font-black uppercase text-black text-right pr-2" style="vertical-align:bottom; padding-bottom: 2px;">${hasArmor ? 'ARMURE :' : ''}</td>
+                            <td class="text-[8px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 2px;">${hasArmor ? 'SANS' : 'SCORE'}</td>
+                            ${hasArmor ? '<td class="text-[8px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 2px;">AVEC</td>' : ''}
+                            <td class="text-[8px] font-black uppercase text-black text-center" style="vertical-align:bottom; padding-bottom: 2px;">BONUS</td>
                         </tr>`;
 
                     talentsList.forEach(t => {
                         const isChecked = state.talents[t.id];
-                        const baseScore = isChecked ? 1 : 0; 
-                        
+                        let baseScore = isChecked ? 1 : 0; 
                         let armorMalus = 0;
+                        
                         if (armorData && armorData.malus) {
                             const count = armorData.malus.filter(m => m === t.id).length;
                             armorMalus = -count;
@@ -1643,34 +1637,41 @@
                             magicBonus = 1;
                         }
 
-                        const bonusKey = t.id + "_bonus";
-                        const baseBonusInt = parseInt(state.talents[bonusKey]) || 0;
-                        const isDragonTalent = isDragon && (t.id === 'athletisme' || t.id === 'perception');
-                        const isPagureSansExoTalentBonus = isPagureSansExo && (t.id === 'aptitude_feline');
-                        const isPagureSansExoTalentMalus = isPagureSansExo && (t.id === 'mecanique' || t.id === 'fourberie');
+                        let scoreSansArmure = baseScore + magicBonus;
+                        let scoreAvecArmure = scoreSansArmure + armorMalus;
 
-                        const totalBonusInt = baseBonusInt + magicBonus + (isDragonTalent ? 1 : 0) + (isPagureSansExoTalentBonus ? 1 : 0) - (isPagureSansExoTalentMalus ? 1 : 0);
-                        const currentBonus = totalBonusInt === 0 ? "" : (totalBonusInt > 0 ? "+" + totalBonusInt : totalBonusInt.toString());
+                        let bonusKey = t.id + "_bonus";
+                        let baseBonusInt = parseInt(state.talents[bonusKey]) || 0;
+                        
+                        let isDragonTalent = isDragon && (t.id === 'athletisme' || t.id === 'perception');
 
-                        const totalSansArmure = baseScore + totalBonusInt;
-                        const totalAvecArmure = totalSansArmure + armorMalus;
-                        const armorDisplay = armorMalus === 0 ? "0" : armorMalus.toString();
+                        let isPagureSansExoTalentBonus = isPagureSansExo && (t.id === 'aptitude_feline');
+                        let isPagureSansExoTalentMalus = isPagureSansExo && (t.id === 'mecanique' || t.id === 'fourberie');
+                        
+                        let displayedBonusInt = baseBonusInt + (isDragonTalent ? 1 : 0) + (isPagureSansExoTalentBonus ? 1 : 0) - (isPagureSansExoTalentMalus ? 1 : 0);
+                        
+                        let currentBonus = displayedBonusInt === 0 ? "" : (displayedBonusInt > 0 ? "+" + displayedBonusInt : displayedBonusInt.toString());
 
                         const row = document.createElement('tr');
                         row.onmouseover = () => row.style.backgroundColor = 'rgba(0,0,0,0.05)';
                         row.onmouseout = () => row.style.backgroundColor = 'transparent';
 
-                        const cellStyle = "padding:2px 0; border-bottom:1px solid rgba(0, 0, 0, 0.4); text-align:center; font-weight:700; font-size:1.3rem; line-height:1.2; vertical-align:middle; font-family:'Spectral', serif; color:#000000;";
-
-                        row.innerHTML = `
-                            <td class="clickable-cell" style="padding:2px 0; border-bottom:1px solid rgba(0, 0, 0, 0.4); vertical-align:middle; cursor:pointer;">
+                        let cellsHTML = `
+                            <td class="clickable-cell" style="padding:4px 0; border-bottom:1px solid rgba(0,0,0,0.2); vertical-align:middle; cursor:pointer;">
                                 <div class="check-box ${isChecked ? 'active' : ''}"></div>
-                                <span style="font-family:'Cinzel', serif; font-weight:800; text-transform:uppercase; font-size:0.8rem; color:#000000; vertical-align:middle;">${t.label}</span>
+                                <span style="font-weight:700; text-transform:uppercase; font-size:0.8rem; color:#000000; vertical-align:middle;">${t.label}</span>
                             </td>
-                            <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${baseScore}</td>
-                            <td style="padding:2px 0; border-bottom:1px solid rgba(0, 0, 0, 0.4); text-align:center; vertical-align:middle;">
-                                <select class="bonus-select" style="width:100%; padding:0; margin:0; text-align:center; text-align-last:center; appearance:none; -webkit-appearance:none; background:transparent; border:none; font-family:'Spectral', serif; font-weight:700; font-size:1.3rem; line-height:1.2; outline:none; cursor:pointer; color:#000000;">
-                                    <option value="" ${currentBonus === "" ? "selected" : ""}>0</option>
+                            <td class="clickable-cell" style="padding:4px 0; border-bottom:1px solid rgba(0,0,0,0.2); text-align:center; font-weight:700; font-size:1.3rem; vertical-align:middle; font-family: 'Spectral', serif; color:#000000; cursor:pointer;">${scoreSansArmure}</td>
+                        `;
+
+                        if (hasArmor) {
+                            cellsHTML += `<td class="clickable-cell" style="padding:4px 0; border-bottom:1px solid rgba(0,0,0,0.2); text-align:center; font-weight:700; font-size:1.3rem; vertical-align:middle; font-family: 'Spectral', serif; color:#000000; cursor:pointer;">${scoreAvecArmure}</td>`;
+                        }
+
+                        cellsHTML += `
+                            <td style="padding:4px 0; border-bottom:1px solid rgba(0,0,0,0.2); text-align:center; vertical-align:middle;">
+                                <select class="bonus-select" style="width:100%; padding:0; margin:0; text-align:center; text-align-last:center; appearance:none; -webkit-appearance:none; background:transparent; border:none; font-family:'Spectral', serif; font-weight:700; font-size:1.3rem; line-height:1.6; outline:none; cursor:pointer; color:#000000;">
+                                    <option value="" ${currentBonus === "" ? "selected" : ""}></option>
                                     <option value="-1" ${currentBonus === "-1" ? "selected" : ""}>-1</option>
                                     <option value="-2" ${currentBonus === "-2" ? "selected" : ""}>-2</option>
                                     <option value="-3" ${currentBonus === "-3" ? "selected" : ""}>-3</option>
@@ -1679,10 +1680,9 @@
                                     <option value="+3" ${currentBonus === "+3" ? "selected" : ""}>+3</option>
                                 </select>
                             </td>
-                            <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${totalSansArmure}</td>
-                            <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${armorDisplay}</td>
-                            <td class="clickable-cell" style="${cellStyle} cursor:pointer;">${totalAvecArmure}</td>
                         `;
+
+                        row.innerHTML = cellsHTML;
 
                         row.querySelectorAll('.clickable-cell').forEach(cell => {
                             cell.onclick = () => {
@@ -1694,13 +1694,12 @@
 
                         const selectEl = row.querySelector('.bonus-select');
                         selectEl.onchange = (e) => {
-                            const selectedInt = parseInt(e.target.value) || 0;
-                            const newBaseInt = selectedInt - magicBonus - (isDragonTalent ? 1 : 0) - (isPagureSansExoTalentBonus ? 1 : 0) + (isPagureSansExoTalentMalus ? 1 : 0);
+                            let selectedInt = parseInt(e.target.value) || 0;
+                            let newBaseInt = selectedInt - (isDragonTalent ? 1 : 0) - (isPagureSansExoTalentBonus ? 1 : 0) + (isPagureSansExoTalentMalus ? 1 : 0);
                             
                             state.talents[bonusKey] = newBaseInt === 0 ? "" : (newBaseInt > 0 ? "+" + newBaseInt : newBaseInt.toString());
                             
                             triggerSave();
-                            updateUI();
                         };
 
                         table.appendChild(row);
