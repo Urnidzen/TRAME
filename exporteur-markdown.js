@@ -380,6 +380,17 @@ const TRAME_Exporteur = (function() {
         md += `| Talent | Base | Bonus ou malus | Total sans armure | Armure | Total avec armure |\n`;
         md += `| --- | --- | --- | --- | --- | --- |\n`;
 
+        const hideArmorCols = (armorKey === "Aucune" || armorKey === "Naturelle_Cuir_Ecailles");
+
+        md += `## Talents\n\n`;
+        if (hideArmorCols) {
+            md += `| Talent | Base | Bonus ou malus | Total |\n`;
+            md += `| --- | --- | --- | --- |\n`;
+        } else {
+            md += `| Talent | Base | Bonus ou malus | Total sans armure | Armure | Total avec armure |\n`;
+            md += `| --- | --- | --- | --- | --- | --- |\n`;
+        }
+
         const savedTalents = d.__state_talents || {};
         FICHE_DATA.TALENTS.forEach(t => {
             const isChecked = !!savedTalents[t.id];
@@ -398,7 +409,11 @@ const TRAME_Exporteur = (function() {
             const armorDisplay = armorMalus === 0 ? "0" : `${armorMalus}`;
             const coche = isChecked ? "[x]" : "[ ]";
 
-            md += `| ${coche} ${t.label} | ${baseScore} | ${bonusDisplay} | ${totalSansArmure} | ${armorDisplay} | ${totalAvecArmure} |\n`;
+            if (hideArmorCols) {
+                md += `| ${coche} ${t.label} | ${baseScore} | ${bonusDisplay} | ${totalSansArmure} |\n`;
+            } else {
+                md += `| ${coche} ${t.label} | ${baseScore} | ${bonusDisplay} | ${totalSansArmure} | ${armorDisplay} | ${totalAvecArmure} |\n`;
+            }
         });
 
         const notesMain = (d['__area_0'] || '').trim();
