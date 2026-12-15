@@ -504,7 +504,7 @@
                                         <tr>
                                             <td class="box-cell">
                                                 <div class="mb-2 border-b border-black/20 pb-1 flex justify-between items-end">
-                                                    <span class="font-title font-black uppercase text-xs text-black">Protection</span>
+                                                    <span class="font-title font-black uppercase text-xs text-black">Armures</span>
                                                 </div>
 
                                                 <table class="w-full">
@@ -1644,8 +1644,6 @@
                         let baseBonusInt = parseInt(state.talents[bonusKey]) || 0;
                         
                         let isDragonTalent = isDragon && (t.id === 'athletisme' || t.id === 'perception');
-                        let isDragonPolymorphed = isDragon && shapeSelect && shapeSelect.value !== "DRAGON";
-                        let polymorphMalus = isDragonPolymorphed ? -1 : 0;
 
                         let isPagureSansExoTalentBonus = isPagureSansExo && (t.id === 'aptitude_feline');
                         let isPagureSansExoTalentMalus = isPagureSansExo && (t.id === 'mecanique' || t.id === 'fourberie');
@@ -1697,7 +1695,7 @@
                         const selectEl = row.querySelector('.bonus-select');
                         selectEl.onchange = (e) => {
                             let selectedInt = parseInt(e.target.value) || 0;
-                            let newBaseInt = selectedInt - (isDragonTalent ? 1 : 0) - polymorphMalus - (isPagureSansExoTalentBonus ? 1 : 0) + (isPagureSansExoTalentMalus ? 1 : 0);
+                            let newBaseInt = selectedInt - (isDragonTalent ? 1 : 0) - (isPagureSansExoTalentBonus ? 1 : 0) + (isPagureSansExoTalentMalus ? 1 : 0);
                             
                             state.talents[bonusKey] = newBaseInt === 0 ? "" : (newBaseInt > 0 ? "+" + newBaseInt : newBaseInt.toString());
                             
