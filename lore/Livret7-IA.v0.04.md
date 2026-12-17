@@ -193,7 +193,7 @@ Executer lorsqu'un personnage choisit l'action "Attaque" :
 - **TypeAttaque :** DIRECT (estoc, jab, tir) / CIRCULAIRE (taille, balayage) / SAISIE (cle, projection) 
 - **Cible :** TETE / TRONC / MEMBRES 
 - **Avantage Tactique :** +1 si situation favorable (surprise, position surelevee, materiel qualite, environnement propice). Bonus ponctuel valide par le MJ au cas par cas. 
-- **Malus Actions Multiples :** Si plus d'une action ou plus d'une cible, malus = (nombre total d'elements - 1). Exemple : 2 cibles = malus -1 aux deux resolutions ; 3 cibles = malus -2. 
+- **Malus Actions Multiples :** Si plus d'une action ou plus d'une cible, malus = (nombre total d'elements - 1). Exemple : 2 cibles = malus -1 aux deux resolutions ; 3 cibles = malus -2. *(Exceptions du Livret 1 : une arme courte dans chaque main permet d'effectuer une attaque par arme courte sans malus de cible ou d'attaque multiple ; dans un combo attaque + manœuvre, le malus d'action multiple s'applique au Score d'Attaque mais pas au Score de Talent de la manœuvre.)*
 
 **Etape 2 : Calcul du Score d'Attaque** 
 Formule : `Score Type + Score Cible + Bonus circonstance - Malus actions multiples` 
@@ -269,8 +269,8 @@ Executer lors d'un lancer de sort :
 - 2 (Expert) : Sort complexe, petite zone, effets puissants 
 - 4 (Maitre) : Sort extremement complexe, grande zone, effets extremement puissants 
 - 7 (Mythique) : Rituel necessitant maitre de haut niveau, impact regional 
-- **Metamorphose/Invocation :** Difficulte = Dangerosite de la creature +1 par creature additionnelle 
-- **Bonus aux caracteristiques/talents :** Difficulte 2 pour un +1 global (maximum +1) 
+- **Métamorphose/Invocation :** Difficulté = Dangerosité de la forme ou de la créature +1 par créature/cible additionnelle. Pour une **Métamorphose** : la Dangerosite de la forme choisie (plus haute somme Type + Cible) ne peut pas excéder la propre statistique brute de combat maximale du lanceur ; le lanceur choisit de conserver ses statistiques d'origine ou d'adopter le profil/stats de base de la forme, perd les facultes physiques/morphologiques liées a sa forme d'origine (armure naturelle, vol/nage/creusage physiques, etc.) et conserve ses capacités d'essence magique ou spirituelle (ex. : Magie Innee, ainsi que les immunités/capacités magiques ou éventuels plafonds de scores de talents brisés)
+- **Bonus aux caracteristiques/talents :** Difficulte 2 pour un +1 global (maximum +1)
   
 **D. Resolution :** 
 Comparaison du niveau de magie (ou stats pertinentes) a la Difficulte : 
@@ -285,7 +285,7 @@ Comparaison du niveau de magie (ou stats pertinentes) a la Difficulte :
 - **Cercle Rituel (2 Mages+) :** Stats du plus experimente +1 par participant supplémentaire (maximum +3). Un seul jet de 1D6 pour le Compteur de Lancement. Tous subissent le malus -1 tant qu'ils se concentrent pour lancer ou maintenir. Minimum 2 participants (lanceur principal inclus) pour lancer ; ensuite, ils peuvent etre relayes sans rupture tant qu'au moins 1 participant reste concentre.
   
 **F. Magie de Restauration (Soins) :** 
-Ne remplit pas de PV. Restaure 1 Point de Durabilite (Armure manufacturée ou naturelle) OU supprime le desavantage de -1 en traitant l'effet narratif associe (Saignement, Aveuglement, Fracture).
+Ne remplit pas de PV. Restaure 1 Point de Durabilite (Armure manufacturée ou naturelle), OU supprime le desavantage de -1 en traitant l'effet narratif associe (Saignement, Aveuglement, Fracture), OU guerit entierement une blessure corporelle ou mentale.
   
 ### 3.4 PHASE DE RESOLUTION : TEST DE TALENT (EXPLORATION)
 
@@ -371,7 +371,7 @@ Compteur de Tours : 4 unites de temps necessaires. Le crochetage reussira au bou
 
 Avant d'envoyer toute reponse contenant une resolution : 
 - [ ] **Mode identifie :** Ai-je annonce clairement Mode A ou Mode B ?
-- [ ] **Dualité de Protection :** Ai-je affiché PT et PN ?
+- [ ] **Dualité de Protection :** Ai-je affiché `PT_base`, `PN_brute` et `PT_eff` ?
 - [ ] **Érosion et Test de Rupture :** Ai-je appliqué l'érosion non plafonnée (`Malus = compteur` lu avant incrémentation), calculé `PN_brute` sans plancher et `PT_eff = max(A, PT_base - Malus)` (uniquement si `PT_base > A`), puis vérifié la condition `A > PN_brute ET A <= PT_eff` (si armure active avec `Durabilité > 0`) ?
   -- Si POSITIF et `A < PT_eff` : Échec de l'attaque, décrémenter durabilité de 1.
   -- Si POSITIF et `A == PT_eff` : Test de Compteur (D6) requis (pas d'Impact immédiat), décrémenter durabilité de 1.
