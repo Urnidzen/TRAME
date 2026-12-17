@@ -492,6 +492,35 @@ const TRAME_Exporteur = (function() {
         URL.revokeObjectURL(url);
     }
 
+    // Définition des catégories de documents pour la modale
+    function classerDocumentsExport(docsExportables) {
+        const idsBase = ['intro', 'livret1', 'livret2', 'livret3', 'livret4', 'livret5'];
+        const idsArchipel = ['annexe1-1', 'livret1-1', 'lore_especes', 'livret3-1', 'livret5-1'];
+        const idsMj = ['lore_mj_style', 'lore_mj_pnj', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'];
+
+        const categories = [
+            { id: 'base', label: 'Livrets de base (0 à 5)', items: [], defaultChecked: true },
+            { id: 'mj', label: 'Livrets MJ & IA', items: [], defaultChecked: false },
+            { id: 'lore_base', label: 'Lore de base', items: [], defaultChecked: false },
+            { id: 'archipel', label: 'Extension — Archipel des Continents Brisés', items: [], defaultChecked: false }
+        ];
+
+        docsExportables.forEach(doc => {
+            if (idsBase.includes(doc.id)) {
+                categories[0].items.push(doc);
+            } else if (doc.group === 'mj' || idsMj.includes(doc.id)) {
+                categories[1].items.push(doc);
+            } else if (idsArchipel.includes(doc.id)) {
+                categories[3].items.push(doc);
+            } else {
+                categories[2].items.push(doc);
+            }
+        });
+
+        // Ne retourner que les catégories non vides (ex: si Lore est verrouillé)
+        return categories.filter(c => c.items.length > 0);
+    }
+
     // 4. Modale de sélection
     function ouvrirModale() {
         const liste = (typeof documents !== 'undefined') ? documents : (window.documents || []);
@@ -507,6 +536,8 @@ const TRAME_Exporteur = (function() {
             return true;
         });
 
+        const categories = classerDocumentsExport(docsExportables);
+
         let modale = document.getElementById('exportMarkdownModal');
         if (!modale) {
             modale = document.createElement('div');
@@ -521,7 +552,7 @@ const TRAME_Exporteur = (function() {
                 
                 <div style="margin-bottom:10px; border-bottom:1px dashed rgba(0,0,0,0.2); padding-bottom:6px;">
                     <label style="cursor:pointer; font-weight:bold; color:#7c2d12; font-family:'Cinzel',serif; font-size:0.85rem; display:flex; align-items:center; gap:8px;">
-                        <input type="checkbox" id="exportMasterCb" checked onchange="TRAME_Exporteur.cocherTout(this.checked)" style="width:16px; height:16px; cursor:pointer;">
+                        <input type="checkbox" id="exportMasterCb" onchange="TRAME_Exporteur.cocherTout(this.checked)" style="width:16px; height:16px; cursor:pointer;">
                         Sélectionner tous les documents
                     </label>
                 </div>
@@ -529,15 +560,26 @@ const TRAME_Exporteur = (function() {
                 <div id="exportDocsList" style="max-height:48vh; overflow-y:auto; margin-bottom:15px; padding-right:5px; font-size:1.05rem;">
         `;
 
-        docsExportables.forEach(doc => {
+        categories.forEach((cat, idx) => {
+            const topBorder = idx === 0 ? '' : 'margin-top:12px; border-top:2px solid #7c2d12; padding-top:8px;';
             html += `
-                <div style="margin-bottom:4px;">
-                    <label style="cursor:pointer; display:flex; align-items:center; gap:8px;">
-                        <input type="checkbox" class="export-doc-cb" value="${doc.id}" checked style="width:16px; height:16px; cursor:pointer;">
-                        <span>${doc.title}</span> <span style="opacity:0.6; font-size:0.85rem;">(${doc.subtitle})</span>
+                <div style="${topBorder} margin-bottom:6px; border-bottom:1px dashed rgba(0,0,0,0.2); padding-bottom:4px;">
+                    <label style="cursor:pointer; font-weight:bold; color:#7c2d12; font-family:'Cinzel',serif; font-size:0.85rem; display:flex; align-items:center; gap:8px;">
+                        <input type="checkbox" class="export-cat-master-cb" data-cat="${cat.id}" ${cat.defaultChecked ? 'checked' : ''} onchange="TRAME_Exporteur.cocherCategorie('${cat.id}', this.checked)" style="width:16px; height:16px; cursor:pointer;">
+                        ${cat.label} (${cat.items.length})
                     </label>
                 </div>
             `;
+            cat.items.forEach(doc => {
+                html += `
+                    <div style="margin-bottom:4px; padding-left:6px;">
+                        <label style="cursor:pointer; display:flex; align-items:center; gap:8px;">
+                            <input type="checkbox" class="export-doc-cb" data-cat="${cat.id}" value="${doc.id}" ${cat.defaultChecked ? 'checked' : ''} style="width:16px; height:16px; cursor:pointer;">
+                            <span>${doc.title}</span> <span style="opacity:0.6; font-size:0.85rem;">(${doc.subtitle})</span>
+                        </label>
+                    </div>
+                `;
+            });
         });
 
         const profils = (typeof TRAME_Registre !== 'undefined') ? TRAME_Registre.getAllProfiles() : [];
@@ -587,12 +629,17 @@ const TRAME_Exporteur = (function() {
 
     function cocherTout(etat) {
         document.querySelectorAll('.export-doc-cb').forEach(cb => cb.checked = etat);
+        document.querySelectorAll('.export-cat-master-cb').forEach(cb => cb.checked = etat);
+    }
+
+    function cocherCategorie(catId, etat) {
+        document.querySelectorAll(`.export-doc-cb[data-cat="${catId}"]`).forEach(cb => cb.checked = etat);
     }
 
     function cocherTousPersos(etat) {
         document.querySelectorAll('.export-perso-cb').forEach(cb => cb.checked = etat);
     }
-
+    
     // 5. Exécution de l'exportation
     async function executerExport(mode) {
         const cochesDocs = Array.from(document.querySelectorAll('.export-doc-cb:checked')).map(cb => cb.value);
@@ -693,6 +740,7 @@ const TRAME_Exporteur = (function() {
         ouvrir: ouvrirModale,
         fermerModale: fermerModale,
         cocherTout: cocherTout,
+        cocherCategorie: cocherCategorie,
         cocherTousPersos: cocherTousPersos,
         executerExport: executerExport
     };
