@@ -240,7 +240,7 @@ Comparaison des scores :
 - Si la durabilité atteint 0 : l'armure est **DETRUITE** (ne fournit plus aucun bonus jusqu'à réparation). Toute future attaque utilisera désormais `PN` uniquement pour la zone concernée (ou pour toutes les zones couvertes par cette armure).
 
 **C. Consequences de l'Impact (si applicable) :** 
-   La conséquence suit d'abord **l'intention déclarée** et **la zone touchée**. Une action d'assommer, de désarmer ou de mise au sol n'entraîne pas la mort. La zone Membres ne permet pas la mort immédiate, mais une blessure grave (hémorragie, perte d'un membre, etc.) peut entraîner la mort par la suite sans soins. La zone Membres ne permet pas la mort.
+   La conséquence suit d'abord **l'intention déclarée** et **la zone touchée**. Une action d'assommer, de désarmer ou de mise au sol n'entraîne pas la mort. La zone Membres ne permet pas la mort immédiate, mais une blessure grave (hémorragie, perte d'un membre, etc.) peut entraîner la mort par la suite sans soins.
    Si l'action ne précise rien et que la zone est la Tête ou le Tronc :
    - **Cible non majeure** (figurant, créature ou PNJ sans enjeu propre) : Mort.
    - **PJ ou PNJ majeur :** Le MJ soupèse si un sursis apporte davantage à l'histoire que la mort. Le sursis n'est jamais l'option par défaut : il doit ouvrir un choix, une information, une dette, une traque ou une image plus forte qu'une mise à mort. S'il ne fait que prolonger la scène d'un tour, la mort est le bon arrêt.
@@ -279,10 +279,10 @@ Comparaison du niveau de magie (ou stats pertinentes) a la Difficulte :
 - Egalite : TEST DE COMPTEUR (D6) 
   
 **E. Maintien d'un sort sur la duree :** 
-- **Individuel :** Lancer 1D6 = Compteur de Maintien (tours sans malus). Une fois a 0, Malus de Maintien (-1 a toutes les statistiques) jusqu'a annulation ou repos complet. 
+- **Individuel :** Lancer 1D6 = Compteur de Maintien (tours sans malus). Une fois a 0, Malus de Maintien (-1 par sort ainsi maintenu a toutes les resolutions) jusqu'a annulation (Rupture, Annulation Tactique ou Sommeil).
 - **Maintien multiple :** Si un lanceur active un nouveau sort à maintenir alors que le Compteur de Maintien d'un sort précédent n'est pas encore à 0, le compteur du premier sort tombe immédiatement à 0 et applique immédiatement le malus d'Action Multiple (-1). Le nouveau sort nécessite ensuite un jet de 1D6 pour son propre Compteur de Maintien.
 - **Rupture :** Si le lanceur subit un Impact ou une Saisie alors qu'il est sous contrecoup (malus actif), le sort cesse immediatement. 
-- **Cercle Rituel (2 Mages+) :** Stats du plus experimente +1 par participant supplémentaire (maximum +3). Un seul jet de 1D6 pour le compteur. Tous subissent le malus -1 tant qu'ils maintiennent. Minimum 2 participants concentres sinon rupture. 
+- **Cercle Rituel (2 Mages+) :** Stats du plus experimente +1 par participant supplémentaire (maximum +3). Un seul jet de 1D6 pour le Compteur de Lancement. Tous subissent le malus -1 tant qu'ils se concentrent pour lancer ou maintenir. Minimum 2 participants (lanceur principal inclus) pour lancer ; ensuite, ils peuvent etre relayes sans rupture tant qu'au moins 1 participant reste concentre.
   
 **F. Magie de Restauration (Soins) :** 
 Ne remplit pas de PV. Restaure 1 Point de Durabilite (Armure manufacturée ou naturelle) OU supprime le desavantage de -1 en traitant l'effet narratif associe (Saignement, Aveuglement, Fracture).
@@ -333,14 +333,14 @@ Mode Execution Python - Calculs algorithmiques confirmes
 
 >>> Execution :
 >>> elkyriel.attaquer(garde, TypeAttaque.DIRECT, Cible.TRONC)
->>> {'A': 3, 'PT': 3, 'PN': 1, 'resultat': 'EGALITE', 'difference': 0}
+>>> {'A': 3, 'PT_base': 3, 'PN_brute': 1, 'PT_eff': 3, 'resultat': 'EGALITE', 'difference': 0, 'compteur_d6': 4}
 
 **Resolution Mecanique :**
-- Attaque (A) : **3** - Protection Totale (PT) : **3** (avec armure)
-- Protection Nue (PN) : **1** (sans armure)
-- **Test de Rupture :** A(3) > PN(1) ET A(3) <= PT(3) -> **POSITIF**
-- **Action :** Durabilité armure : 3 → 2. "L'armure absorbe le choc et perd 1 point de durabilité."
-- **Conséquence :** Egalité. Lance un D6 pour le compteur de persévérance. Pas d'Impact (armure a amorti).
+- Attaque (A) : **3** | Protection Totale de base (PT_base) : **3** (avec armure)
+- Protection Nue brute (PN_brute) : **1** (sans armure, sans plancher) | Protection Totale effective (PT_eff) : **3**
+- **Test de Rupture :** A(3) > PN_brute(1) ET A(3) <= PT_eff(3) -> **POSITIF**
+- **Action :** Durabilité armure : 3 → 2. "Test de Rupture : POSITIF. L'armure évite l'Impact immédiat et perd 1 point de durabilité ; Test de Compteur (D6) requis."
+- **Conséquence :** Egalité. En Mode A, `random.randint(1,6)` donne **4** pour le compteur de persévérance (pas d'Impact immédiat ce tour-ci).
 
 Narration : [Texte descriptif]
 
