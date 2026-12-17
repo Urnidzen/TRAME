@@ -258,7 +258,7 @@ Executer lors d'un lancer de sort :
 **A. Verification des conditions materielles :** 
 - Main libre + Catalyseur (focalisateur magique : Grimoire, Chapelet, Baton — ou arme manufacturée) obligatoire sauf capacite speciale (comme Sang d'Ogre Mage). Une arme tenue à deux mains peut être lâchée d'une main instantanément pour satisfaire cette condition.
 - Si arme manufacturée non-focalisatrice utilisée comme catalyseur : Malus -1 aux résolutions du sort (y compris les sorts sans opposant, hors Parchemin de Sort et exceptions spécifiques).
-- Malus d'armure (Chaleur Arcane) : -1 au Score d'Attaque du sort si le sort cible/inclut un ou des ennemis ET que le lanceur porte une armure (sauf armures spéciales comme le **Cuir de Dragon**, qui annule ce malus pour les sorts).
+- Malus d'armure (Chaleur Arcane) : -1 au Score d'Attaque du sort si le sort cible/inclut un ou des ennemis ET que le lanceur porte une armure (sauf armures naturelles et/ou spéciales comme le **Cuir de Dragon**, qui annulent ce malus produit par le lancement d'un sort en portant une armure).
 - **Parchemins de Sort :** La lecture d'un parchemin suit l'initiative habituelle des sorts (Priorité 2 Libre ou Priorité 8 Sous Pression) et nécessite un test de Savoir Académique (Difficulté 1). Le sort s'active sans focalisateur ni main libre supplémentaire et ne subit aucun malus lié au port d'une armure ni au catalyseur.
   
 **B. Formulation du sort :** 
@@ -280,7 +280,7 @@ Comparaison du niveau de magie (ou stats pertinentes) a la Difficulte :
   
 **E. Maintien d'un sort sur la duree :** 
 - **Individuel :** Lancer 1D6 = Compteur de Maintien (tours sans malus). Une fois a 0, Malus de Maintien (-1 par sort ainsi maintenu a toutes les resolutions) jusqu'a annulation (Rupture, Annulation Tactique ou Sommeil).
-- **Maintien multiple :** Si un lanceur active un nouveau sort à maintenir alors que le Compteur de Maintien d'un sort précédent n'est pas encore à 0, le compteur du premier sort tombe immédiatement à 0 et applique immédiatement le malus d'Action Multiple (-1). Le nouveau sort nécessite ensuite un jet de 1D6 pour son propre Compteur de Maintien.
+- **Maintien multiple :** Si un lanceur active un nouveau sort à maintenir alors que le Compteur de Maintien d'un sort précédent n'est pas encore à 0, le compteur du premier sort tombe immédiatement à 0 et applique immédiatement le malus d'Action Multiple (-1). Le nouveau sort nécessite ensuite un jet de 1D6 pour son propre Compteur de Maintien. *(L'exception prime, comme celle apportee par **Magie Innee**.)*
 - **Rupture :** Si le lanceur subit un Impact ou une Saisie alors qu'il est sous contrecoup (malus actif), le sort cesse immediatement. 
 - **Cercle Rituel (2 Mages+) :** Stats du plus experimente +1 par participant supplémentaire (maximum +3). Un seul jet de 1D6 pour le Compteur de Lancement. Tous subissent le malus -1 tant qu'ils se concentrent pour lancer ou maintenir. Minimum 2 participants (lanceur principal inclus) pour lancer ; ensuite, ils peuvent etre relayes sans rupture tant qu'au moins 1 participant reste concentre.
   
