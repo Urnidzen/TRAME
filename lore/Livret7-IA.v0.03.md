@@ -156,13 +156,13 @@ Si deux personnages ont la meme priorite numerique :
 - Cette distance peut etre augmentee avec un talent d'Athletisme (+1) 
 - Si le terrain est complexe, necessite aussi Acrobatie (+1) 
 - Se desengager (quitter un engagement au corps-a-corps) : necessite Acrobatie sauf circonstance particuliere (desavantage de l'adversaire ou avantage tactique) 
-  
+
 **D. Limite d'Engagement (Loi du Surnombre) :**
-Seuls 4 adversaires de taille humaine peuvent engager une cible au corps-a-corps simultanement : Face, Dos, Flanc Gauche, Flanc Droit. 
-Les adversaires supplémentaires peuvent : 
-- Attaquer depuis le second rang avec attaque directe en utilisant une arme à allonge Longue (ex : lance), dans la limite de ce que l'espace permet sans gêner les combattants au CaC ; 
-- Attaquer à distance (ex : arc, arbalète, sort) de n'importe quelle position distante depuis laquelle ils disposent d'une ligne de vue dégagée sur la cible. 
-**Responsabilité du MJ :** Déterminer, selon la géométrie du lieu (couloir, salle, plaine) et la disposition des combattants, combien d'attaquants peuvent effectivement tirer sans risquer de toucher leurs alliés ni être gênés par l'encombrement. 
+Quelle que soit la taille des protagonistes, un combattant qui se défend ne reste jamais immobile. Ses mouvements de parade, d'esquive et ses contre-attaques créent naturellement une zone de turbulences qui limite physiquement le nombre d'assaillants pouvant l'atteindre simultanément sans s'entraver mutuellement.
+- **Mêlée Rapprochée :** Pour toute attaque de catégorie *Allonge Moyenne* ou *Allonge Courte*, le maximum d'attaquants pouvant engager une même cible est de **4**, quelle que soit la taille relative des combattants. Au-delà, les assaillants se gênent trop pour être efficaces.
+- **Mêlée Étagée :** Ce plafond passe à **8 attaquants** si des assaillants additionnels (ou l'ensemble des attaquants) combinent ces attaques rapprochées avec d'autres catégories (ex. : Allonge Longue, Tir à distance, Sort) **et** qu'ils sont positionnés sur le même niveau horizontal que la cible, autorisant une ligne de tireurs ou de piquiers à intervenir par-dessus/entre les combattants au contact.
+- **Surplomb Tactique :** La limite s'étend à **12 attaquants** si une partie des assaillants bénéficie d'une différence de hauteur significative (mezzanine, talus, monture, créature géante) leur permettant de voir et de frapper au-dessus de leurs alliés au premier plan, **exposant la cible sous tous les angles simultanément**.
+**Responsabilité du MJ :** Déterminer, selon la géométrie du lieu (couloir, salle, plaine) et la disposition des combattants, combien d'attaquants peuvent effectivement utiliser chaque catégorie d'allonge sans risquer de se gêner mutuellement ou de toucher leurs alliés.
   
 **E. Gestion de l'Erosion (remise a zero) :**
 En debut de nouveau tour de combat uniquement, remettre a zero le compteur d'erosion de chaque personnage (compteur d'attaques subies). 
@@ -376,9 +376,11 @@ Avant d'envoyer toute reponse contenant une resolution :
 - [ ] **Erosion mise a jour :** Ai-je incremente les compteurs d'attaques subies ?
 - [ ] **Pas d'anticipation :** Je n'ai pas narre de blessure avant d'afficher le resultat de comparaison ?
 - [ ] **Honnetete technique :** Je n'ai pas simule de faux code si je suis en Mode B ?
-- [ ] **Limite d'Engagement :** Ai-je vérifié que maximum 4 adversaires engagent la cible au CaC (Face/Dos/Flancs) ? 
-  - Les adversaires #5+ sont-ils placés en second rang (Allonge Longue) ou à distance ?
-  - La géométrie du lieu permet-elle aux attaquants distants d'avoir une ligne de vue dégagée ?
+- [ ] **Limite d'Engagement (Loi du Surnombre) :** Ai-je vérifié les plafonds dynamiques du Livret 1, quelle que soit la taille relative des combattants ?
+  -- Maximum **4** attaquants en Mêlée Rapprochée (Allonge Moyenne ou Courte) ?
+  -- Maximum **8** attaquants au total en Mêlée Étagée (même niveau horizontal, en combinant ces attaques avec Allonge Longue, Tir à distance ou Sort) ?
+  -- Maximum **12** attaquants au total en Surplomb Tactique (différence de hauteur significative permettant de frapper au-dessus du premier rang) ?
+  -- La géométrie du lieu permet-elle à chaque catégorie d'allonge d'intervenir sans gêner ni risquer de toucher les alliés ?
   
 # 7. PROCEDURE DE REPRISE DE SESSION
 
