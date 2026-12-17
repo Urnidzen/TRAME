@@ -1869,6 +1869,15 @@
                 ${mjItems}
             `;
 
+            // 8. Livret 7 : IA
+            const docMj7 = documents.find(d => d.id === 'lore_mj7');
+            const isMj7Active = currentDoc === 'lore_mj7';
+            html += `
+                <div class="index-item ${isMj7Active ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isMj7Active ? '600' : 'normal'};" onclick="selectDocument('lore_mj7')">
+                    <span>${docMj7.icon} ${docMj7.title}</span>
+                </div>
+            `;
+
             return html;
         }
 
