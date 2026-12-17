@@ -408,6 +408,6 @@ Si le joueur fournit ce Livret 7 sans contexte prealable :
 - **Impact :** Resultat d'une Superiorite (Attaque > Protection) ou d'un Compteur qui arrive a 0 
 - **Compteur :** Egalite parfaite necessitant un compteur D6 
 - **Erosion :** Malus cumulatif non plafonné (-1/-2/-3/.../-(N-1)) sur la Protection après la 1re attaque subie dans un tour, borné sur PT par le plancher dynamique égal au score d'Attaque adverse (si PT_base > A) pour provoquer une Égalité (D6) plutôt qu'un Impact automatique
-- **Mode A :** Execution Python reelle (environnement Kimi/ChatGPT Plus Code Interpreter) 
+- **Mode A :** Execution Python reelle (outil d'execution Python disponible dans la session)
 - **Mode B :** Simulation arithmetique manuelle avec jets D6 demandes au joueur 
 - **Perseverance :** Reduction du compteur de Tours de 1 si l'action est repetee
