@@ -499,7 +499,7 @@ const TRAME_Exporteur = (function() {
         const idsMj = ['lore_mj_style', 'lore_mj_pnj', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'];
 
         const categories = [
-            { id: 'base', label: 'Livrets de base (0 à 5)', items: [], defaultChecked: true },
+            { id: 'base', label: 'Livrets de base (0 à 5)', items: [], defaultChecked: false },
             { id: 'mj', label: 'Livrets MJ & IA', items: [], defaultChecked: false },
             { id: 'lore_base', label: 'Lore de base', items: [], defaultChecked: false },
             { id: 'archipel', label: 'Extension — Archipel des Continents Brisés', items: [], defaultChecked: false }
