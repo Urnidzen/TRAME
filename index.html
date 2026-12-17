@@ -1013,6 +1013,8 @@
             { id: 'lore_mj4', file: 'lore/Livret6-MJ-Partie4.v5.02.md', icon: '💫', title: '6.4 : CAS Intime', subtitle: 'Séduction', isLore: true, group: 'mj' },
             { id: 'lore_mj5', file: 'lore/Livret6-MJ-Partie5.v5.03.md', icon: '🌅', title: '6.5 : CAS Transition', subtitle: 'Première rencontre', isLore: true, group: 'mj' },
             { id: 'lore_mj6', file: 'lore/Livret6-MJ-Partie6.v5.04.md', icon: '🧮', title: '6.6 : Résolution IA', subtitle: 'Moteur de calcul', isLore: true, group: 'mj' },
+
+            { id: 'lore_mj7', file: 'lore/Livret7-IA.v0.04.md', icon: '🤖', title: 'Livret 7 : IA', subtitle: 'Protocole d’automatisation', isLore: true, group: 'mj' },
             
             { id: 'fiche', file: 'Fiche de personnage.v0.94.html', icon: '📝', title: 'Fiche de Personnage', subtitle: 'Interactive' },
             { id: 'contact', file: 'contact.html', icon: '💬', title: 'Contact & Discussions', subtitle: "Échangez sur le TRAME" }
@@ -1587,7 +1589,7 @@
                 if (doc.isLore) {
                     if (!renderedLoreFolder) {
                         renderedLoreFolder = true;
-                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_cartes', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'livret1-1', 'lore_especes', 'livret3-1', 'livret5-1', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6'].includes(currentDoc);
+                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_cartes', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'livret1-1', 'lore_especes', 'livret3-1', 'livret5-1', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'].includes(currentDoc);
                         html += `
                             <div class="doc-item">
                                 <div class="doc-header ${isFolderActive ? 'active' : ''}" onclick="toggleLoreFolder()">
