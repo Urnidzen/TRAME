@@ -36,7 +36,15 @@ Rapport de Résolution - Combat
   * Attaquant : Nom | Action : Type (Direct/Circulaire/Saisie) + Cible (Tête/Tronc/Membres) | Option éventuelle : Initiative Sacrifiée (-1 Attaque)
   * Score d'Attaque Total : Calcul détaillé : Compétence + Avantage éventuel - Malus éventuels (Actions multiples, Initiative Sacrifiée, Chaleur Arcane, Catalyseur non-focalisateur) = Total
   * Défenseur : Nom
-  * Score de Protection Total : Calcul détaillé : Défense + Résistance + Armure - Malus d'Érosion = Total
+  * Calcul de la protection du défenseur (expliquer et afficher chaque étape en clair) :
+    * **Malus d'érosion du tour (non plafonné) :** chaque attaque déjà reçue par le défenseur durant ce tour réduit sa protection de 1 point. La première attaque reçue ne subit aucun malus (0), la deuxième subit -1, la troisième subit -2, la quatrième subit -3, et ainsi de suite sans plafond (pour une attaque de rang N, le malus vaut -(N - 1)). On lit le nombre d'attaques déjà subies avant la résolution ; l'attaque en cours ne sera ajoutée au compteur qu'après résolution (en Partie 3).
+    * **Protection nue (sans armure) :** elle représente la capacité du défenseur à esquiver, parer et encaisser naturellement, sans tenir compte du bonus de son armure. Elle ne sert pas à savoir si l'attaque touche, mais uniquement à vérifier ensuite (en Partie 3) si l'armure a été nécessaire pour éviter l'impact et doit perdre 1 point de durabilité.
+      * Avant érosion : Défense contre ce type d'attaque + Résistance naturelle de la zone visée = Protection nue avant érosion.
+      * Après érosion : Protection nue avant érosion - Malus d'érosion = Protection nue après érosion (ce score n'a pas de plancher et peut devenir négatif).
+    * **Protection totale (avec armure) :** c'est la protection complète opposée à l'attaque, en ajoutant le bonus de l'armure lorsqu'elle est active et non détruite (durabilité supérieure à 0 ; sinon le bonus d'armure vaut 0).
+      * Avant érosion : Protection nue avant érosion + Bonus de l'armure sur la zone visée = Protection totale avant érosion.
+      * Après érosion : Protection totale avant érosion - Malus d'érosion = Protection totale après érosion.
+    * **Plancher dû au surnombre (protection finale retenue) :** le surnombre ne doit pas permettre à un attaquant plus faible de toucher automatiquement. Si la Protection totale avant érosion était strictement supérieure au score d'Attaque de l'adversaire, le malus d'érosion ne peut jamais la faire descendre en dessous de ce score d'Attaque : on la ramène donc au niveau de l'Attaque, ce qui transforme la confrontation en égalité (Test de Compteur au D6) au lieu d'un impact immédiat. Si la Protection totale avant érosion était déjà inférieure ou égale au score d'Attaque, l'érosion n'est pas soustraite et la Protection finale retenue reste égale à la Protection totale avant érosion.
 * Partie 3 : Bilan Factuel (Action en cours)
   * Comparaison : Attaque >, < ou = Protection
   * Résultat : Supériorité (Impact) / Infériorité (Échec) / Égalité (Compteur D6)
