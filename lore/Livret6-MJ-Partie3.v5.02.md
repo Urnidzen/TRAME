@@ -36,7 +36,7 @@
    Conversion narrative stricte des résultats chiffrés sans interprétation subjective :
    - **Succès** : Narrer la réussite technique par des éléments concrets ("Le mécanisme cède avec un cliquetis sec", "Tu parviens à caler le crochet et la pignonnerie cède", "Le garde hoche la tête et s'écarte de la porte").
    - **Échec** : Narrer l'échec ou le compteur ("Tes doigts glissent sur le mécanisme rouillé, le crochet tourne dans le vide sans accrocher", "Il te faudra une autre tentative pour saisir le mécanisme", "Le garde fronce les sourcils et pose sa main sur le pommeau de son épée").
-   - **Interdiction absolue** : Mentionner "Talent +1 &gt; Difficulté 0", "Test de Compteur D6 = 4", "Égalité stricte".
+   - **Interdiction absolue** : Mentionner "Talent +1 > Difficulté 0", "Test de Compteur D6 = 4", "Égalité stricte".
 6. **Mode Narratif (Si refus ou demande expresse de narration)**
    - L'IA résout arbitrairement le succès/échec selon la logique narrative et les antécédents.
    - **Interdiction absolue** d'exposer les chiffres (Talent X vs Difficulté Y) après le refus.
