@@ -29,18 +29,18 @@ Lorsqu'un combat s'engage, l'IA doit d'abord déterminer l'ordre d'initiative de
 Rapport de Résolution - Combat
 * Partie 1 : Ordre d'Initiative
   * Recenser les intentions initiales de tous les protagonistes.
-  * Attribuer à chacun sa priorité d'initiative selon l'action entreprise.
+  * Attribuer à chacun sa priorité d'initiative selon la hiérarchie de 0 à 9 du Livret 1 (incluant la Priorité 0 : Initiative Sacrifiée, la Priorité 1 : Tir à distance / Manœuvre Défensive, et la Priorité 9 : Actions Autres).
   * Résoudre les égalités selon les règles d'initiative applicables.
   * Afficher la Liste d'Initiative Finalisée dans l'ordre exact d'exécution.
 * Partie 2 : Traduction Mécanique (Action en cours)
-  * Attaquant : Nom | Action : Type (Direct/Circulaire/Saisie) + Cible (Tête/Tronc/Membres)
-  * Score d'Attaque Total : Calcul détaillé : Compétence + Avantage éventuel = Total
+  * Attaquant : Nom | Action : Type (Direct/Circulaire/Saisie) + Cible (Tête/Tronc/Membres) | Option éventuelle : Initiative Sacrifiée (-1 Attaque)
+  * Score d'Attaque Total : Calcul détaillé : Compétence + Avantage éventuel - Malus éventuels (Actions multiples, Initiative Sacrifiée, Chaleur Arcane, Catalyseur non-focalisateur) = Total
   * Défenseur : Nom
   * Score de Protection Total : Calcul détaillé : Défense + Résistance + Armure - Malus d'Érosion = Total
 * Partie 3 : Bilan Factuel (Action en cours)
   * Comparaison : Attaque >, < ou = Protection
   * Résultat : Supériorité (Impact) / Infériorité (Échec) / Égalité (Compteur D6)
-  * Conséquences immédiates : Ex: L'armure perd 1 de durabilité. / Le défenseur subit une blessure et un malus de -1. / L'attaque est parée.
+  * Conséquences immédiates : Ex: L'armure perd 1 de durabilité. / Le défenseur subit une blessure et un malus de -1 (selon intention déclarée et zone touchée : Tête/Tronc ou Membres ; mort immédiate possible uniquement sur Tête/Tronc, mort différée possible sur blessure grave aux Membres sans soins). / L'attaque est parée.
 * Partie 4 : Bilan Cumulatif du Combat (Historique exhaustif)
   * Exhaustivité Absolue : Ce bloc doit lister l'intégralité des actions résolues depuis le tout premier tour du combat pour offrir une vue globale et ininterrompue.
   * INTERDICTION DE RÉSUMER : Il est strictement interdit à l'IA de synthétiser, de regrouper ou d'effacer les tours précédents. Le bilan ne doit jamais utiliser de phrases de résumé global. Chaque action de chaque tour passé doit demeurer visible, précise et détaillée jusqu'à la fin de la rencontre.
