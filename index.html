@@ -1014,7 +1014,7 @@
             { id: 'lore_mj5', file: 'lore/Livret6-MJ-Partie5.v5.03.md', icon: '🌅', title: '6.5 : CAS Transition', subtitle: 'Première rencontre', isLore: true, group: 'mj' },
             { id: 'lore_mj6', file: 'lore/Livret6-MJ-Partie6.v5.04.md', icon: '🧮', title: '6.6 : Résolution IA', subtitle: 'Moteur de calcul', isLore: true, group: 'mj' },
 
-            { id: 'lore_mj7', file: 'lore/Livret7-IA.v0.04.md', icon: '🤖', title: 'Livret 7 : IA', subtitle: 'Protocole d’automatisation', isLore: true, group: 'mj' },
+            { id: 'lore_mj7', file: 'lore/Livret7-IA.v0.04.md', icon: '🤖', title: 'Livret 7 : IA', subtitle: 'Protocole d’automatisation', isLore: true },
             
             { id: 'fiche', file: 'Fiche de personnage.v0.94.html', icon: '📝', title: 'Fiche de Personnage', subtitle: 'Interactive' },
             { id: 'contact', file: 'contact.html', icon: '💬', title: 'Contact & Discussions', subtitle: "Échangez sur le TRAME" }
@@ -1745,7 +1745,7 @@
             // 3. Annexe 2 : Chronologie (Groupe pliable)
             const isChronoActive = documents.some(d => d.group === 'chrono' && d.id === currentDoc);
             let chronoItems = '';
-            if (chronoExpanded || isChronoActive) {
+            if (chronoExpanded) {
                 const subChrono = documents.filter(d => d.group === 'chrono');
                 chronoItems = `<div style="margin-left: 12px; padding-left: 6px; border-left: 2px solid rgba(124,45,18,0.25);">` +
                     subChrono.map(sub => {
@@ -1758,7 +1758,7 @@
                     }).join('') + `</div>`;
             }
             html += `
-                <div class="index-item ${isChronoActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isChronoActive ? '600' : 'normal'};" onclick="event.stopPropagation(); chronoExpanded = !chronoExpanded; renderDocumentsList();">
+                <div class="index-item ${isChronoActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isChronoActive ? '600' : 'normal'};" onclick="event.stopPropagation(); chronoExpanded = !chronoExpanded; if (chronoExpanded) { mjExpanded = false; expandedId = null; } renderDocumentsList();">
                     <span>⏳ Annexe 2 : Chronologie</span>
                 </div>
                 ${chronoItems}
@@ -1850,7 +1850,7 @@
             // 7. Livret 6 : Guide MJ (Groupe pliable)
             const isMjActive = documents.some(d => d.group === 'mj' && d.id === currentDoc);
             let mjItems = '';
-            if (mjExpanded || isMjActive) {
+            if (mjExpanded) {
                 const subMj = documents.filter(d => d.group === 'mj');
                 mjItems = `<div style="margin-left: 12px; padding-left: 6px; border-left: 2px solid rgba(124,45,18,0.25);">` +
                     subMj.map(sub => {
@@ -1863,7 +1863,7 @@
                     }).join('') + `</div>`;
             }
             html += `
-                <div class="index-item ${isMjActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isMjActive ? '600' : 'normal'};" onclick="event.stopPropagation(); mjExpanded = !mjExpanded; renderDocumentsList();">
+                <div class="index-item ${isMjActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isMjActive ? '600' : 'normal'};" onclick="event.stopPropagation(); mjExpanded = !mjExpanded; if (mjExpanded) { chronoExpanded = false; expandedId = null; } renderDocumentsList();">
                     <span>⚖️ Livret 6 : Guide MJ</span>
                 </div>
                 ${mjItems}
@@ -2289,6 +2289,11 @@
             // Si on clique sur un document normal (pas du Lore), on ferme le dossier Lore
             if (doc && !doc.isLore) {
                 loreExpanded = false;
+                chronoExpanded = false;
+                mjExpanded = false;
+            } else if (doc) {
+                chronoExpanded = (doc.group === 'chrono');
+                mjExpanded = (doc.group === 'mj');
             }
 
             if (currentDoc === docId) {
