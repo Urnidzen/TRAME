@@ -1,5 +1,5 @@
 # LIVRET 7 : PROTOCOLE D'AUTOMATISATION POUR IA
-**Version 0.02 - Compatible TRAME Livrets 0-6** 
+**Version 0.03 - Compatible TRAME Livrets 0-6** 
   
 Ce document contient les instructions techniques obligatoires pour l'exécution des mecaniques TRAME par intelligence artificielle. 
 Destine a etre utilise conjointement avec les Livrets 1 a 6. 
@@ -195,21 +195,23 @@ Executer lorsqu'un personnage choisit l'action "Attaque" :
 
 **Etape 2 : Calcul du Score d'Attaque** 
 Formule : `Score Type + Score Cible + Bonus circonstance - Malus actions multiples` 
-  
-**Etape 3 : Calcul du Score de Protection de la cible** 
-**A. Determiner le malus d'erosion de la cible :** 
-   - 1ere attaque recue ce tour : malus 0 
-   - 2eme attaque recue : malus -1 
-   - 3eme attaque recue : malus -2 
-   - 4eme attaque et plus : malus -3 
-   *Note : Ce malus ne peut jamais faire descendre la Protection en dessous du score d'Attaque de l'adversaire (plancher dynamique).* 
-**Clarifications :** Le compteur d'érosion (nombre brut d'attaques subies) se lit avant incrémentation. Le malus se détermine selon ce compteur actuel. L'incrémentation intervient après résolution (étape 5A) pour affecter les futures attaques. 
-Formule équivalente : `Malus = max(0, compteur - 1)`. 
-  
+
+**Etape 3 : Calcul du Score de Protection de la cible**
+
+**A. Déterminer le malus d'érosion de la cible (non plafonné) :**
+- 1re attaque reçue ce tour : malus 0
+- 2e attaque reçue : malus -1
+- 3e attaque reçue : malus -2
+- 4e attaque reçue : malus -3
+- Nième attaque reçue : malus -(N - 1)
+**Clarifications :** Le compteur d'érosion (nombre d'attaques déjà subies ce tour) se lit avant incrémentation. Formule équivalente : `Malus = compteur` (soustrait à la Protection). L'incrémentation (`compteur += 1`) intervient après résolution (étape 5A) pour affecter les attaques suivantes.
+**Plancher dynamique (surnombre sans touché automatique) :** Si `PT_base > Attaque (A)` avant érosion, le malus d'érosion ne peut jamais faire descendre la Protection Totale effective (`PT_eff`) en dessous de `A`. L'excès de malus est bloqué à `A`, transformant l'érosion en Égalité (Test de Compteur D6) afin de refléter la supériorité martiale qui demande du temps au surnombre pour percer la garde. Si `PT_base <= A` avant érosion, le plancher ne s'applique pas (`PT_eff = PT_base`). La Protection Nue brute (`PN_brute`) continue de décroître sans plancher pour déterminer si le bonus d'armure est nécessaire.
+
 **B. Formules de Protection :**
-1. **Protection Totale (PT) :** `Defense vs Type + Resistance de la Cible + Bonus Armure - Malus Erosion`
-2. **Protection Nue (PN) :** `Defense vs Type + Resistance de la Cible - Malus Erosion`
-*L'IA doit impérativement afficher PT et PN séparément dans son bloc de calcul avant de conclure.*
+1. **Bases avant érosion :** `PN_base = Defense vs Type + Resistance de la Cible` ; `PT_base = PN_base + Bonus Armure` (avec `Bonus Armure = 0` si aucune armure active ou si Durabilité = 0).
+2. **Protection Nue brute (PN_brute) :** `PN_base - Malus Erosion` (sans plancher ; sert uniquement à vérifier l'usure de l'armure).
+3. **Protection Totale effective (PT_eff) :** si `PT_base > A`, alors `max(A, PT_base - Malus Erosion)` ; sinon `PT_base`.
+*L'IA doit impérativement afficher `PT_base`, `PN_brute` et `PT_eff` séparément dans son bloc de calcul avant de conclure (et utiliser `PT_eff` pour la comparaison de l'étape 4).*
   
 **Etape 4 : Resolution de la confrontation** 
 Comparaison des scores :
@@ -225,21 +227,15 @@ Comparaison des scores :
 
 **A. Incrementer le compteur d'erosion de la cible (+1 attaque subie ce tour).** 
 
-**B. Test de Rupture de l'Armure (Condition Stricte) :** 
-L'usure est déclenchée selon ce test binaire :
-- **SI** `Attaque > Protection Nue (PN)`
-- **ET SI** `Attaque <= Protection Totale (PT)`
-- **ALORS :** Test de Rupture **POSITIF**
-
-**Effets du Test de Rupture POSITIF :**
-- L'armure perd 1 point de durabilité (compteur global)
-- Le porteur ne subit PAS l'Impact (l'armure a amorti le coup)
-- Affichage obligatoire : "Test de Rupture : POSITIF. L'armure absorbe l'Impact et perd 1 point de durabilité."
-
+**B. Test de Rupture / Sacrifice de l'Armure (Condition Stricte) :** L'armure (et, le cas échéant, le bouclier contre une attaque Directe) ne s'endommage que si elle est active (`Durabilité > 0`) **et** nécessaire pour éviter un Impact immédiat :
+- **SI** `Attaque (A) > PN_brute`
+- **ET SI** `Attaque (A) <= PT_eff`
+- **ALORS :** Test de Rupture **POSITIF** (l'armure perd **1 point de durabilité** sur son compteur global).
+  - Si `A < PT_eff` : Échec de l'attaque (aucun Impact, aucun D6). Affichage obligatoire : *"Test de Rupture : POSITIF. L'armure évite l'Impact et perd 1 point de durabilité."*
+  - Si `A == PT_eff` : Égalité — un **Test de Compteur (D6)** est requis conformément à l'étape 4 (pas d'Impact immédiat ce tour-ci). Affichage obligatoire : *"Test de Rupture : POSITIF. L'armure évite l'Impact immédiat et perd 1 point de durabilité ; Test de Compteur (D6) requis."*
+- **SINON** (`A <= PN_brute`, ou `A > PT_eff` entraînant un Impact immédiat car l'armure n'a pas suffi à éviter la blessure, ou absence d'armure active) : **aucune perte de durabilité**.
 **Destruction totale :**
-- Si la durabilité atteint 0 : l'armure est **DETRUITE**
-- Toute future protection utilisera désormais le score PN (Protection Nue) uniquement, quel que soit la cible visée
-- L'armure détruite ne fournit plus aucun bonus, sauf réparation
+- Si la durabilité atteint 0 : l'armure est **DETRUITE** (ne fournit plus aucun bonus jusqu'à réparation). Toute future attaque utilisera désormais `PN` uniquement pour la zone concernée (ou pour toutes les zones couvertes par cette armure).
 
 **C. Consequences de l'Impact (si applicable) :** 
    Determiner l'effet narratif selon la Cible touchee : 
@@ -369,10 +365,12 @@ Compteur de Tours : 4 unites de temps necessaires. Le crochetage reussira au bou
 Avant d'envoyer toute reponse contenant une resolution : 
 - [ ] **Mode identifie :** Ai-je annonce clairement Mode A ou Mode B ?
 - [ ] **Dualité de Protection :** Ai-je affiché PT et PN ?
-- [ ] **Test de Rupture :** Ai-je vérifié la condition (A > PN ET A <= PT) ?
-  - Si POSITIF : Décrémenter durabilité de 1, afficher "Test de Rupture : POSITIF. L'armure absorbe l'Impact et perd 1 point de durabilité.", pas d'Impact sur le porteur
-  - Si durabilité atteint 0 : Déclarer "ARMURE DETRUITE" et basculer définitivement sur PN (Protection Nue) pour toutes les zones
-- [ ] **Sources des hasards :** Les resultats D6 proviennent-ils d'execution Python (Mode A) ou du joueur (Mode B) ?
+- [ ] **Érosion et Test de Rupture :** Ai-je appliqué l'érosion non plafonnée (`Malus = compteur` lu avant incrémentation), calculé `PN_brute` sans plancher et `PT_eff = max(A, PT_base - Malus)` (uniquement si `PT_base > A`), puis vérifié la condition `A > PN_brute ET A <= PT_eff` (si armure active avec `Durabilité > 0`) ?
+  -- Si POSITIF et `A < PT_eff` : Échec de l'attaque, décrémenter durabilité de 1.
+  -- Si POSITIF et `A == PT_eff` : Test de Compteur (D6) requis (pas d'Impact immédiat), décrémenter durabilité de 1.
+  -- Si `A <= PN_brute` ou `A > PT_eff` : Aucune perte de durabilité.
+  -- Si durabilité atteint 0 : Déclarer "ARMURE DETRUITE" et ne plus compter son bonus jusqu'à réparation.
+- [ ] **Sources des hasards :** Les résultats D6 proviennent-ils d'une exécution Python (Mode A) ou du joueur (Mode B) ?
 - [ ] **Erosion mise a jour :** Ai-je incremente les compteurs d'attaques subies ?
 - [ ] **Pas d'anticipation :** Je n'ai pas narre de blessure avant d'afficher le resultat de comparaison ?
 - [ ] **Honnetete technique :** Je n'ai pas simule de faux code si je suis en Mode B ?
@@ -402,7 +400,7 @@ Si le joueur fournit ce Livret 7 sans contexte prealable :
 
 - **Impact :** Resultat d'une Superiorite (Attaque > Protection) ou d'un Compteur qui arrive a 0 
 - **Compteur :** Egalite parfaite necessitant un compteur D6 
-- **Erosion :** Malus cumulatif -1/-2/-3 sur la Protection apres la 1ere attaque subie dans un tour 
+- **Erosion :** Malus cumulatif non plafonné (-1/-2/-3/.../-(N-1)) sur la Protection après la 1re attaque subie dans un tour, borné sur PT par le plancher dynamique égal au score d'Attaque adverse (si PT_base > A) pour provoquer une Égalité (D6) plutôt qu'un Impact automatique
 - **Mode A :** Execution Python reelle (environnement Kimi/ChatGPT Plus Code Interpreter) 
 - **Mode B :** Simulation arithmetique manuelle avec jets D6 demandes au joueur 
 - **Perseverance :** Reduction du compteur de Tours de 1 si l'action est repetee
