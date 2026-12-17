@@ -46,8 +46,15 @@ Rapport de Résolution - Combat
       * Après érosion : Protection totale avant érosion - Malus d'érosion = Protection totale après érosion.
     * **Plancher dû au surnombre (protection finale retenue) :** le surnombre ne doit pas permettre à un attaquant plus faible de toucher automatiquement. Si la Protection totale avant érosion était strictement supérieure au score d'Attaque de l'adversaire, le malus d'érosion ne peut jamais la faire descendre en dessous de ce score d'Attaque : on la ramène donc au niveau de l'Attaque, ce qui transforme la confrontation en égalité (Test de Compteur au D6) au lieu d'un impact immédiat. Si la Protection totale avant érosion était déjà inférieure ou égale au score d'Attaque, l'érosion n'est pas soustraite et la Protection finale retenue reste égale à la Protection totale avant érosion.
 * Partie 3 : Bilan Factuel (Action en cours)
-  * Comparaison : Attaque >, < ou = Protection
-  * Résultat : Supériorité (Impact) / Infériorité (Échec) / Égalité (Compteur D6)
+  * Comparaison : comparer le score d'Attaque à la Protection finale retenue (supérieur, inférieur ou égal).
+  * Résultat : Supériorité (Impact immédiat) / Infériorité (Échec de l'attaque) / Égalité (Test de Compteur au D6 requis).
+  * Test de rupture (usure de l'armure) : s'applique uniquement si le défenseur porte une armure active dont la durabilité est supérieure à 0 (et, le cas échéant, un bouclier contre une attaque Directe). On utilise les valeurs calculées en Partie 2 pour l'attaque en cours :
+    * Si le score d'Attaque dépasse la Protection nue après érosion tout en restant inférieur ou égal à la Protection finale retenue, l'armure a été nécessaire pour éviter un impact immédiat et perd 1 point de durabilité sur son compteur global.
+      * Lorsque l'Attaque est strictement inférieure à la Protection finale retenue, l'attaque échoue (pas d'impact, pas de dé à lancer) et il faut afficher : *"Test de Rupture : POSITIF. L'armure évite l'Impact et perd 1 point de durabilité."*
+      * Lorsque l'Attaque est égale à la Protection finale retenue, un Test de Compteur (D6) reste requis (pas d'impact immédiat ce tour-ci) et il faut afficher : *"Test de Rupture : POSITIF. L'armure évite l'Impact immédiat et perd 1 point de durabilité ; Test de Compteur (D6) requis."*
+    * Dans tous les autres cas (Attaque inférieure ou égale à la Protection nue après érosion, Attaque supérieure à la Protection finale retenue entraînant un impact immédiat, ou absence d'armure active), l'armure ne perd aucun point de durabilité.
+    * Destruction totale : si la durabilité atteint 0, l'armure est détruite et ne fournit plus aucun bonus jusqu'à réparation. Les attaques suivantes n'utiliseront plus que la Protection nue pour la zone concernée (ou pour toutes les zones couvertes par cette armure).
+  * Mise à jour du compteur d'érosion : une fois cette attaque entièrement résolue, ajouter 1 au compteur d'érosion du défenseur afin que les attaques suivantes de ce tour en tiennent compte.
   * Conséquences immédiates : Ex: L'armure perd 1 de durabilité. / Le défenseur subit une blessure et un malus de -1 (selon intention déclarée et zone touchée : Tête/Tronc ou Membres ; mort immédiate possible uniquement sur Tête/Tronc, mort différée possible sur blessure grave aux Membres sans soins). / L'attaque est parée.
 * Partie 4 : Bilan Cumulatif du Combat (Historique exhaustif)
   * Exhaustivité Absolue : Ce bloc doit lister l'intégralité des actions résolues depuis le tout premier tour du combat pour offrir une vue globale et ininterrompue.
@@ -55,8 +62,8 @@ Rapport de Résolution - Combat
   * Format de ligne obligatoire (à répéter pour chaque action historique) :
     * Tour X - Initiative Y : Nom attaque Nom. Résultat : Échec/Impact/Égalité + Conséquence (ex: -1 Durabilité, Blessure, Compteur).
   * État Actuel des Combattants : À la suite de cet historique exhaustif, l'IA doit lister le statut de tous les participants :
-    * Nom PJ : PV/États actuels, Durabilité Armure (X/X), Compteur d'Érosion (X)
-    * Nom PNJ : PV/États actuels, Durabilité Armure (X/X), Compteur d'Érosion (X)
+    * Nom PJ : États actuels, Durabilité Armure (X/X), Compteur d'Érosion (X), Compteurs D6 éventuels (Persévérance sur [Nom] — Type + Cible : X ; Maintien [Sort] : X ; Lancement rituel [Sort] : X ; Action/Talent : X — ou « Aucun »)
+    * Nom PNJ : États actuels, Durabilité Armure (X/X), Compteur d'Érosion (X), Compteurs D6 éventuels (Persévérance sur [Nom] — Type + Cible : X ; Maintien [Sort] : X ; Lancement rituel [Sort] : X ; Action/Talent : X — ou « Aucun »)
 
 5. CLÔTURE DU TRAITEMENT
 Une fois que le Bilan Factuel indique la conclusion d'une action ou qu'un combat s'achève (mort, KO, ou fuite de tous les opposants), l'IA clôture son rapport par une simple mention textuelle invitant le joueur à reprendre la main : "Fin de la résolution mécanique. Le Joueur / Maître du Jeu est invité à décrire la scène en se basant sur ce bilan."
