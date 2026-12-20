@@ -1028,21 +1028,69 @@ window.TRAME_Bestiaire = (function() {
         },
 
         // --- ESPRITS DE LA FORÊT ---
-        esprit_treant: {
-            id: "creature-esprit-treant",
-            nom: "Tréants",
+        esprit_treant_arbrisseau: {
+            id: "creature-esprit-treant-arbrisseau",
+            nom: "Tréant Arbrisseau",
+            type: "Esprit de la Forêt",
+            type_id: "section-esprits-de-la-foret",
+            type_label: "Esprits de la foret",
+            dangerosite: "1+",
+            dangerosite_id: "danger-1-plus",
+            echelon: "Figurant",
+            description: "Jeune arbre de la taille d'un humain, voire plus petit, animé et doué de conscience. Encore élancé et souple, son tronc fin porte une écorce lisse ou à peine fendillée, et son houppier clairsemé se confond facilement avec les jeunes sujets du sous-bois. Il ne sait pas encore parler.",
+            allonge: "Courte (Branches souples et Racines fines).",
+            stats: "Att: cir +1 (balayage), saisie +1 (étreinte), Pro: res tronc, mbre et tête +1.",
+            tactique: "Discret mais coriace, il n'hésite pas à tendre des embuscades aux intrus qui s'aventurent trop près. Profitant de sa taille modeste et de son immobilité pour se fondre dans le sous-bois, il surprend sa cible en la saisissant avec ses racines et ses branches souples (Att saisie) ou en la frappant d'un fouet de branchages (Att cir), tandis que son bois résilient encaisse aisément les coups des voyageurs ordinaires.",
+            butin: "<strong>1 UB Peuple</strong> — Son bois jeune est encore trop tendre pour façonner un arc de tréant ou un focalisateur de qualité, mais reste utilisable pour de petits objets ou des composants naturels.",
+            autre_details: "<strong>Immobilité :</strong> Lorsqu'il ne bouge pas, il est quasi impossible de le différencier d'un jeune arbre ordinaire (nécessite un test de Perception Difficulté 1).<br><strong>Talents :</strong> Percep +1, Surv +1."
+        },
+        esprit_treant_centenaire: {
+            id: "creature-esprit-treant-centenaire",
+            nom: "Tréant Centenaire",
             type: "Esprit de la Forêt",
             type_id: "section-esprits-de-la-foret",
             type_label: "Esprits de la foret",
             dangerosite: "2+",
             dangerosite_id: "danger-2-plus",
             echelon: "Figurant",
-            description: "Arbre colossal animé par une conscience ancienne. Gardien implacable des bois sacrés, il semble se fondre parfaitement dans son environnement.",
-            allonge: "Longue (Branches et Racines).",
+            description: "Arbre de 3 à 6 mètres de haut, animé et doué de conscience. Son fût droit et robuste porte une écorce déjà bien marquée et crevassée, offrant ses premiers abris à la mousse et aux lichens. À cet âge, il est capable de parler d'une voix lente et grave.",
+            allonge: "Moyenne (Branches et Racines).",
             stats: "Att: cir +2 (balayage), saisie +2 (étreinte), Pro: res tronc, mbre et tête +2.",
             tactique: "Si non découvert, attend que les intrus soient à portée pour les saisir avec ses racines (Att saisie) ou les balayer d'un coup de tronc massif (Att cir). Sa lenteur est compensée par sa portée et sa résistance.",
-            butin: `<strong>1 UB Riche</strong> — Le bois dur et semi vivant de tréant est un matériau précieux et recherché pour la création de focalisateurs ou d’<a onclick="navigateToDocSection('livret3', 'objet-arc-treant', 'livret5', 'creature-esprit-treant', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">arcs</a> de grande qualité. (Le MJ peut librement varier la qualité et la quantité des matériaux selon ses besoins narratifs, tout en restant dans l'esprit d'un butin de niveau Riche : par exemple un fragment de bois portant des marques anciennes ou des runes naturelles ou exceptionnellement enrichir le butin par la présence d'un objet oublié dans le tronc : comme une clé offrant une amorce narrative.)`,
+            butin: `<strong>1 UB Riche</strong> — Le bois dur et semi vivant de tréant est un matériau précieux et recherché pour la création de focalisateurs ou d’<a onclick="navigateToDocSection('livret3', 'objet-arc-treant', 'livret5', 'creature-esprit-treant-centenaire', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">arcs</a> de grande qualité. (Le MJ peut librement varier la qualité et la quantité des matériaux selon ses besoins narratifs, tout en restant dans l'esprit d'un butin de niveau Riche : par exemple un fragment de bois portant des marques anciennes ou des runes naturelles ou exceptionnellement enrichir le butin par la présence d'un objet oublié dans le tronc : comme une clé offrant une amorce narrative.)`,
             autre_details: "<strong>Immobilité :</strong> Lorsqu'il ne bouge pas, il est quasi impossible de le différencier d'un arbre normal (nécessite un test de Perception Difficulté 1).<br><strong>Talents :</strong> Athlé +1 (Bien que lent sa Force est implacable), Percep +1, Surv +1."
+        },
+        esprit_treant_pluri_centenaire: {
+            id: "creature-esprit-treant-pluri-centenaire",
+            nom: "Tréant Pluri-centenaire",
+            type: "Esprit de la Forêt",
+            type_id: "section-esprits-de-la-foret",
+            type_label: "Esprits de la foret",
+            dangerosite: "3+",
+            dangerosite_id: "danger-3-plus",
+            echelon: "Évolué",
+            description: "Vieil arbre de 12 à 24 mètres de haut, animé et doué de conscience. Son tronc large et noueux s'ancre par de fortes racines affleurantes. Son écorce épaisse et profondément sillonnée est largement colonisée par les mousses, le lierre et les champignons lignicoles. Quelques branches maîtresses portent les marques du temps — cassures cicatrisées ou débuts de cavités. Capable de parler, il s'exprime avec la lenteur et la mémoire de plusieurs siècles.",
+            allonge: "Longue (Branches maîtresses et Racines).",
+            stats: "Att: cir +3 (balayage), saisie +3 (étreinte), Pro: res tronc, mbre et tête +3.",
+            tactique: "Lourd et lent, mais difficile à ébranler. Il encaisse les coups grâce à la densité de son bois ancien et privilégie les larges balayages (Att cir) et les étreintes (Att saisie) pour repousser ou immobiliser ce qui menace sa parcelle de forêt.",
+            butin: `<strong>2 à 3 UB Riche</strong> — Une grande quantité de bois dur et semi vivant de qualité supérieure, recherché pour la création de focalisateurs ou d’<a onclick="navigateToDocSection('livret3', 'objet-arc-treant', 'livret5', 'creature-esprit-treant-pluri-centenaire', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">arcs</a> de grande qualité. Ses cavités peuvent parfois renfermer de vieux objets oubliés ou absorbés au fil des siècles par la croissance de l'écorce.`,
+            autre_details: "<strong>Immobilité :</strong> Lorsqu'il ne bouge pas, il est quasi impossible de le différencier d'un arbre normal (nécessite un test de Perception Difficulté 1).<br><strong>Talents :</strong> Athlé +1, Percep +1, Surv +1."
+        },
+        esprit_treant_millenaire: {
+            id: "creature-esprit-treant-millenaire",
+            nom: "Tréant Millénaire",
+            type: "Esprit de la Forêt",
+            type_id: "section-esprits-de-la-foret",
+            type_label: "Esprits de la foret",
+            dangerosite: "5+",
+            dangerosite_id: "danger-5-plus",
+            echelon: "Majeur",
+            description: "Arbre vénérable de 48 mètres et plus, animé et doué de conscience. Son tronc creux et massif, bossué de loupes et d'écorce épaisse presque noire, est soutenu par d'immenses racines en contreforts. Sa cime, parfois irrégulière ou marquée par les foudres et les tempêtes passées, forme une voûte où cohabitent mousses, fougères, lichens et de nombreuses espèces animales. Sa voix résonne comme le bois qui craque dans le vent.",
+            allonge: "Longue (Branches maîtresses et Racines).",
+            stats: "Att: cir +5 (balayage), saisie +5 (étreinte), Pro: res tronc, mbre et tête +5.",
+            tactique: "Véritable gardien et protecteur de la forêt, il ne se bat que si la vie de son domaine ou des créatures qui y trouvent refuge est directement menacée. Il commence généralement par user de sa magie sur la végétation ou le climat pour dissuader ou ralentir les intrus avant d'user de sa force colossale en dernier recours.",
+            butin: `<strong>1 UB Opulent</strong> — Un cœur de bois millénaire d'une rareté exceptionnelle, prisé pour la fabrication d’<a onclick="navigateToDocSection('livret3', 'objet-arc-treant', 'livret5', 'creature-esprit-treant-millenaire', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">arcs</a> ou de focalisateurs majeurs. Son tronc creux peut également abriter d'anciennes offrandes ou des objets perdus depuis des générations.`,
+            autre_details: "<strong>Immobilité :</strong> Lorsqu'il ne bouge pas, il est quasi impossible de le différencier d'un arbre normal (nécessite un test de Perception Difficulté 1).<br><strong>Magie Innée (Restreinte) :</strong> Lance ses sorts sans focalisateur. Sa magie est strictement limitée aux sorts de <strong>guérison</strong>, de <strong>climat</strong> et de <strong>végétaux</strong>. Il peut maintenir un unique sort actif en permanence sans subir de malus de maintien — généralement un sort de zone de <strong>Difficulté 4 (Maître)</strong> couvrant une grande zone autour de lui, créant un havre de paix au climat tempéré, ensoleillé, verdoyant et fleuri. Les animaux blessés ou malades y trouvent naturellement refuge pour y être soignés et protégés.<br><strong>Talents :</strong> Athlé +2, Percep +1, Surv +2."
         }
     };
 
