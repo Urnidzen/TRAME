@@ -429,6 +429,18 @@ window.TRAME_Bestiaire = (function() {
             description: "Golem de guerre transformé par l'ajout de dispositifs technomagiques expérimentaux immédiatement reconnaissables. Ces modifications peuvent altérer profondément sa taille, ses proportions et le nombre de ses membres. Son apparence finale dépend entièrement du nombre et de la nature des options accumulées, mais sa structure d'origine demeure celle d'une statue animée faite de métal.",
             allonge: "Longue par défaut, mais variable selon les modifications, la taille finale et l'armement du golem.",
             stats: "Le Golem expérimental possède toutes les statistiques du Golem de guerre. Les bonus et particularités de toutes les options installées s'y ajoutent cumulativement. Sa dangerosité est recalculée d'après son score d'attaque le plus élevé et conserve le signe + grâce à ses protections.",
+            autre_details: [
+                "<strong>• Options expérimentales :</strong>",
+                { puce: true, texte: "<strong>Bras supplémentaires :</strong> Des bras mécaniques additionnels sont greffés au golem. Il reçoit Att: saisie +1 supplémentaire, qui s'ajoute à son bonus de base de +1 et porte sa saisie totale à +2." },
+                { puce: true, texte: "<strong>Adamantite :</strong> La carcasse et le harnois sont fabriqués en adamantite. Leur protection respective passe de +3 à +4 et leur Durabilité respective de 10 à 24. Tant que le harnois est intact, la protection totale du golem est donc de +8 ; après sa destruction, la carcasse conserve une protection de +4 et une Durabilité de 24. La valeur du golem passe à <strong>3 UB Crésus</strong> s'il est intact et fonctionnel, ou <strong>2 UB Crésus</strong> s'il est détruit mais que son épave demeure largement récupérable." },
+                { puce: true, texte: "<strong>Arme énergétique :</strong> Un dispositif énergétique monté sur l'épaule et alimenté par un second cœur technomagique permet au golem d'effectuer des attaques à distance. Allonge: Distance ; Att: dir +2. Cette option ne modifie ni la dangerosité 2+ ni la valeur du golem." },
+                { puce: true, texte: "<strong>Auto-réparation :</strong> À chaque tour de jeu durant lequel il reste immobile et renonce à attaquer, le golem restaure 1 point de Durabilité à son harnois ou à sa carcasse, sans dépasser leur maximum. Il peut poursuivre cette réparation pendant autant de tours consécutifs que nécessaire. Le harnois peut ainsi être réparé même s'il est tombé à 0. Si la carcasse atteint 0, le golem cesse entièrement de fonctionner et son auto-réparation devient inutilisable, y compris pour le harnois. Seule une réparation extérieure de la carcasse peut alors le remettre en fonctionnement. Cette option ne modifie pas la valeur du golem." },
+                { puce: true, texte: "<strong>Drones :</strong> Jusqu'à trois petits golems terrestres, mobiles et rapides, peuvent se détacher du golem pour explorer, suivre un fuyard ou monter la garde. Ils sont incapables d'attaquer et ne possèdent aucune Aptitude féline pour se dissimuler. Chaque drone possède Pro: +3 (Globale, Dur: 10). Ils transmettent directement tout ce qu'ils perçoivent au golem principal, sans qu'aucune distance ni aucun obstacle puisse interrompre ce lien. Tant qu'au moins un drone reste intact, la Perception du golem passe de +1 à +2 ; elle revient à +1 lorsque les trois sont détruits. Si le golem possède l'option Auto-réparation, il peut attribuer le point de Durabilité restauré à l'un de ses drones. Cette option ne modifie pas la valeur du golem." },
+                { puce: true, texte: "<strong>Camouflage :</strong> Lorsqu'il demeure immobile, le golem adapte la teinte de ses surfaces à son environnement, à la manière de l'Araignée caméléon, et obtient Aptitude féline +1. Le camouflage recouvre également son harnois, son bouclier et ses armes. Ses drones en bénéficient eux aussi lorsqu'ils restent immobiles. Le bonus disparaît dès que l'élément concerné se déplace. Cette option ajoute cumulativement <strong>1 UB Crésus</strong> à la valeur du golem intact et à celle de son épave récupérable." },
+                { puce: true, texte: "<strong>Matériau élémentaire :</strong> La carcasse et le harnois du golem sont conçus dans un matériau spécifique qui lui confère une immunité totale à l'un des éléments suivants, choisi lors de sa fabrication : acide, foudre, froid ou chaleur extrême. Une seule immunité peut être choisie. Cette option ne peut être cumulée ni avec une autre immunité élémentaire ni avec l'option Adamantite. Elle ajoute cumulativement <strong>1 UB Crésus</strong> à la valeur du golem intact et à celle de son épave récupérable." },
+                { puce: true, texte: "<strong>Grande taille :</strong> Pour chaque doublement de sa taille à partir du modèle standard de trois mètres, le golem reçoit +1 à toutes ses attaques, +1 à la protection de sa carcasse et +1 à la protection de son harnois. La Durabilité maximale de la carcasse et celle du harnois sont chacune doublées. Toutes ses autres valeurs restent inchangées. Les rapports de force liés à sa nouvelle taille sont appréciés narrativement : un golem de six mètres soulève naturellement une charge plus lourde qu'un modèle de trois mètres, sans obtenir de bonus chiffré supplémentaire. Sa dangerosité est recalculée d'après sa meilleure attaque. Après ajout de toutes les autres options, sa valeur totale intacte et celle de son épave récupérable sont chacune multipliées par 3 pour chaque doublement de taille." },
+                { puce: true, texte: "<strong>Taille humaine :</strong> Un système technomagique entièrement différent réduit le golem aux dimensions d'un humain. Ses mouvements deviennent suffisamment fluides et naturels pour entretenir l'illusion d'un chevalier en harnois, et son fonctionnement n'émet aucune vapeur. Certaines options peuvent être dissimulées sous une cape ou un tabard. Toutes ses statistiques restent inchangées, mais ses allonges deviennent celles des armes humaines standards qu'il utilise. Cette miniaturisation exige des connaissances et un savoir-faire très supérieurs à ceux déjà nécessaires à la fabrication des golems ordinaires, ce qui explique son coût excessif malgré la quantité réduite de matière première. L'option est incompatible avec Grande taille. Le coût de fabrication et la valeur totale du golem intact, après ajout de toutes les autres options, sont multipliés par 3 ; la valeur de son épave n'est pas augmentée par cette option." }
+            ],
             tactique: "Le Golem expérimental se comporte comme un Golem de guerre. Il comprend l'objectif qui lui est assigné, adapte ses actions aux difficultés immédiates et exploite les options dont il dispose de la manière la plus appropriée, sans jamais faire preuve d'une grande intelligence.",
             butin: "Le Golem expérimental possède la valeur de base du Golem de guerre : <strong>1 UB Crésus</strong> s'il est intact et fonctionnel, ou <strong>1 UB Opulent</strong> s'il est détruit mais que son épave demeure largement récupérable, équipement compris. Les modifications de valeur indiquées par ses options s'appliquent ensuite : les ajouts en UB sont calculés avant les éventuels multiplicateurs de Grande taille ou de Taille humaine. Si la destruction ne laisse que quelques débris informes ou inutilisables, leur valeur devient négligeable et ne fournit aucune UB."
         },
@@ -1223,10 +1235,83 @@ window.TRAME_Bestiaire = (function() {
         { id: "danger-9-plus", label: "Dangerosité 9+", code: "9+" }
     ];
 
+    // Textes introductifs communs par catégorie principale (clé = id de TYPES_ORDRE)
+    const FAMILLE_INTROS = {
+        "section-golems": {
+            id: "intro-golems",
+            blocs: [
+                { texte: "<strong>Fabrication et fonctionnement :</strong> Construire la carcasse dépasse déjà les savoirs techniques et technomagiques de l'époque ; concevoir le cœur et le cerveau exige une maîtrise bien supérieure encore. Ce savoir perdu a été restauré par Dhor-Kez, sans lui être propre : des modèles extrêmement anciens, antérieurs à son établissement, peuvent encore subsister, et ces secrets peuvent être réinventés ou redécouverts ailleurs. Le cœur chauffe et met sous pression un fluide circulant dans un réseau fermé ; cette pression actionne les vérins hydrauliques du golem. La vapeur visible provient uniquement de la régulation thermique et de l'évacuation occasionnelle des surpressions, sans aucune combustion." },
+                { texte: "<strong>Tolérance élémentaire :</strong> Les golems supportent sans dommage immédiat une exposition courte à l'acide, à la foudre, au froid ou aux chaleurs extrêmes. Un golem peut, par exemple, entrer dans la lave et en ressortir intact. Cette tolérance n'est pas une immunité : si l'exposition se prolonge, ses composants finissent par être endommagés ou détruits et son métal peut aller jusqu'à fondre." }
+            ]
+        },
+        "section-myconides": {
+            id: "intro-myconides",
+            blocs: [
+                { texte: "Peuple fongique intelligent. Ils cultivent dans des champignonnières. Ils parlent par spores (télépathie). Ils ne portent aucun objet (ni arme, ni vêtements, ni armure)." },
+                { texte: "Un Myconide a le port d’un champignon qui s’est dressé. Le fût fait office de tronc. À la base, le pied est fendu en croix : quatre pieds courts et écartés, comme les quartiers d’un seul socle. Il avance en reportant le poids d’un quartier sur l’autre, sans jamais se réduire à une jambe unique. Les bras naissent sous le chapeau, épais, sans coudes nets, terminés par des doigts courts. Le visage n’est pas humain : deux fentes sous le rebord du chapeau, des lamelles à la place d’une bouche. Le chapeau porte les couleurs et les dessins du règne fongique — rouge à points blancs, ocre, brun ridé, violet, orangé, vert olive, presque noir — et varie d’un individu à l’autre comme d’une espèce de champignon à l’autre. Sous le chapeau, les lamelles laissent échapper les spores du souffle. Ils n’ont ni tissu ni parure ; la chair nue est leur seule enveloppe." },
+                { texte: "<strong>Immobilité :</strong> Tant qu’il ne bouge pas, le Myconide gagne Aptitude Féline +1 pour se faire passer pour un champignon géant des profondeurs." },
+                { texte: "<strong>Souffle :</strong> Attaque Circulaire. Un effet au choix parmi les suivants, un seul par souffle." },
+                { puce: true, texte: "<strong>Sommeil.</strong> Impact à la Tête. La cible s’endort. Durée : maintien d’un sort." },
+                { puce: true, texte: "<strong>Illusion.</strong> Impact. Une illusion narrative se forme. La cible la tient pour vraie tant que l’effet tient. Durée : maintien d’un sort." },
+                { puce: true, texte: "<strong>Lenteur.</strong> Impact. La cible perd une action par tour. Si elle agit quand même, cette action compte comme une action multiple et prend le malus habituel. Durée : maintien d’un sort." },
+                { puce: true, texte: "<strong>Hâte.</strong> Impact. La cible gagne une action supplémentaire sans malus. Durée : maintien d’un sort." },
+                { puce: true, texte: "<strong>Poison.</strong> Du mycélium croît dans le corps. Des champignons poussent et déchirent les tissus." },
+                { puce: true, texte: "<strong>Télépathie.</strong> Ce n’est pas un Impact. Le souffle ouvre un lien de parole. Portée d’une conversation." },
+                { puce: true, texte: "<strong>Zombie.</strong> Action Autre sur un cadavre à portée. Le corps se relève en Zombie myconide. Pas de plafond, pas de malus de maintien. Il retombe inerte si on le détruit ou si le créateur meurt." },
+                { texte: "Durée des effets persistants, zombies exceptés : mêmes règles que le maintien d’un sort." }
+            ]
+        }
+    };
+
+    // Textes introductifs communs par sous-type (clé = c.type)
+    const SOUS_TYPE_INTROS = {
+        "Liche": {
+            id: "intro-liches",
+            titre: "Liches (Règles communes)",
+            blocs: [
+                { texte: "<strong>Description :</strong> Mage humain qui, pour échapper à la mort, sacrifie des centaines à des milliers de vies afin de distiller leur essence en un élixir (Sav Acad Dif. 2, possible progressivement ou en un seul grand rituel). Seuls les lanceurs de sorts avec Att cible tronc ≥ 3 peuvent l'assimiler. Le corps se dessèche et se putréfie lentement ; les parties détruites ou trop abîmées sont remplacées par une forme spectrale. Les plus anciennes ne sont souvent plus qu'une silhouette spectrale avec quelques vestiges physiques (crâne ou main)." },
+                { texte: "<strong>Allonge :</strong> Distance (Magie)." },
+                { texte: "<strong>Capacités :</strong> Le corps ne vieillit plus mais continue à se dégrader (accéléré par les combats, impossible à soigner). Animation et contrôle des morts." },
+                { texte: `<strong>Catalyseur :</strong> Le <a onclick="navigateToDocSection('livret3', 'objet-catalyseur-liche', 'livret5', 'intro-liches', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">focaliseur</a> utilisé de son vivant peut être rappelé et réparé instantanément (1 action).` },
+                { texte: "<strong>Tactique :</strong> Utilise des actions multiples pour attaquer avec de puissants sorts et se protéger avec un sort d'armure magique lui conférant protection +3 (durée 1D6, qu'il renouvelle dès le temps écoulé), tout en dirigeant ses serviteurs morts-vivants. Obsédée par ses recherches, elle ignore généralement les intrusions mineures tant qu'elles ne menacent pas ses expériences ou son territoire. Elle peut cependant s'allier ou chercher vengeance si cela sert ses objectifs (nouveaux ingrédients, expansion ou règlement de comptes)." },
+                { texte: "<strong>Habitat :</strong> Territoires ravagés autour d'une nécropole qu'elle contrôle avec son armée de morts-vivants." }
+            ]
+        }
+    };
+
+    /**
+     * Rendu d'un encadré de règles communes (1 .rule-item par bloc pour la pagination)
+     */
+    function renderIntroCard(intro) {
+        if (!intro || !intro.blocs || intro.blocs.length === 0) return '';
+        let html = `<div class="card-start"></div>\n`;
+        if (intro.titre) {
+            const idAttr = intro.id ? ` id="${intro.id}"` : '';
+            html += `<div class="rule-item">\n`;
+            html += `    <div style="border-bottom: 1px solid rgba(0,0,0,0.2); margin-bottom: 0.5rem; padding-bottom: 0.4rem;">\n`;
+            html += `        <h4${idAttr} style="margin: 0;">${intro.titre}</h4>\n`;
+            html += `    </div>\n`;
+            html += `</div>\n`;
+        }
+        intro.blocs.forEach((bloc, idx) => {
+            const idAttr = (!intro.titre && intro.id && idx === 0) ? ` id="${intro.id}"` : '';
+            const cls = bloc.puce ? ' class="pseudo-li"' : '';
+            html += `<div class="rule-item"><p${idAttr}${cls}>${bloc.texte}</p></div>\n`;
+        });
+        html += `<div class="card-end"></div>\n`;
+        return html;
+    }
+
+    const RAPPEL_FAMILLE = {
+        "Golem": { label: "Règles communes des Golems (Fabrication, Tolérance élémentaire)", target: "intro-golems" },
+        "Liche": { label: "Règles communes des Liches (Rituel, Capacités, Catalyseur, Tactique, Habitat)", target: "intro-liches" },
+        "Myconide": { label: "Règles communes des Myconides (Morphologie, Immobilité, Souffle)", target: "intro-myconides" }
+    };
+
     /**
      * Rendu d'une fiche complète de créature (conforme au code d'origine)
      */
-    function renderCard(c) {
+    function renderCard(c, avecRappelFamille = false) {
         if (!c) return '';
         let html = `<div class="card-start"></div>\n`;
         html += `<div class="rule-item">\n`;
@@ -1251,13 +1336,28 @@ window.TRAME_Bestiaire = (function() {
             html += `<div class="rule-item"><p><strong>• Stats:</strong> ${c.stats}</p></div>\n`;
         }
         if (c.autre_details) {
-            html += `<div class="rule-item"><p>${c.autre_details}</p></div>\n`;
+            if (Array.isArray(c.autre_details)) {
+                c.autre_details.forEach(item => {
+                    if (typeof item === 'object' && item !== null) {
+                        const cls = item.puce ? ' class="pseudo-li"' : '';
+                        html += `<div class="rule-item"><p${cls}>${item.texte}</p></div>\n`;
+                    } else {
+                        html += `<div class="rule-item"><p>${item}</p></div>\n`;
+                    }
+                });
+            } else {
+                html += `<div class="rule-item"><p>${c.autre_details}</p></div>\n`;
+            }
         }
         if (c.tactique) {
             html += `<div class="rule-item"><p><strong>• Tactique:</strong> ${c.tactique}</p></div>\n`;
         }
         if (c.butin) {
             html += `<div class="rule-item"><p><strong>• Butin :</strong> ${c.butin}</p></div>\n`;
+        }
+        if (avecRappelFamille && RAPPEL_FAMILLE[c.type] && c.id !== "creature-myconide-zombie") {
+            const rappel = RAPPEL_FAMILLE[c.type];
+            html += `<div class="rule-item"><p><em>Voir aussi : <a onclick="setLivret5View('type', '${rappel.target}')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">${rappel.label}</a></em></p></div>\n`;
         }
         html += `<div class="card-end"></div>\n`;
         return html;
@@ -1270,9 +1370,17 @@ window.TRAME_Bestiaire = (function() {
         let html = '';
         TYPES_ORDRE.forEach(t => {
             html += `<h3 id="${t.id}">${t.label}</h3>\n`;
+            if (FAMILLE_INTROS[t.id]) {
+                html += renderIntroCard(FAMILLE_INTROS[t.id]);
+            }
             const cles = Array.isArray(t.typeKey) ? t.typeKey : [t.typeKey];
             const creaturesDuType = Object.values(CREATURES).filter(c => cles.includes(c.type));
+            const sousTypesAffiches = new Set();
             creaturesDuType.forEach(c => {
+                if (SOUS_TYPE_INTROS[c.type] && !sousTypesAffiches.has(c.type)) {
+                    html += renderIntroCard(SOUS_TYPE_INTROS[c.type]);
+                    sousTypesAffiches.add(c.type);
+                }
                 html += renderCard(c);
             });
         });
@@ -1305,7 +1413,7 @@ window.TRAME_Bestiaire = (function() {
                 });
 
                 list.forEach(c => {
-                    html += renderCard(c);
+                    html += renderCard(c, true);
                 });
             }
         });
