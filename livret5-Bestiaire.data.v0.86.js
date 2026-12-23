@@ -17,7 +17,7 @@ window.TRAME_Bestiaire = (function() {
             dangerosite: "2+",
             dangerosite_id: "danger-2-plus",
             echelon: "Figurant",
-            description: "Bête souterraine de la taille d'un cheval, au corps cuirassé de plaques osseuses brun-rouille à la manière d'un tatou. Dotée d'une longue queue lourde terminée par une palette et de deux longues antennes plumeuses, elle dispose d'une grande allonge. Elle délaisse la chair et se nourrit exclusivement de fer (et d'acier), de cuivre, d'étain (et de bronze), d'argent et d'or. Une glande unique lui fournit une sécrétion dont elle enduit naturellement ses antennes et sa carapace : au contact, ces métaux se désagrègent quasi instantanément en un petit tas de poussière couleur rouille qu'elle ingère ensuite — ce qui lui vaut son nom, bien qu'il ne s'agisse pas d'une simple oxydation.",
+            description: "Bête souterraine de la taille d'un cheval, au corps cuirassé de plaques osseuses brun-rouille. Dotée d'une longue queue lourde terminée par une palette et de deux longues antennes plumeuses, elle dispose d'une grande allonge. Elle délaisse la chair et se nourrit exclusivement de fer (et d'acier), de cuivre, d'étain (et de bronze), d'argent et d'or. Une glande unique lui fournit une sécrétion dont elle enduit naturellement ses antennes et sa carapace : au contact, ces métaux se désagrègent quasi instantanément en un petit tas de poussière couleur rouille qu'elle ingère ensuite — ce qui lui vaut son nom, bien qu'il ne s'agisse pas d'une simple oxydation.",
             allonge: "Longue (Antennes, Queue), Courte (Morsure).",
             stats: "Att: dir +2, Pro: tête, tronc et mbre +3 (Carapace, Dur: 10).",
             autre_details: [
