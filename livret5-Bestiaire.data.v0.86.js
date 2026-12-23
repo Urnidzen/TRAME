@@ -7,6 +7,30 @@ window.TRAME_Bestiaire = (function() {
 
     // Dictionnaire central de toutes les créatures avec textes intégraux
     const CREATURES = {
+        // --- ALTÉRATEURS ---
+        alterateur_monstre_rouilleur: {
+            id: "creature-monstre-rouilleur",
+            nom: "Monstre rouilleur",
+            type: "Altérateur",
+            type_id: "section-alterateurs",
+            type_label: "Altérateurs",
+            dangerosite: "2+",
+            dangerosite_id: "danger-2-plus",
+            echelon: "Figurant",
+            description: "Bête souterraine chitinée dont le corps atteint la taille d'un cheval. Dotée d'une longue queue lourde terminée par une palette osseuse et de deux longues antennes plumeuses qui accroissent encore son envergure, elle présente un gabarit imposant et une allonge redoutable. Recouverte de plaques couleur oxyde et entièrement dépourvue de métal, elle enduit naturellement son corps des sécrétions d'une glande unique. Elle délaisse la chair et se nourrit exclusivement de fer (et d'acier), de cuivre, d'étain (et de bronze), d'argent et d'or, qu'elle désagrège quasi instantanément en un petit tas de poussière couleur rouille — ce qui lui vaut son nom, bien qu'il ne s'agisse pas d'une simple oxydation.",
+            allonge: "Longue (Antennes, Queue), Courte (Morsure).",
+            stats: "Att: dir +2, Pro: tête, tronc et mbre +3 (Carapace, Dur: 10).",
+            autre_details: [
+                "<strong>• Effet rouilleur :</strong> Tout fer, acier, cuivre, étain, bronze, argent ou or entrant en simple contact avec ses antennes ou son corps imprégné (y compris si sa carapace est tombée à Dur: 0) se désagrège quasi instantanément en un tas de poussière couleur rouille (Durabilité à 0, objet inutilisable).",
+                { puce: true, texte: "<strong>Déclencheur au contact :</strong> Sur une attaque d'antenne, l'effet s'applique dès qu'un métal vulnérable s'interpose pour bloquer (même si l'attaque échoue grâce au bonus d'armure ou de bouclier, sur le principe du Sacrifice de l'Armure ; une esquive pure sans contact évite l'effet). En défense, toute arme ou pièce métallique vulnérable atteignant la créature subit immédiatement l'effet (hors esquive)." },
+                { puce: true, texte: "<strong>Une couche par contact :</strong> Sur une armure superposée, seule la couche métallique la plus externe de la zone touchée est détruite par contact (ex. sur un harnois : les plaques d'abord, puis les mailles au contact suivant, la base non métallique restant intacte). Le casque suit la même logique sur la zone Tête, et un bouclier métallique utilisé activement est détruit dès le premier contact." },
+                { puce: true, texte: "<strong>Golems :</strong> L'effet dépend uniquement de la matière qui constitue le golem, et non d'éventuelles propriétés ou immunités élémentaires. Il s'applique par localisation selon le point de contact : arme (outil ou bouclier porté) d'abord, puis harnois de la zone touchée, puis membre exposé ou corps intérieur. Les autres zones conservent leur protection jusqu'à être touchées à leur tour." },
+                { puce: true, texte: "<strong>Réparation :</strong> Impossible par Mécanique. Seule la Magie de Restauration peut reconstituer intégralement une pièce réduite en poussière (arme, couche d'armure, bouclier ou élément de golem), par un sort sans opposant de <strong>Difficulté 4 (Maître)</strong> au lieu de la Difficulté 0 habituelle." }
+            ],
+            tactique: "Flairant d'abord la plus importante masse métallique vulnérable, il attaque en priorité à longue allonge avec ses antennes pour la désagréger sans chercher à tuer (l'intention déclarée prime sur l'Impact : un coup à la Tête ou au Tronc détruit l'équipement au lieu de blesser mortellement). Il n'emploie sa queue — puis rarement sa morsure en dernier recours — que s'il est acculé ou face à un adversaire dépourvu de métal vulnérable. Il peut rompre le combat si une cible abandonne un objet métallique volumineux au sol.",
+            butin: `<strong>1 UB Riche</strong> — uniquement si sa glande unique est correctement prélevée (Test de Survie Difficulté 1). Une glande intacte permet soit de préparer <strong>1D6</strong> <a onclick="navigateToDocSection('livret3', 'objet-flasque-rouilleur', 'livret5', 'creature-monstre-rouilleur', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">Flasques d'oxyde de rouilleur</a>, soit d'imprégner une <a onclick="navigateToDocSection('livret3', 'objet-armure-rouilleur', 'livret5', 'creature-monstre-rouilleur', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">armure de plaques complète</a> ou une <a onclick="navigateToDocSection('livret3', 'objet-arme-rouilleur', 'livret5', 'creature-monstre-rouilleur', 'le Bestiaire')" style="color:#7c2d12; text-decoration:underline; cursor:pointer; font-weight:bold;">arme ou bouclier ferreux</a> (voir Livret 3, section Objets Magiques). Aucune autre richesse (son antre ne renferme que poussière couleur rouille, cuir et bois). En cas d'échec du test ou de prélèvement bâclé : pas d'UB.`
+        },
+        
         // --- ARAIGNÉES ---
         araignee_geante: {
             id: "creature-araignee-geante",
@@ -1190,6 +1214,7 @@ window.TRAME_Bestiaire = (function() {
 
     // Ordre des types dans le livret d'origine
     const TYPES_ORDRE = [
+        { id: "section-alterateurs", label: "Altérateurs", typeKey: "Altérateur" },
         { id: "section-araignees", label: "Araignées", typeKey: "Araignée" },
         { id: "section-bandits", label: "Bandits", typeKey: "Bandit" },
         { id: "section-chevaux", label: "Chevaux", typeKey: "Cheval" },
