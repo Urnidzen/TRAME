@@ -1334,10 +1334,17 @@ window.TRAME_Bestiaire = (function() {
     };
 
     /**
-     * Rendu d'une fiche complète de créature (conforme au code d'origine)
+     * Rendu d'une fiche complète de créature (avec filtrage optionnel des champs)
      */
-    function renderCard(c, avecRappelFamille = false) {
+    function renderCard(c, avecRappelFamille = false, options = null) {
         if (!c) return '';
+        const showDesc = !options || options.description !== false;
+        const showAllonge = !options || options.allonge !== false;
+        const showStats = !options || options.stats !== false;
+        const showDetails = !options || options.autre_details !== false;
+        const showTactique = !options || options.tactique !== false;
+        const showButin = !options || options.butin !== false;
+
         let html = `<div class="card-start"></div>\n`;
         html += `<div class="rule-item">\n`;
         html += `    <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(0,0,0,0.2); margin-bottom: 1rem; padding-bottom: 0.5rem;">\n`;
@@ -1351,16 +1358,16 @@ window.TRAME_Bestiaire = (function() {
         html += `    </div>\n`;
         html += `</div>\n`;
 
-        if (c.description) {
+        if (showDesc && c.description) {
             html += `<div class="rule-item"><p><strong>Description:</strong> ${c.description}</p></div>\n`;
         }
-        if (c.allonge) {
+        if (showAllonge && c.allonge) {
             html += `<div class="rule-item"><p><strong>Allonge:</strong> ${c.allonge}</p></div>\n`;
         }
-        if (c.stats) {
+        if (showStats && c.stats) {
             html += `<div class="rule-item"><p><strong>• Stats:</strong> ${c.stats}</p></div>\n`;
         }
-        if (c.autre_details) {
+        if (showDetails && c.autre_details) {
             if (Array.isArray(c.autre_details)) {
                 c.autre_details.forEach(item => {
                     if (typeof item === 'object' && item !== null) {
@@ -1374,10 +1381,10 @@ window.TRAME_Bestiaire = (function() {
                 html += `<div class="rule-item"><p>${c.autre_details}</p></div>\n`;
             }
         }
-        if (c.tactique) {
+        if (showTactique && c.tactique) {
             html += `<div class="rule-item"><p><strong>• Tactique:</strong> ${c.tactique}</p></div>\n`;
         }
-        if (c.butin) {
+        if (showButin && c.butin) {
             html += `<div class="rule-item"><p><strong>• Butin :</strong> ${c.butin}</p></div>\n`;
         }
         if (avecRappelFamille && RAPPEL_FAMILLE[c.type] && c.id !== "creature-myconide-zombie") {
@@ -1387,7 +1394,6 @@ window.TRAME_Bestiaire = (function() {
         html += `<div class="card-end"></div>\n`;
         return html;
     }
-
     /**
      * VUE 1 : Classement par Type (Identique à l'ordre canonique)
      */
@@ -1514,6 +1520,64 @@ window.TRAME_Bestiaire = (function() {
         return indexList;
     }
 
+    /**
+     * VUE 3 : Liste personnalisée isolée
+     */
+    function buildCustomView(customList) {
+        if (!customList || !Array.isArray(customList.creatureIds) || customList.creatureIds.length === 0) {
+            return `<h2 id="section-creatures">${customList ? customList.name : 'Liste personnalisée'}</h2><p>Aucune créature sélectionnée.</p>`;
+        }
+        const opts = customList.fields || {};
+        const showIntros = !!opts.regles_communes;
+        const selectedSet = new Set(customList.creatureIds);
+        const list = Object.values(CREATURES).filter(c => selectedSet.has(c.id));
+
+        let html = `<h2 id="section-creatures">${customList.name}</h2>\n`;
+
+        if (customList.sortBy === 'dangerosite') {
+            list.sort((a, b) => `${a.type} ${a.nom}`.localeCompare(`${b.type} ${b.nom}`, 'fr', { sensitivity: 'base' }));
+            list.forEach(c => {
+                html += renderCard(c, !showIntros, opts);
+            });
+            return html;
+        }
+
+        // Par défaut : regroupement par Type
+        const famillesAffichees = new Set();
+        const sousTypesAffiches = new Set();
+        TYPES_ORDRE.forEach(t => {
+            const cles = Array.isArray(t.typeKey) ? t.typeKey : [t.typeKey];
+            const duType = list.filter(c => cles.includes(c.type));
+            if (duType.length === 0) return;
+
+            html += `<h3 id="${t.id}">${t.label}</h3>\n`;
+            if (showIntros && FAMILLE_INTROS[t.id] && !famillesAffichees.has(t.id)) {
+                html += renderIntroCard(FAMILLE_INTROS[t.id]);
+                famillesAffichees.add(t.id);
+            }
+            duType.forEach(c => {
+                if (showIntros && SOUS_TYPE_INTROS[c.type] && !sousTypesAffiches.has(c.type)) {
+                    html += renderIntroCard(SOUS_TYPE_INTROS[c.type]);
+                    sousTypesAffiches.add(c.type);
+                }
+                html += renderCard(c, false, opts);
+            });
+        });
+        return html;
+    }
+
+    function getCustomIndex(customList) {
+        const indexList = [];
+        if (!customList || !Array.isArray(customList.creatureIds)) return indexList;
+        const selectedSet = new Set(customList.creatureIds);
+        const list = Object.values(CREATURES).filter(c => selectedSet.has(c.id));
+        list.sort((a, b) => `${a.type} ${a.nom}`.localeCompare(`${b.type} ${b.nom}`, 'fr', { sensitivity: 'base' }));
+        list.forEach(c => {
+            indexList.push({ id: c.id, title: `${c.type} ${c.nom}`, level: 2 });
+        });
+        return indexList;
+    }
+
     function renderView(mode) {
         if (mode === 'dangerosite') return buildDangerView();
         return buildTypeView();
@@ -1522,6 +1586,10 @@ window.TRAME_Bestiaire = (function() {
     return {
         renderView: renderView,
         getIndex: getIndex,
+        buildCustomView: buildCustomView,
+        getCustomIndex: getCustomIndex,
+        TYPES_ORDRE: TYPES_ORDRE,
+        DANGER_ORDRE: DANGER_ORDRE,
         CREATURES: CREATURES
     };
 
