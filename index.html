@@ -2893,7 +2893,9 @@
 
             persistLivret5CustomLists(lists);
             closeCustomBestiaryModal();
-            setLivret5View('custom:' + targetId);
+            currentLivret5View = 'custom:' + targetId;
+            expandedSections.add('section-creatures');
+            loadDocument('livret5', true);
         }
 
         function deleteCustomBestiaryList(id) {
