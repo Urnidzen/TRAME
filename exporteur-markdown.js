@@ -525,14 +525,17 @@ const TRAME_Exporteur = (function() {
     function ouvrirModale() {
         const liste = (typeof documents !== 'undefined') ? documents : (window.documents || []);
 
-        // Vérification du mot de passe Lore (en mémoire ou dans sessionStorage)
+        // Vérification des mots de passe Lore et MJ (en mémoire ou dans sessionStorage)
         const estLoreDeverrouille = (typeof loreUnlocked !== 'undefined' && loreUnlocked) || 
                                      (sessionStorage.getItem('lore_unlocked') === 'true');
+        const estMjDeverrouille = (typeof mjUnlocked !== 'undefined' && mjUnlocked) || 
+                                   (sessionStorage.getItem('mj_unlocked') === 'true');
 
-        // Filtrage : pas de fiche interactive, pas de contact, et pas de Lore si verrouillé
+        // Filtrage : pas de fiche interactive, pas de contact, et pas de Lore/MJ si verrouillé
         const docsExportables = liste.filter(d => {
             if (d.id === 'fiche' || d.id === 'contact') return false;
             if (d.isLore && !estLoreDeverrouille) return false;
+            if (d.isMj && !estMjDeverrouille) return false;
             return true;
         });
 
@@ -571,11 +574,17 @@ const TRAME_Exporteur = (function() {
                 </div>
             `;
             cat.items.forEach(doc => {
+                let titreAffiche = doc.title;
+                if (doc.group === 'chrono') {
+                    titreAffiche = `Annexe ${doc.title}`;
+                } else if (doc.group === 'mj' && doc.title.startsWith('6.')) {
+                    titreAffiche = `Livret ${doc.title}`;
+                }
                 html += `
                     <div style="margin-bottom:4px; padding-left:6px;">
                         <label style="cursor:pointer; display:flex; align-items:center; gap:8px;">
                             <input type="checkbox" class="export-doc-cb" data-cat="${cat.id}" value="${doc.id}" ${cat.defaultChecked ? 'checked' : ''} style="width:16px; height:16px; cursor:pointer;">
-                            <span>${doc.title}</span> <span style="opacity:0.6; font-size:0.85rem;">(${doc.subtitle})</span>
+                            <span>${titreAffiche}</span> <span style="opacity:0.6; font-size:0.85rem;">(${doc.subtitle})</span>
                         </label>
                     </div>
                 `;
