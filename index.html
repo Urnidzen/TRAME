@@ -1053,7 +1053,6 @@
             { id: 'lore_personnages', file: 'lore/Annexe3-Personnages.v0.10.html', icon: '👥', title: 'Annexe 3 : Personnages', subtitle: 'Figures du monde', isLore: true },
             { id: 'lore_domaines', file: 'lore/Annexe4-Organisation_domaines_Elkyriel.v0.05.md', icon: '🏰', title: 'Annexe 4 : Domaines', subtitle: 'Organisation d’Elkyriel', isLore: true },
             { id: 'lore_annexe5', file: 'lore/Annexe5-Bestiaire-Etherium-mutations.v0.01.html', icon: '💧', title: 'Annexe 5 : Etherium', subtitle: 'Mutations arcaniques', isLore: true },
-            { id: 'livret3-1', file: 'lore/Livret3.1-Ressources-Equipement-Archipel.v0.01.html', icon: '⚒️', title: "Livret 3.1 : Équipement de l'Archipel", subtitle: 'Archipel des Continents Brisés', isLore: true },
             { id: 'livret5-1', file: 'lore/Livret5.1-Bestiaire-Archipel.v0.01.html', icon: '🐉', title: "Livret 5.1 : Bestiaire de l'Archipel", subtitle: 'Archipel des Continents Brisés', isLore: true },
             
             // Groupe Livret 6 : MJ
@@ -1665,7 +1664,7 @@
                 if (doc.isLore) {
                     if (!renderedLoreFolder) {
                         renderedLoreFolder = true;
-                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_cartes', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'livret3-1', 'livret5-1', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'].includes(currentDoc);
+                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_cartes', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'livret5-1', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'].includes(currentDoc);
                         html += `
                             <div class="doc-item">
                                 <div class="doc-header ${isFolderActive ? 'active' : ''}" onclick="toggleLoreFolder()">
@@ -1893,19 +1892,6 @@
                 <div class="index-item ${isEthActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isEthActive ? '600' : 'normal'};" onclick="selectDocument('lore_annexe5')">
                     <span>${docEth.icon} ${docEth.title}</span>
                 </div>
-            `;
-
-            // 6 ter. Livret 3.1 : Équipement de l'Archipel
-            const docEquipementArchipel = documents.find(d => d.id === 'livret3-1');
-            const isEquipementArchipelActive = currentDoc === 'livret3-1';
-            let equipementArchipelAccordion = (isEquipementArchipelActive && expandedId === 'livret3-1' && currentIndex && currentIndex.length > 0)
-                ? `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderIndexAccordion()}</div>`
-                : '';
-            html += `
-                <div class="index-item archipel-item ${isEquipementArchipelActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isEquipementArchipelActive ? '600' : 'normal'};" onclick="selectDocument('livret3-1')">
-                    <span>${docEquipementArchipel.icon} ${docEquipementArchipel.title}</span>
-                </div>
-                ${equipementArchipelAccordion}
             `;
 
             // 6 quater. Livret 5.1 : Bestiaire de l'Archipel
