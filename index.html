@@ -1053,17 +1053,18 @@
             { id: 'lore_domaines', file: 'lore/Annexe4-Organisation_domaines_Elkyriel.v0.05.md', icon: '🏰', title: 'Annexe 4 : Domaines', subtitle: 'Organisation d’Elkyriel', isLore: true },
             { id: 'lore_annexe5', file: 'lore/Annexe5-Bestiaire-Etherium-mutations.v0.01.html', icon: '💧', title: 'Annexe 5 : Etherium', subtitle: 'Mutations arcaniques', isLore: true },
             
+            // --- MJ ---
             // Groupe Livret 6 : MJ
-            { id: 'lore_mj_style', file: 'lore/Fiche-Style-Narration.md', icon: '✒️', title: 'Style de narration', subtitle: 'Fiche obligatoire', isLore: true, group: 'mj' },
-            { id: 'lore_mj_pnj', file: 'lore/Guide_Incarnation_PNJ.md', icon: '🎭', title: 'Incarnation des PNJ', subtitle: 'Guide obligatoire', isLore: true, group: 'mj' },
-            { id: 'lore_mj1', file: 'lore/Livret6-MJ-Partie1.v5.03.md', icon: '⚖️', title: '6.1 : Cadre MJ', subtitle: 'Classification et règles', isLore: true, group: 'mj' },
-            { id: 'lore_mj2', file: 'lore/Livret6-MJ-Partie2.v5.03.md', icon: '⚔️', title: '6.2 : CAS Action', subtitle: 'Combat et BTI', isLore: true, group: 'mj' },
-            { id: 'lore_mj3', file: 'lore/Livret6-MJ-Partie3.v5.02.md', icon: '💬', title: '6.3 : CAS Calme', subtitle: 'Social et BTT', isLore: true, group: 'mj' },
-            { id: 'lore_mj4', file: 'lore/Livret6-MJ-Partie4.v5.02.md', icon: '💫', title: '6.4 : CAS Intime', subtitle: 'Séduction', isLore: true, group: 'mj' },
-            { id: 'lore_mj5', file: 'lore/Livret6-MJ-Partie5.v5.03.md', icon: '🌅', title: '6.5 : CAS Transition', subtitle: 'Première rencontre', isLore: true, group: 'mj' },
-            { id: 'lore_mj6', file: 'lore/Livret6-MJ-Partie6.v5.04.md', icon: '🧮', title: '6.6 : Résolution IA', subtitle: 'Moteur de calcul', isLore: true, group: 'mj' },
+            { id: 'lore_mj_style', file: 'lore/Fiche-Style-Narration.md', icon: '✒️', title: 'Style de narration', subtitle: 'Fiche obligatoire', isMj: true, group: 'mj' },
+            { id: 'lore_mj_pnj', file: 'lore/Guide_Incarnation_PNJ.md', icon: '🎭', title: 'Incarnation des PNJ', subtitle: 'Guide obligatoire', isMj: true, group: 'mj' },
+            { id: 'lore_mj1', file: 'lore/Livret6-MJ-Partie1.v5.03.md', icon: '⚖️', title: '6.1 : Cadre MJ', subtitle: 'Classification et règles', isMj: true, group: 'mj' },
+            { id: 'lore_mj2', file: 'lore/Livret6-MJ-Partie2.v5.03.md', icon: '⚔️', title: '6.2 : CAS Action', subtitle: 'Combat et BTI', isMj: true, group: 'mj' },
+            { id: 'lore_mj3', file: 'lore/Livret6-MJ-Partie3.v5.02.md', icon: '💬', title: '6.3 : CAS Calme', subtitle: 'Social et BTT', isMj: true, group: 'mj' },
+            { id: 'lore_mj4', file: 'lore/Livret6-MJ-Partie4.v5.02.md', icon: '💫', title: '6.4 : CAS Intime', subtitle: 'Séduction', isMj: true, group: 'mj' },
+            { id: 'lore_mj5', file: 'lore/Livret6-MJ-Partie5.v5.03.md', icon: '🌅', title: '6.5 : CAS Transition', subtitle: 'Première rencontre', isMj: true, group: 'mj' },
+            { id: 'lore_mj6', file: 'lore/Livret6-MJ-Partie6.v5.04.md', icon: '🧮', title: '6.6 : Résolution IA', subtitle: 'Moteur de calcul', isMj: true, group: 'mj' },
 
-            { id: 'lore_mj7', file: 'lore/Livret7-IA.v0.04.md', icon: '🤖', title: 'Livret 7 : IA', subtitle: 'Protocole d’automatisation', isLore: true },
+            { id: 'lore_mj7', file: 'lore/Livret7-IA.v0.04.md', icon: '🤖', title: 'Livret 7 : IA', subtitle: 'Protocole d’automatisation', isMj: true },
             
             { id: 'fiche', file: 'Fiche de personnage.v0.94.html', icon: '📝', title: 'Fiche de Personnage', subtitle: 'Interactive' },
             { id: 'contact', file: 'contact.html', icon: '💬', title: 'Contact & Discussions', subtitle: "Échangez sur le TRAME" }
@@ -1084,6 +1085,8 @@
 
         let loreUnlocked = sessionStorage.getItem('lore_unlocked') === 'true';
         let loreExpanded = false;
+        let mjUnlocked = sessionStorage.getItem('mj_unlocked') === 'true';
+        let mjFolderExpanded = false;
         let chronoExpanded = false;
         let mjExpanded = false;
         let openBookGroup = null;
@@ -1224,6 +1227,7 @@
             searchIndex.forEach((docData, docId) => {
                 const associatedDoc = documents.find(d => d.id === docId);
                 if (associatedDoc && associatedDoc.isLore && !loreUnlocked) return;
+                if (associatedDoc && associatedDoc.isMj && !mjUnlocked) return;
 
                 if (!docData.contentBlocks) return;
 
@@ -1492,6 +1496,8 @@
 
                 if (targetDocObj && targetDocObj.isLore) {
                     loreExpanded = true;
+                } else if (targetDocObj && targetDocObj.isMj) {
+                    mjFolderExpanded = true;
                 } else if (parentGroup && moduleObj) {
                     loreExpanded = false;
                     openBookGroup = parentGroup.id;
@@ -1656,13 +1662,14 @@
             // MODE NORMAL
             let html = '';
             let renderedLoreFolder = false;
+            let renderedMjFolder = false;
 
             documents.forEach(doc => {
                 if (doc.isTempModule) return;
                 if (doc.isLore) {
                     if (!renderedLoreFolder) {
                         renderedLoreFolder = true;
-                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'].includes(currentDoc);
+                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5'].includes(currentDoc);
                         html += `
                             <div class="doc-item">
                                 <div class="doc-header ${isFolderActive ? 'active' : ''}" onclick="toggleLoreFolder()">
@@ -1674,6 +1681,28 @@
                                 </div>
                                 <div class="doc-index ${loreExpanded ? 'expanded' : ''}">
                                     ${renderLoreSubMenu()}
+                                </div>
+                            </div>
+                        `;
+                    }
+                    return;
+                }
+
+                if (doc.isMj) {
+                    if (!renderedMjFolder) {
+                        renderedMjFolder = true;
+                        const isMjFolderActive = ['lore_mj_style', 'lore_mj_pnj', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'].includes(currentDoc);
+                        html += `
+                            <div class="doc-item">
+                                <div class="doc-header ${isMjFolderActive ? 'active' : ''}" onclick="toggleMjFolder()">
+                                    <span class="doc-icon">🎭</span>
+                                    <div>
+                                        <div class="doc-title">MJ</div>
+                                        <div class="doc-subtitle">Guide du MJ</div>
+                                    </div>
+                                </div>
+                                <div class="doc-index ${mjFolderExpanded ? 'expanded' : ''}">
+                                    ${renderMjSubMenu()}
                                 </div>
                             </div>
                         `;
@@ -1741,7 +1770,18 @@
         function toggleLoreFolder() {
             loreExpanded = !loreExpanded;
             if (loreExpanded) {
+                mjFolderExpanded = false;
                 expandedId = null; // Ferme le sous-menu de tout autre document ouvert
+            }
+            renderDocumentsList();
+        }
+
+        function toggleMjFolder() {
+            mjFolderExpanded = !mjFolderExpanded;
+            if (mjFolderExpanded) {
+                loreExpanded = false;
+                chronoExpanded = false;
+                expandedId = null;
             }
             renderDocumentsList();
         }
@@ -1882,8 +1922,43 @@
                     <span>${docEth.icon} ${docEth.title}</span>
                 </div>
             `;
-            
-            // 7. Livret 6 : Guide MJ (Groupe pliable)
+
+            return html;
+        }
+
+        function checkLorePassword() {
+            const input = document.getElementById('lorePasswordInput');
+            const error = document.getElementById('loreErrorMsg');
+            if (!input) return;
+
+            if (input.value === "Tramelore") {
+                loreUnlocked = true;
+                sessionStorage.setItem('lore_unlocked', 'true');
+                renderDocumentsList();
+            } else {
+                if (error) error.style.display = 'block';
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function renderMjSubMenu() {
+            if (!mjUnlocked) {
+                return `
+                    <div style="padding: 10px; background: rgba(124, 45, 18, 0.05); border-radius: 4px; margin-top: 5px; border: 1px solid rgba(124, 45, 18, 0.2);">
+                        <div style="font-size: 0.8rem; font-weight: bold; color: #7c2d12; margin-bottom: 5px; font-family: 'Cinzel', serif;">Accès Protégé</div>
+                        <div style="display: flex; gap: 5px;">
+                            <input type="password" id="mjPasswordInput" class="search-input" placeholder="Mot de passe" style="padding: 5px 8px; font-size: 0.85rem; height: auto; width: 100%;" onkeydown="if(event.key==='Enter') checkMjPassword()">
+                            <button onclick="checkMjPassword()" style="background: #7c2d12; color: #f4ecd8; border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; border-radius: 4px; font-family: 'Cinzel', serif;">OK</button>
+                        </div>
+                        <div id="mjErrorMsg" style="color: #dc2626; font-size: 0.75rem; margin-top: 4px; display: none;">Mot de passe incorrect</div>
+                    </div>
+                `;
+            }
+
+            let html = '';
+
+            // 1. Livret 6 : Guide MJ (Groupe pliable)
             const isMjActive = documents.some(d => d.group === 'mj' && d.id === currentDoc);
             let mjItems = '';
             if (mjExpanded) {
@@ -1899,13 +1974,13 @@
                     }).join('') + `</div>`;
             }
             html += `
-                <div class="index-item ${isMjActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isMjActive ? '600' : 'normal'};" onclick="event.stopPropagation(); mjExpanded = !mjExpanded; if (mjExpanded) { chronoExpanded = false; expandedId = null; } renderDocumentsList();">
+                <div class="index-item ${isMjActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isMjActive ? '600' : 'normal'};" onclick="event.stopPropagation(); mjExpanded = !mjExpanded; if (mjExpanded) { expandedId = null; } renderDocumentsList();">
                     <span>⚖️ Livret 6 : Guide MJ</span>
                 </div>
                 ${mjItems}
             `;
 
-            // 8. Livret 7 : IA
+            // 2. Livret 7 : IA
             const docMj7 = documents.find(d => d.id === 'lore_mj7');
             const isMj7Active = currentDoc === 'lore_mj7';
             html += `
@@ -1917,14 +1992,14 @@
             return html;
         }
 
-        function checkLorePassword() {
-            const input = document.getElementById('lorePasswordInput');
-            const error = document.getElementById('loreErrorMsg');
+        function checkMjPassword() {
+            const input = document.getElementById('mjPasswordInput');
+            const error = document.getElementById('mjErrorMsg');
             if (!input) return;
 
-            if (input.value === "Tramelore") {
-                loreUnlocked = true;
-                sessionStorage.setItem('lore_unlocked', 'true');
+            if (input.value === "TrameMJ") {
+                mjUnlocked = true;
+                sessionStorage.setItem('mj_unlocked', 'true');
                 renderDocumentsList();
             } else {
                 if (error) error.style.display = 'block';
@@ -2321,6 +2396,7 @@
 
         function toggleBookGroup(groupId) {
             loreExpanded = false;
+            mjFolderExpanded = false;
             chronoExpanded = false;
             mjExpanded = false;
             openBookGroup = (openBookGroup === groupId) ? null : groupId;
@@ -2352,14 +2428,20 @@
         async function selectDocument(docId) {
             const doc = documents.find(d => d.id === docId);
             
-            // Si on clique sur un document normal (pas du Lore), on ferme le dossier Lore
-            if (doc && !doc.isLore) {
+            // Gestion de l'ouverture/fermeture des dossiers Lore et MJ
+            if (doc && doc.isLore) {
+                mjFolderExpanded = false;
+                mjExpanded = false;
+                chronoExpanded = (doc.group === 'chrono');
+            } else if (doc && doc.isMj) {
                 loreExpanded = false;
                 chronoExpanded = false;
-                mjExpanded = false;
-            } else if (doc) {
-                chronoExpanded = (doc.group === 'chrono');
                 mjExpanded = (doc.group === 'mj');
+            } else {
+                loreExpanded = false;
+                mjFolderExpanded = false;
+                chronoExpanded = false;
+                mjExpanded = false;
             }
 
             if (currentDoc === docId) {
