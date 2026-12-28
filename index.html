@@ -1477,9 +1477,31 @@
                 currentDoc = targetDocId;
                 expandedId = targetDocId;
                 
-                const targetDocObj = documents.find(d => d.id === targetDocId);
+                let targetDocObj = documents.find(d => d.id === targetDocId);
+                let parentGroup = null;
+                let moduleObj = null;
+
+                if (!targetDocObj) {
+                    for (const d of documents) {
+                        if (d.hasModules && d.modules) {
+                            const found = d.modules.find(m => m.id === targetDocId);
+                            if (found) {
+                                parentGroup = d;
+                                moduleObj = found;
+                                break;
+                            }
+                        }
+                    }
+                }
+
                 if (targetDocObj && targetDocObj.isLore) {
                     loreExpanded = true;
+                } else if (parentGroup && moduleObj) {
+                    loreExpanded = false;
+                    openBookGroup = parentGroup.id;
+                    await loadDocumentByFile(moduleObj.id, moduleObj.file);
+                    setTimeout(() => scrollToElement(targetSectionId), 450);
+                    return;
                 }
                 
                 await loadDocument(targetDocId, true);
