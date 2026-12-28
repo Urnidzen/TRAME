@@ -1040,7 +1040,7 @@
             
             // --- LORE (7 GRANDES RUBRIQUES) ---
             { id: 'lore_atlas', file: 'lore/Annexe1-Atlas.v0.10.html', icon: '🗺️', title: 'Annexe 1 : Atlas', subtitle: 'Géographie du monde', isLore: true },
-            { id: 'annexe1-1', file: 'lore/Annexe1.1-Archipel-Continents-Brises.v0.01.html', icon: '🏝️', title: 'Annexe 1.1 : Archipel des Continents Brisés', subtitle: 'Géographie, Peuples & Tensions', isLore: true },
+            { id: 'annexe1-1', file: 'lore/Annexe1.1-Archipel-Continents-Brises.v0.01.html', icon: '🏝️', title: 'Archipels des Continents Brisés', subtitle: 'Géographie, Peuples & Tensions', isLore: true },
             
             // Groupe Annexe 2 : Chronologie
             { id: 'lore_aventures1', file: 'lore/Annexe2.1-resume-chronologique-campagne-v7.md', icon: '⏳', title: '2.1 : Chronologie 1247–1250', subtitle: 'Campagne intégrale', isLore: true, group: 'chrono' },
@@ -1844,30 +1844,40 @@
 
             let html = '';
 
-            // 2. Annexe 1 : Atlas
+            // 2. Annexe 1 : Atlas (incluant Archipels des Continents Brisés)
             const docAtlas = documents.find(d => d.id === 'lore_atlas');
+            const docArchipel = documents.find(d => d.id === 'annexe1-1');
             const isAtlasActive = currentDoc === 'lore_atlas';
-            let atlasAccordion = (isAtlasActive && expandedId === 'lore_atlas' && currentIndex && currentIndex.length > 0)
-                ? `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderIndexAccordion()}</div>`
-                : '';
+            const isArchipelActive = currentDoc === 'annexe1-1';
+            const isAtlasOpen = (isAtlasActive && expandedId === 'lore_atlas') || isArchipelActive;
+
+            let atlasAccordion = '';
+            if (isAtlasOpen) {
+                const atlasEntries = (isAtlasActive && currentIndex && currentIndex.length > 0)
+                    ? renderIndexAccordion()
+                    : '';
+                const archipelSubAccordion = (isArchipelActive && expandedId === 'annexe1-1' && currentIndex && currentIndex.length > 0)
+                    ? `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(71,105,130,0.45);">${renderIndexAccordion()}</div>`
+                    : '';
+
+                atlasAccordion = `
+                    <div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">
+                        ${atlasEntries}
+                        <div class="index-item archipel-item ${isArchipelActive ? 'expanded' : ''}"
+                             style="padding-left:8px; display:flex; cursor: pointer;"
+                             onclick="event.stopPropagation(); selectDocument('annexe1-1')">
+                            <span style="flex:1;">${docArchipel.title}</span>
+                        </div>
+                        ${archipelSubAccordion}
+                    </div>
+                `;
+            }
+
             html += `
-                <div class="index-item ${isAtlasActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isAtlasActive ? '600' : 'normal'};" onclick="selectDocument('lore_atlas')">
+                <div class="index-item ${(isAtlasActive || isArchipelActive) ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${(isAtlasActive || isArchipelActive) ? '600' : 'normal'};" onclick="selectDocument('lore_atlas')">
                     <span>${docAtlas.icon} ${docAtlas.title}</span>
                 </div>
                 ${atlasAccordion}
-            `;
-
-            // 2 bis. Annexe 1.1 : Archipel des Continents Brisés
-            const docArchipel = documents.find(d => d.id === 'annexe1-1');
-            const isArchipelActive = currentDoc === 'annexe1-1';
-            let archipelAccordion = (isArchipelActive && expandedId === 'annexe1-1' && currentIndex && currentIndex.length > 0)
-                ? `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderIndexAccordion()}</div>`
-                : '';
-            html += `
-                <div class="index-item archipel-item ${isArchipelActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isArchipelActive ? '600' : 'normal'};" onclick="selectDocument('annexe1-1')">
-                    <span>${docArchipel.icon} ${docArchipel.title}</span>
-                </div>
-                ${archipelAccordion}
             `;
 
             // 3. Annexe 2 : Chronologie (Groupe pliable)
