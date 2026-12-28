@@ -495,7 +495,7 @@ const TRAME_Exporteur = (function() {
     // Définition des catégories de documents pour la modale
     function classerDocumentsExport(docsExportables) {
         const idsBase = ['intro', 'livret1', 'livret2', 'livret3', 'livret4', 'livret5'];
-        const idsArchipel = ['annexe1-1', 'livret1-1', 'lore_especes', 'livret3-1', 'livret5-1'];
+        const idsArchipel = ['livret1-1', 'lore_especes', 'livret3-1', 'livret5-1'];
         const idsMj = ['lore_mj_style', 'lore_mj_pnj', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'];
 
         const categories = [
