@@ -1,0 +1,75 @@
+<script type="application/json" id="doc-index">
+{
+    "id": "livret5-1",
+    "icon": "🐉",
+    "title": "Livret 5.1 : Bestiaire de l'Archipel",
+    "subtitle": "Archipel des Continents Brisés",
+    "index": []
+}
+</script>
+
+<style>
+.tag-danger {
+    background: #1c1917;
+    color: #f4ecd8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.tag-echelon {
+    background: #e7e5e4;
+    color: #44403c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+a.codex-link {
+  color: #7c2d12;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+a.codex-link:hover {
+  color: #9a3412;
+  text-decoration-style: solid;
+}
+</style>
+
+<h2 id="section-intro-bestiaire-archipel">0. Introduction</h2>
+
+<div class="card-start"></div>
+<div class="rule-item">
+    <p>Ce livret recense les créatures endémiques de l'<strong>Archipel des Continents Brisés</strong>. Il applique les mêmes conventions de lecture, d'abréviations, d'échelonnement (<em>Figurant / Évolué / Majeur</em>) et de calcul de butin en <strong>Unités de Butin (UB)</strong> que le <a href="javascript:void(0)" onclick="navigateToDocSection('livret5', 'guide-mj-lexique', 'livret5-1', 'section-intro-bestiaire-archipel', 'Livret 5.1 : Bestiaire de l\'Archipel')" class="codex-link">Livret 5 : Bestiaire</a>.</p>
+</div>
+<div class="rule-item">
+    <p><strong>Faune partagée avec le Livret 5 :</strong> Les créatures également présentes dans l'Archipel mais déjà décrites dans le Bestiaire principal — telles que l'<strong>Araignée Caméléon</strong>, le <strong>Serpent de Mer Géant</strong>, le <strong>Zombie Myconide</strong> ou la <strong>Wyverne</strong> — ne sont pas répétées ici.</p>
+</div>
+<div class="card-end"></div>
+
+<div class="page-break"></div>
+
+<h2 id="section-creatures-archipel">1. Créatures Endémiques</h2>
+
+<div id="bestiaire-archipel-dynamic-container">
+    <!-- Le contenu dynamique sera injecté par index.html selon la vue 'type' ou 'dangerosite' -->
+</div>
+
+<div id="bestiaire-archipel-placeholder" style="display:none;">
+    <!-- Source pour la recherche plein-texte initiale -->
+</div>
+
+<script>
+    if (window.TRAME_Bestiaire_Archipel) {
+        document.getElementById('bestiaire-archipel-placeholder').innerHTML = TRAME_Bestiaire_Archipel.renderView('type');
+    }
+</script>
