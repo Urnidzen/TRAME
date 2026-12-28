@@ -1136,7 +1136,7 @@
                     const rawText = await response.text();
                     html = rawText.replace('<div id="bestiaire-dynamic-container">', 
                         '<div id="bestiaire-dynamic-container">' + window.TRAME_Bestiaire.renderView('type'));
-                } else if (doc.id === 'livret5-1' && window.TRAME_Bestiaire_Archipel) {
+                } else if (doc.id === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
                     const response = await fetch(doc.file);
                     const rawText = await response.text();
                     html = rawText.replace('<div id="bestiaire-archipel-dynamic-container">', 
@@ -2511,7 +2511,7 @@
                         }
                         currentIndex = TRAME_Bestiaire.getIndex(viewToRender);
                     }
-                } else if ((docId === 'livret5-1' || docId === 'livret5-2-mod') && window.TRAME_Bestiaire_Archipel) {
+                } else if (docId === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
                     const dynamicCont = tempDiv.querySelector('#bestiaire-archipel-dynamic-container');
                     const viewToRender = currentLivret51View || 'type';
                     if (dynamicCont) {
@@ -3084,7 +3084,7 @@
             expandedSections.clear();
             expandedSections.add('section-creatures-archipel');
 
-            if (currentDoc === 'livret5-1' || currentDoc === 'livret5-2-mod') {
+            if (currentDoc === 'livret5-2-mod') {
                 await loadDocument(currentDoc, true);
                 if (targetId) {
                     setTimeout(() => scrollToElement(targetId), 250);
