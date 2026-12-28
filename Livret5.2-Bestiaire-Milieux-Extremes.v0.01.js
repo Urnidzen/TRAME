@@ -1,6 +1,6 @@
 /**
- * TRAME - Livret 5.1 : Bestiaire de l'Archipel des Continents Brisés
- * Base de données des créatures endémiques et moteur d'indexation dynamique
+ * TRAME - Livret 5 — Module 2 : Gravité & Milieux Extrêmes
+ * Base de données des créatures adaptées aux milieux extrêmes et moteur d'indexation dynamique
  */
 
 window.TRAME_Bestiaire_Archipel = (function() {
@@ -86,7 +86,7 @@ window.TRAME_Bestiaire_Archipel = (function() {
             echelon: "Adaptation Livret 5",
             description: "Colonies fongiques établies au fond des <em>Dômes Abyssaux</em> et dans les cavernes sombres des voûtes renversées, où elles cultivent des forêts de coraux-champignons bioluminescents. Bien qu'elles partagent la même morphologie, la même hiérarchie et les mêmes profils techniques que les Myconides décrits dans le <strong>Livret 5</strong> (<em>Ouvrier</em> [Dangerosité : 1+], <em>Gardien</em> [Dangerosité : 2+], <em>Souverain</em> [Dangerosité : 3+] et <em>Zombie myconide</em> [Dangerosité : 1+]), elles ont développé des adaptations propres à la vie sans soleil.",
             autre_details: "<strong>• Profils techniques :</strong> Utiliser directement les fiches du <a href=\"javascript:void(0)\" onclick=\"navigateToDocSection('livret5', 'section-myconides', 'livret5-2-mod', 'creature-myconides-abyssaux', 'Myconides Abyssaux')\" class=\"codex-link\">Livret 5 : Bestiaire (Section Myconides)</a> selon le rang de l'individu rencontré.<br><strong>• Particularités abyssales :</strong> Insensibles à l'obscurité totale des fosses comme aux eaux stagnantes des dômes sous-marins, ils diffusent une faible bioluminescence bleutée ou verdâtre lorsqu'ils communiquent par spores télépathiques. Leurs cultures fournissent des spores et du mycélium adaptés aux milieux humides et obscurs, très recherchés par les Néréides et les Silphes des Ombres.",
-            tactique: "Contrairement aux colonies souterraines isolées de l'Atlas, les <strong>colonies pacifiques</strong> entretiennent un commerce prudent et régulier avec les <strong>Néréides</strong>, troquant des champignons comestibles et des spores médicinales contre des boutures d'<em>Éther-Basalte</em> ou des coquillages travaillés. À l'inverse, les colonies dirigées par un <strong>Souverain hostile</strong> mènent des guerres d'expansion silencieuses dans les dômes, relevant systématiquement les morts des batailles sous forme de <em>Zombies myconides</em> incrustés de corail fongique."
+            tactique: "Contrairement aux colonies souterraines classiques, les <strong>colonies pacifiques</strong> entretiennent un commerce prudent et régulier avec les <strong>Néréides</strong>, troquant des champignons comestibles et des spores médicinales contre des boutures d'<em>Éther-Basalte</em> ou des coquillages travaillés. À l'inverse, les colonies dirigées par un <strong>Souverain hostile</strong> mènent des guerres d'expansion silencieuses dans les dômes, relevant systématiquement les morts des batailles sous forme de <em>Zombies myconides</em> incrustés de corail fongique."
         }
     };
 
