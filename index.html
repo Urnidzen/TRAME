@@ -1641,6 +1641,7 @@
             let renderedLoreFolder = false;
 
             documents.forEach(doc => {
+                if (doc.isTempModule) return;
                 if (doc.isLore) {
                     if (!renderedLoreFolder) {
                         renderedLoreFolder = true;
