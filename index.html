@@ -1853,17 +1853,33 @@
 
             let atlasAccordion = '';
             if (isAtlasOpen) {
-                const atlasEntries = (isAtlasActive && currentIndex && currentIndex.length > 0)
-                    ? renderIndexAccordion()
-                    : '';
+                let atlasEntries = '';
+                if (isAtlasActive && currentIndex && currentIndex.length > 0) {
+                    atlasEntries = renderIndexAccordion();
+                } else if (isArchipelActive && window.TRAME_Atlas) {
+                    atlasEntries = window.TRAME_Atlas.getIndex()
+                        .filter(item => item.level === 1)
+                        .map(item => {
+                            const jsEscapedId = String(item.id).replace(/'/g, "\\'");
+                            const safeTitle = String(item.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                            return `
+                                <div class="index-item"
+                                     style="padding-left:8px; display:flex; cursor: pointer;"
+                                     onclick="event.stopPropagation(); selectDocument('lore_atlas').then(() => { expandedSections.add('${jsEscapedId}'); renderDocumentsList(); setTimeout(() => scrollToElement('${jsEscapedId}'), 200); })">
+                                    <span style="flex:1;">${safeTitle}</span>
+                                </div>
+                            `;
+                        }).join('');
+                }
+
                 const archipelSubAccordion = (isArchipelActive && expandedId === 'annexe1-1' && currentIndex && currentIndex.length > 0)
-                    ? `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(71,105,130,0.45);">${renderIndexAccordion()}</div>`
+                    ? `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderIndexAccordion()}</div>`
                     : '';
 
                 atlasAccordion = `
                     <div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">
                         ${atlasEntries}
-                        <div class="index-item archipel-item ${isArchipelActive ? 'expanded' : ''}"
+                        <div class="index-item ${isArchipelActive ? 'expanded' : ''}"
                              style="padding-left:8px; display:flex; cursor: pointer;"
                              onclick="event.stopPropagation(); selectDocument('annexe1-1')">
                             <span style="flex:1;">${docArchipel.title}</span>
