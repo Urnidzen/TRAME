@@ -200,6 +200,10 @@ window.TRAME_Atlas = window.TRAME_Atlas || {};
     // Index hiérarchique dynamique pour la barre latérale (Sidebar)
     function getIndex() {
         return [
+            // --- CARTES ---
+            { id: "carte-ardelie", title: "Carte : Ardélie", level: 1 },
+            { id: "carte-enclave", title: "Carte : L’Enclave des 5 Trônes", level: 1 },
+
             // --- VUE D'ENSEMBLE ---
             { id: "section-vue-ensemble", title: "Vue d'ensemble de la région", level: 1 },
             { id: "section-geographie-generale", title: "Géographie générale & repères", level: 2 },
