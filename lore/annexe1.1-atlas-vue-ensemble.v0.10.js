@@ -20,6 +20,15 @@ window.TRAME_Atlas = window.TRAME_Atlas || {};
             </div>
         <div class="card-end"></div>
         <div class="page-break"></div>
+        <div class="page-break"></div>
+
+        <h2 id="carte-ardelie">Carte : Ardélie</h2>
+        <img src="lore/cartes/ardelie.png" alt="Ardélie">
+        <div class="page-break"></div>
+
+        <h2 id="carte-enclave">Carte : L’Enclave des 5 Trônes</h2>
+        <img src="lore/cartes/enclave-des-cinq-trones.png" alt="L'Enclave des 5 Trônes">
+        <div class="page-break"></div>
 
         <h2 id="section-vue-ensemble">Vue d'ensemble de la région</h2>
         
