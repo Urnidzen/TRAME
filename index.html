@@ -1039,7 +1039,6 @@
             ]},
             
             // --- LORE (7 GRANDES RUBRIQUES) ---
-            { id: 'lore_cartes', file: 'lore/Cartes.md', icon: '🗺️', title: 'Cartes', subtitle: 'Ardélie & Enclave', isLore: true },
             { id: 'lore_atlas', file: 'lore/Annexe1-Atlas.v0.10.html', icon: '🗺️', title: 'Annexe 1 : Atlas', subtitle: 'Géographie du monde', isLore: true },
             { id: 'annexe1-1', file: 'lore/Annexe1.1-Archipel-Continents-Brises.v0.01.html', icon: '🏝️', title: 'Annexe 1.1 : Archipel des Continents Brisés', subtitle: 'Géographie, Peuples & Tensions', isLore: true },
             
@@ -1663,7 +1662,7 @@
                 if (doc.isLore) {
                     if (!renderedLoreFolder) {
                         renderedLoreFolder = true;
-                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_cartes', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'].includes(currentDoc);
+                        const isFolderActive = ['lore_atlas', 'annexe1-1', 'lore_aventures1', 'lore_aventures2', 'lore_aventures3', 'lore_aventures4', 'lore_aventures5', 'lore_personnages', 'lore_domaines', 'lore_annexe5', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'].includes(currentDoc);
                         html += `
                             <div class="doc-item">
                                 <div class="doc-header ${isFolderActive ? 'active' : ''}" onclick="toggleLoreFolder()">
@@ -1804,15 +1803,6 @@
             }
 
             let html = '';
-
-            // 1. Cartes
-            const docCartes = documents.find(d => d.id === 'lore_cartes');
-            const isCartesActive = currentDoc === 'lore_cartes';
-            html += `
-                <div class="index-item ${isCartesActive ? 'expanded' : ''}" style="padding: 6px 10px; font-size: 0.85rem; cursor: pointer; font-weight: ${isCartesActive ? '600' : 'normal'};" onclick="selectDocument('lore_cartes')">
-                    <span>${docCartes.icon} ${docCartes.title}</span>
-                </div>
-            `;
 
             // 2. Annexe 1 : Atlas
             const docAtlas = documents.find(d => d.id === 'lore_atlas');
