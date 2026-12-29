@@ -439,8 +439,8 @@ const TRAME_Exporteur = (function() {
 
             if (doc.hasModules && Array.isArray(doc.modules)) {
                 doc.modules.forEach(mod => {
-                    // Évite de dupliquer le livret de base déjà présent dans `documents`
-                    if (mod.id === doc.id) return;
+                    // Évite de dupliquer le livret de base déjà présent dans `documents` et exclut la vue combinée
+                    if (mod.id === doc.id || mod.id === 'livret5-all') return;
                     const matchNum = mod.file.match(/Livret(\d+\.\d+)/i);
                     const numero = matchNum ? matchNum[1] : mod.id;
                     resultat.push({
@@ -479,7 +479,17 @@ const TRAME_Exporteur = (function() {
             );
         }
 
-        // Cas C bis : Le Bestiaire de l'Archipel (HTML introductif + data JS)
+        // Cas C bis : Le Bestiaire Technomagie & Mutations (HTML introductif + data JS)
+        if (doc.id === 'livret5-1-mod' && window.TRAME_Bestiaire_TM) {
+            const res = await fetch(doc.file);
+            const raw = await res.text();
+            return raw.replace(
+                '<div id="bestiaire-tm-dynamic-container">',
+                '<div id="bestiaire-tm-dynamic-container">' + window.TRAME_Bestiaire_TM.renderView('type')
+            );
+        }
+
+        // Cas C ter : Le Bestiaire de l'Archipel (HTML introductif + data JS)
         if (doc.id === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
             const res = await fetch(doc.file);
             const raw = await res.text();
