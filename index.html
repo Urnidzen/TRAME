@@ -997,7 +997,7 @@
                 </div>
             </div>
 
-            <div style="margin-bottom: 10px;">
+            <div id="cbSourcesContainer" style="margin-bottom: 10px; display: none;">
                 <div style="font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: bold; margin-bottom: 4px;">Sources à inclure</div>
                 <div style="display: flex; gap: 12px; font-size: 0.95rem; flex-wrap: wrap;">
                     <label style="cursor:pointer;"><input type="checkbox" id="cbSrcBase" checked onchange="renderCustomBestiaryModalList()"> Base</label>
@@ -2864,7 +2864,7 @@
                 }
 
                 // Listes personnalisées sauvegardées
-                const customLists = getLivret5CustomLists('all');
+                const customLists = getLivret5CustomLists('base');
                 customLists.forEach(list => {
                     const viewKey = 'custom:' + list.id;
                     const isActive = currentLivret5View === viewKey;
@@ -2956,8 +2956,14 @@
 
         function openCustomBestiaryModal(editId) {
             cbModalEditingId = editId || null;
-            const lists = getLivret5CustomLists();
+            const isAllMode = currentDoc === 'livret5-all';
+            const lists = getLivret5CustomLists(isAllMode ? 'all' : 'base');
             const existing = editId ? lists.find(l => l.id === editId) : null;
+
+            const sourcesContainer = document.getElementById('cbSourcesContainer');
+            if (sourcesContainer) {
+                sourcesContainer.style.display = isAllMode ? 'block' : 'none';
+            }
 
             document.getElementById('customBestiaryModalTitle').textContent = existing
                 ? 'Modifier la liste personnalisée'
@@ -3004,16 +3010,23 @@
             btnDanger.style.background = cbModalSort === 'dangerosite' ? '#7c2d12' : 'transparent';
             btnDanger.style.color = cbModalSort === 'dangerosite' ? '#f4ecd8' : '#1c1917';
 
-            const showBase = document.getElementById('cbSrcBase')?.checked !== false;
-            const showMod1 = document.getElementById('cbSrcMod1')?.checked !== false;
-            const showMod2 = document.getElementById('cbSrcMod2')?.checked !== false;
+            const isAllMode = currentDoc === 'livret5-all';
+            let all = [];
 
-            const all = Object.values(getAllCreaturesMerged()).filter(c => {
-                if (c.__source === 'base' && !showBase) return false;
-                if (c.__source === 'mod1' && !showMod1) return false;
-                if (c.__source === 'mod2' && !showMod2) return false;
-                return true;
-            });
+            if (isAllMode) {
+                const showBase = document.getElementById('cbSrcBase')?.checked !== false;
+                const showMod1 = document.getElementById('cbSrcMod1')?.checked !== false;
+                const showMod2 = document.getElementById('cbSrcMod2')?.checked !== false;
+
+                all = Object.values(getAllCreaturesMerged()).filter(c => {
+                    if (c.__source === 'base' && !showBase) return false;
+                    if (c.__source === 'mod1' && !showMod1) return false;
+                    if (c.__source === 'mod2' && !showMod2) return false;
+                    return true;
+                });
+            } else if (window.TRAME_Bestiaire && TRAME_Bestiaire.CREATURES) {
+                all = Object.values(TRAME_Bestiaire.CREATURES);
+            }
 
             let html = '';
 
@@ -3029,7 +3042,8 @@
                     html += `<div style="font-family:'Cinzel',serif; font-size:0.8rem; font-weight:bold; color:#7c2d12; margin:8px 0 4px 0; border-bottom:1px solid rgba(124,45,18,0.25);">Dangerosité ${d}</div>`;
                     groups[d].forEach(c => {
                         const checked = cbModalSelectedIds.has(c.id) ? 'checked' : '';
-                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.type} ${c.nom} <span style="opacity:0.6; font-size:0.8rem;">(${c.__sourceLabel})</span></label>`;
+                        const srcTag = isAllMode ? ` <span style="opacity:0.6; font-size:0.8rem;">(${c.__sourceLabel})</span>` : '';
+                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.type} ${c.nom}${srcTag}</label>`;
                     });
                 });
             } else {
@@ -3044,7 +3058,8 @@
                     html += `<div style="font-family:'Cinzel',serif; font-size:0.8rem; font-weight:bold; color:#7c2d12; margin:8px 0 4px 0; border-bottom:1px solid rgba(124,45,18,0.25);">${t}</div>`;
                     groups[t].forEach(c => {
                         const checked = cbModalSelectedIds.has(c.id) ? 'checked' : '';
-                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.nom} <span style="opacity:0.6; font-size:0.8rem;">(D: ${c.dangerosite} · ${c.__sourceLabel})</span></label>`;
+                        const srcTag = isAllMode ? ` · ${c.__sourceLabel}` : '';
+                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.nom} <span style="opacity:0.6; font-size:0.8rem;">(D: ${c.dangerosite}${srcTag})</span></label>`;
                     });
                 });
             }
@@ -3073,7 +3088,8 @@
                 regles_communes: document.getElementById('cbFieldRegles').checked
             };
 
-            const lists = getLivret5CustomLists();
+            const scope = currentDoc === 'livret5-all' ? 'all' : 'base';
+            const lists = getLivret5CustomLists(scope);
             let targetId = cbModalEditingId;
 
             if (targetId) {
@@ -3098,9 +3114,10 @@
                 });
             }
 
-            persistLivret5CustomLists(lists);
+            persistLivret5CustomLists(lists, scope);
             closeCustomBestiaryModal();
-            if (currentDoc === 'livret5-all') {
+
+            if (scope === 'all') {
                 currentLivret5AllView = 'custom:' + targetId;
                 loadDocument('livret5-all', true);
             } else {
@@ -3112,13 +3129,14 @@
 
         function deleteCustomBestiaryList(id) {
             if (!confirm('Supprimer cette liste personnalisée ?')) return;
-            const lists = getLivret5CustomLists().filter(l => l.id !== id);
-            persistLivret5CustomLists(lists);
+            const scope = currentDoc === 'livret5-all' ? 'all' : 'base';
+            const lists = getLivret5CustomLists(scope).filter(l => l.id !== id);
+            persistLivret5CustomLists(lists, scope);
 
-            if (currentDoc === 'livret5-all' && currentLivret5AllView === 'custom:' + id) {
+            if (scope === 'all' && currentLivret5AllView === 'custom:' + id) {
                 currentLivret5AllView = 'type';
                 loadDocument('livret5-all', true);
-            } else if (currentDoc === 'livret5' && currentLivret5View === 'custom:' + id) {
+            } else if (scope === 'base' && currentLivret5View === 'custom:' + id) {
                 currentLivret5View = 'type';
                 loadDocument('livret5', true);
             } else {
@@ -3478,7 +3496,7 @@
                 html += `</div>`;
             }
 
-            const customLists = getLivret5CustomLists();
+            const customLists = getLivret5CustomLists('all');
             customLists.forEach(list => {
                 const viewKey = 'custom:' + list.id;
                 const isActive = currentLivret5AllView === viewKey;
