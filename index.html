@@ -39,6 +39,7 @@
     <script src="registre.js"></script>
     <script src="lore/annexe3-personnages.data.v0.10.js"></script>
     <script src="livret5-Bestiaire.data.v0.86.js"></script>
+    <script src="Livret5.1-Technomagie-Mutations.v0.01.js"></script>
     <script src="Livret5.2-Bestiaire-Milieux-Extremes.v0.01.js"></script>
     <script src="lore/annexe1.0-atlas-moteur.v0.10.js"></script>
     <script src="lore/annexe1.1-atlas-vue-ensemble.v0.10.js"></script>
@@ -1092,6 +1093,7 @@
         let openBookGroup = null;
         let currentAnnexe3View = 'region';
         let currentLivret5View = null;
+        let currentLivret51TmView = null;
         let currentLivret51View = null;
 
         const LEGAL_HTML = `
@@ -1138,6 +1140,11 @@
                     const rawText = await response.text();
                     html = rawText.replace('<div id="bestiaire-dynamic-container">', 
                         '<div id="bestiaire-dynamic-container">' + window.TRAME_Bestiaire.renderView('type'));
+                } else if (doc.id === 'livret5-1-mod' && window.TRAME_Bestiaire_TM) {
+                    const response = await fetch(doc.file);
+                    const rawText = await response.text();
+                    html = rawText.replace('<div id="bestiaire-tm-dynamic-container">', 
+                        '<div id="bestiaire-tm-dynamic-container">' + window.TRAME_Bestiaire_TM.renderView('type'));
                 } else if (doc.id === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
                     const response = await fetch(doc.file);
                     const rawText = await response.text();
@@ -1723,6 +1730,8 @@
                         if (modActive && expandedId === mod.id) {
                             if (mod.id === 'livret5' && window.TRAME_Bestiaire) {
                                 modAccordion = `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderLivret5Menu()}</div>`;
+                            } else if (mod.id === 'livret5-1-mod' && window.TRAME_Bestiaire_TM) {
+                                modAccordion = `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderLivret51TmMenu()}</div>`;
                             } else if (mod.id === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
                                 modAccordion = `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderLivret51Menu()}</div>`;
                             } else if (currentIndex && currentIndex.length > 0) {
@@ -2609,6 +2618,18 @@
                         }
                         currentIndex = TRAME_Bestiaire.getIndex(viewToRender);
                     }
+                } else if (docId === 'livret5-1-mod' && window.TRAME_Bestiaire_TM) {
+                    const dynamicCont = tempDiv.querySelector('#bestiaire-tm-dynamic-container');
+                    const viewToRender = currentLivret51TmView || 'type';
+                    if (dynamicCont) {
+                        dynamicCont.innerHTML = TRAME_Bestiaire_TM.renderView(viewToRender);
+                        const parent = dynamicCont.parentNode;
+                        while (dynamicCont.firstChild) {
+                            parent.insertBefore(dynamicCont.firstChild, dynamicCont);
+                        }
+                        parent.removeChild(dynamicCont);
+                    }
+                    currentIndex = TRAME_Bestiaire_TM.getIndex(viewToRender);
                 } else if (docId === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
                     const dynamicCont = tempDiv.querySelector('#bestiaire-archipel-dynamic-container');
                     const viewToRender = currentLivret51View || 'type';
@@ -3044,6 +3065,177 @@
                 if (currentDoc === 'livret5') loadDocument('livret5', true);
             } else {
                 renderDocumentsList();
+            }
+        }
+
+        function renderLivret51TmMenu() {
+            if (!window.TRAME_Bestiaire_TM || !currentIndex) return '';
+
+            const introItems = currentIndex.filter(item => item.id !== 'section-creatures-tm' && (item.level === 1 || (item.level === 2 && !item.id.startsWith('section-tm-') && !item.id.startsWith('danger-'))));
+
+            let html = '';
+            introItems.forEach((item, idx, arr) => {
+                const originalId = item.id;
+                const jsEscapedId = String(item.id).replace(/'/g, "\\'");
+                const safeTitle = String(item.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const nextItem = arr[idx + 1];
+                const hasChildren = item.level && nextItem && nextItem.level > item.level;
+
+                let isVisible = item.level === 1;
+                if (item.level > 1) {
+                    for (let j = idx - 1; j >= 0; j--) {
+                        if (arr[j].level === item.level - 1) {
+                            isVisible = expandedSections.has(arr[j].id);
+                            break;
+                        }
+                        if (arr[j].level < item.level - 1) break;
+                    }
+                }
+
+                const displayStyle = isVisible ? 'flex' : 'none';
+                const isItemExpanded = expandedSections.has(originalId);
+                const paddingLeft = item.level ? (8 + (item.level - 1) * 12) : 8;
+
+                html += `
+                    <div class="index-item ${isItemExpanded ? 'expanded' : ''}"
+                         data-section="${originalId}"
+                         data-level="${item.level || 0}"
+                         style="padding-left:${paddingLeft}px; display:${displayStyle}; cursor: pointer;"
+                         onclick="event.stopPropagation(); toggleIndexItem('${jsEscapedId}', ${hasChildren})">
+                        <span style="flex:1;">${safeTitle}</span>
+                    </div>
+                `;
+            });
+
+            const isCreaturesExpanded = expandedSections.has('section-creatures-tm');
+            html += `
+                <div class="index-item ${isCreaturesExpanded ? 'expanded' : ''}"
+                     data-section="section-creatures-tm"
+                     data-level="1"
+                     style="padding-left:8px; display:flex; cursor: pointer;"
+                     onclick="event.stopPropagation(); toggleIndexItem('section-creatures-tm', true)">
+                    <span style="flex:1;">Créatures</span>
+                </div>
+            `;
+
+            if (isCreaturesExpanded) {
+                const isTypeActive = currentLivret51TmView === 'type';
+                const isDangerActive = currentLivret51TmView === 'dangerosite';
+
+                html += `
+                    <div class="index-item ${isTypeActive ? 'expanded' : ''}"
+                         style="padding-left:20px; font-size:0.85rem; cursor:pointer; font-weight:${isTypeActive ? 'bold' : 'normal'}; color:${isTypeActive ? '#7c2d12' : '#1c1917'}; background:${isTypeActive ? 'rgba(124,45,18,0.1)' : 'transparent'};"
+                         onclick="event.stopPropagation(); setLivret51TmView('type')">
+                        <span>🏷️ Type</span>
+                    </div>
+                `;
+
+                if (isTypeActive) {
+                    const typeItems = currentIndex.filter(item => item.level >= 2 && !introItems.some(g => g.id === item.id));
+                    html += `<div style="margin-left:12px; padding-left:4px; border-left:2px solid rgba(124,45,18,0.25);">`;
+                    typeItems.forEach((item, idx, arr) => {
+                        const originalId = item.id;
+                        const jsEscapedId = String(item.id).replace(/'/g, "\\'");
+                        const safeTitle = String(item.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        const nextItem = arr[idx + 1];
+                        const hasChildren = item.level && nextItem && nextItem.level > item.level;
+
+                        let isVisible = item.level === 2;
+                        if (item.level > 2) {
+                            for (let j = idx - 1; j >= 0; j--) {
+                                if (arr[j].level === item.level - 1) {
+                                    isVisible = expandedSections.has(arr[j].id);
+                                    break;
+                                }
+                                if (arr[j].level < item.level - 1) break;
+                            }
+                        }
+
+                        const displayStyle = isVisible ? 'flex' : 'none';
+                        const isItemExpanded = expandedSections.has(originalId);
+                        const paddingLeft = (item.level - 2) * 12 + 6;
+
+                        html += `
+                            <div class="index-item ${isItemExpanded ? 'expanded' : ''}"
+                                 data-section="${originalId}"
+                                 data-level="${item.level}"
+                                 style="padding-left:${paddingLeft}px; display:${displayStyle}; cursor: pointer;"
+                                 onclick="event.stopPropagation(); toggleIndexItem('${jsEscapedId}', ${hasChildren})">
+                                <span style="flex:1;">${safeTitle}</span>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+
+                html += `
+                    <div class="index-item ${isDangerActive ? 'expanded' : ''}"
+                         style="padding-left:20px; font-size:0.85rem; cursor:pointer; font-weight:${isDangerActive ? 'bold' : 'normal'}; color:${isDangerActive ? '#7c2d12' : '#1c1917'}; background:${isDangerActive ? 'rgba(124,45,18,0.1)' : 'transparent'};"
+                         onclick="event.stopPropagation(); setLivret51TmView('dangerosite')">
+                        <span>⚠️ Dangerosité</span>
+                    </div>
+                `;
+
+                if (isDangerActive) {
+                    const dangerItems = currentIndex.filter(item => item.level >= 2 && !introItems.some(g => g.id === item.id));
+                    html += `<div style="margin-left:12px; padding-left:4px; border-left:2px solid rgba(124,45,18,0.25);">`;
+                    dangerItems.forEach((item, idx, arr) => {
+                        const originalId = item.id;
+                        const jsEscapedId = String(item.id).replace(/'/g, "\\'");
+                        const safeTitle = String(item.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        const nextItem = arr[idx + 1];
+                        const hasChildren = item.level && nextItem && nextItem.level > item.level;
+
+                        let isVisible = item.level === 2;
+                        if (item.level > 2) {
+                            for (let j = idx - 1; j >= 0; j--) {
+                                if (arr[j].level === item.level - 1) {
+                                    isVisible = expandedSections.has(arr[j].id);
+                                    break;
+                                }
+                                if (arr[j].level < item.level - 1) break;
+                            }
+                        }
+
+                        const displayStyle = isVisible ? 'flex' : 'none';
+                        const isItemExpanded = expandedSections.has(originalId);
+                        const paddingLeft = (item.level - 2) * 12 + 6;
+
+                        html += `
+                            <div class="index-item ${isItemExpanded ? 'expanded' : ''}"
+                                 data-section="${originalId}"
+                                 data-level="${item.level}"
+                                 style="padding-left:${paddingLeft}px; display:${displayStyle}; cursor: pointer;"
+                                 onclick="event.stopPropagation(); toggleIndexItem('${jsEscapedId}', ${hasChildren})">
+                                <span style="flex:1;">${safeTitle}</span>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+            }
+
+            return html;
+        }
+
+        async function setLivret51TmView(viewMode, targetId) {
+            if (currentLivret51TmView === viewMode && !targetId) {
+                currentLivret51TmView = null;
+                renderDocumentsList();
+                return;
+            }
+
+            currentLivret51TmView = viewMode;
+            expandedSections.clear();
+            expandedSections.add('section-creatures-tm');
+
+            if (currentDoc === 'livret5-1-mod') {
+                await loadDocument(currentDoc, true);
+                if (targetId) {
+                    setTimeout(() => scrollToElement(targetId), 250);
+                } else {
+                    scrollToElement('section-creatures-tm');
+                }
             }
         }
         
