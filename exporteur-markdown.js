@@ -376,10 +376,6 @@ const TRAME_Exporteur = (function() {
         md += `- **Durabilité :** ${armorData.dur}/${armorData.dur}\n`;
         md += `- **Malus Magie :** ${malusMagieArmure}\n\n`;
 
-        md += `## Talents\n\n`;
-        md += `| Talent | Base | Bonus ou malus | Total sans armure | Armure | Total avec armure |\n`;
-        md += `| --- | --- | --- | --- | --- | --- |\n`;
-
         const hideArmorCols = (armorKey === "Aucune" || armorKey === "Naturelle_Cuir_Ecailles");
 
         md += `## Talents\n\n`;
@@ -432,6 +428,35 @@ const TRAME_Exporteur = (function() {
         return md.trim();
     }
 
+    // 1 ter. Construit la liste complète (documents + modules .1 / .2)
+    function listerTousLesDocuments() {
+        const liste = (typeof documents !== 'undefined') ? documents : (window.documents || []);
+        const resultat = [];
+
+        liste.forEach(doc => {
+            if (doc.isTempModule) return;
+            resultat.push(doc);
+
+            if (doc.hasModules && Array.isArray(doc.modules)) {
+                doc.modules.forEach(mod => {
+                    // Évite de dupliquer le livret de base déjà présent dans `documents`
+                    if (mod.id === doc.id) return;
+                    const matchNum = mod.file.match(/Livret(\d+\.\d+)/i);
+                    const numero = matchNum ? matchNum[1] : mod.id;
+                    resultat.push({
+                        id: mod.id,
+                        file: mod.file,
+                        icon: doc.icon,
+                        title: `Livret ${numero}`,
+                        subtitle: `${doc.subtitle} — ${mod.label}`
+                    });
+                });
+            }
+        });
+
+        return resultat;
+    }
+
     // 2. Récupération du contenu de chaque document du site
     async function recupererContenuDocument(doc) {
         // Cas A : L'Atlas (généré par les scripts en mémoire)
@@ -455,7 +480,7 @@ const TRAME_Exporteur = (function() {
         }
 
         // Cas C bis : Le Bestiaire de l'Archipel (HTML introductif + data JS)
-        if (doc.id === 'livret5-1' && window.TRAME_Bestiaire_Archipel) {
+        if (doc.id === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
             const res = await fetch(doc.file);
             const raw = await res.text();
             return raw.replace(
@@ -495,35 +520,39 @@ const TRAME_Exporteur = (function() {
     // Définition des catégories de documents pour la modale
     function classerDocumentsExport(docsExportables) {
         const idsBase = ['intro', 'livret1', 'livret2', 'livret3', 'livret4', 'livret5'];
-        const idsArchipel = ['livret1-1', 'lore_especes', 'livret3-1', 'livret5-1'];
+        const idsModule1 = ['livret1-1-mod', 'livret2-1-mod', 'livret3-1-mod', 'livret5-1-mod'];
+        const idsModule2 = ['livret1-2', 'livret2-2', 'livret3-2', 'livret5-2-mod'];
         const idsMj = ['lore_mj_style', 'lore_mj_pnj', 'lore_mj1', 'lore_mj2', 'lore_mj3', 'lore_mj4', 'lore_mj5', 'lore_mj6', 'lore_mj7'];
 
         const categories = [
             { id: 'base', label: 'Livrets de base (0 à 5)', items: [], defaultChecked: false },
+            { id: 'mod1', label: 'Module 1 — Technomagie & Mutations', items: [], defaultChecked: false },
+            { id: 'mod2', label: 'Module 2 — Gravité & Milieux Extrêmes', items: [], defaultChecked: false },
             { id: 'mj', label: 'Livrets MJ & IA', items: [], defaultChecked: false },
-            { id: 'lore_base', label: 'Lore de base', items: [], defaultChecked: false },
-            { id: 'archipel', label: 'Extension — Archipel des Continents Brisés', items: [], defaultChecked: false }
+            { id: 'lore_base', label: 'Lore', items: [], defaultChecked: false }
         ];
 
         docsExportables.forEach(doc => {
             if (idsBase.includes(doc.id)) {
                 categories[0].items.push(doc);
-            } else if (doc.group === 'mj' || idsMj.includes(doc.id)) {
+            } else if (idsModule1.includes(doc.id)) {
                 categories[1].items.push(doc);
-            } else if (idsArchipel.includes(doc.id)) {
+            } else if (idsModule2.includes(doc.id)) {
+                categories[2].items.push(doc);
+            } else if (doc.isMj || doc.group === 'mj' || idsMj.includes(doc.id)) {
                 categories[3].items.push(doc);
             } else {
-                categories[2].items.push(doc);
+                categories[4].items.push(doc);
             }
         });
 
-        // Ne retourner que les catégories non vides (ex: si Lore est verrouillé)
+        // Ne retourner que les catégories non vides (ex: si Lore ou MJ est verrouillé)
         return categories.filter(c => c.items.length > 0);
     }
 
     // 4. Modale de sélection
     function ouvrirModale() {
-        const liste = (typeof documents !== 'undefined') ? documents : (window.documents || []);
+        const liste = listerTousLesDocuments();
 
         // Vérification des mots de passe Lore et MJ (en mémoire ou dans sessionStorage)
         const estLoreDeverrouille = (typeof loreUnlocked !== 'undefined' && loreUnlocked) || 
@@ -660,7 +689,7 @@ const TRAME_Exporteur = (function() {
         }
 
         fermerModale();
-        const liste = (typeof documents !== 'undefined') ? documents : (window.documents || []);
+        const liste = listerTousLesDocuments();
         const selectionDocs = liste.filter(d => cochesDocs.includes(d.id));
         const tousProfils = (typeof TRAME_Registre !== 'undefined') ? TRAME_Registre.getAllProfiles() : [];
         const selectionPersos = tousProfils.filter(p => cochesPersos.includes(p.id));
