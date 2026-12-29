@@ -997,6 +997,15 @@
                 </div>
             </div>
 
+            <div style="margin-bottom: 10px;">
+                <div style="font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: bold; margin-bottom: 4px;">Sources à inclure</div>
+                <div style="display: flex; gap: 12px; font-size: 0.95rem; flex-wrap: wrap;">
+                    <label style="cursor:pointer;"><input type="checkbox" id="cbSrcBase" checked onchange="renderCustomBestiaryModalList()"> Base</label>
+                    <label style="cursor:pointer;"><input type="checkbox" id="cbSrcMod1" checked onchange="renderCustomBestiaryModalList()"> Module 1 (Technomagie)</label>
+                    <label style="cursor:pointer;"><input type="checkbox" id="cbSrcMod2" checked onchange="renderCustomBestiaryModalList()"> Module 2 (Milieux Extrêmes)</label>
+                </div>
+            </div>
+
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <span style="font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: bold;">Sélectionner les créatures</span>
                 <div style="display: flex; gap: 6px;">
@@ -1036,7 +1045,8 @@
             { id: 'livret5', file: 'Livret5-Bestiaire.v0.86.html', icon: '🐾', title: 'Livret 5', subtitle: 'Bestiaire', hasModules: true, modules: [
                 { id: 'livret5', label: 'Règles de base', file: 'Livret5-Bestiaire.v0.86.html' },
                 { id: 'livret5-1-mod', label: 'Module 1 : Technomagie & Mutations', file: 'Livret5.1-Technomagie-Mutations.v0.01.html' },
-                { id: 'livret5-2-mod', label: 'Module 2 : Gravité & Milieux Extrêmes', file: 'Livret5.2-Bestiaire-Milieux-Extremes.v0.01.html' }
+                { id: 'livret5-2-mod', label: 'Module 2 : Gravité & Milieux Extrêmes', file: 'Livret5.2-Bestiaire-Milieux-Extremes.v0.01.html' },
+                { id: 'livret5-all', label: 'Toutes les créatures', file: 'Livret5-Bestiaire.v0.86.html' }
             ]},
             
             // --- LORE (7 GRANDES RUBRIQUES) ---
@@ -1095,6 +1105,7 @@
         let currentLivret5View = null;
         let currentLivret51TmView = null;
         let currentLivret51View = null;
+        let currentLivret5AllView = null;
 
         const LEGAL_HTML = `
             <div class="legal-notice">
@@ -1734,6 +1745,8 @@
                                 modAccordion = `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderLivret51TmMenu()}</div>`;
                             } else if (mod.id === 'livret5-2-mod' && window.TRAME_Bestiaire_Archipel) {
                                 modAccordion = `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderLivret51Menu()}</div>`;
+                            } else if (mod.id === 'livret5-all') {
+                                modAccordion = `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderLivret5AllMenu()}</div>`;
                             } else if (currentIndex && currentIndex.length > 0) {
                                 modAccordion = `<div style="margin-top:4px; margin-left:8px; padding-left:8px; border-left:2px solid rgba(124,45,18,0.25);">${renderIndexAccordion()}</div>`;
                             }
@@ -2642,6 +2655,19 @@
                         parent.removeChild(dynamicCont);
                     }
                     currentIndex = TRAME_Bestiaire_Archipel.getIndex(viewToRender);
+                } else if (docId === 'livret5-all') {
+                    const customList = (currentLivret5AllView && currentLivret5AllView.startsWith('custom:'))
+                        ? getLivret5CustomLists().find(l => 'custom:' + l.id === currentLivret5AllView)
+                        : null;
+
+                    if (customList) {
+                        tempDiv.innerHTML = buildAllCreaturesCustomView(customList);
+                        currentIndex = getAllCreaturesCustomIndex(customList);
+                    } else {
+                        const viewToRender = currentLivret5AllView || 'type';
+                        tempDiv.innerHTML = `<h2 id="section-creatures-all">Toutes les créatures</h2>` + buildAllCreaturesView(viewToRender);
+                        currentIndex = getAllCreaturesIndex(viewToRender);
+                    }
                 } else {
                     const indexScript = docElement.getElementById('doc-index');
                     currentIndex = indexScript ? JSON.parse(indexScript.textContent).index : [];
@@ -2958,7 +2984,6 @@
         }
 
         function renderCustomBestiaryModalList() {
-            if (!window.TRAME_Bestiaire) return;
             const container = document.getElementById('cbCreatureList');
             const btnType = document.getElementById('cbSortType');
             const btnDanger = document.getElementById('cbSortDanger');
@@ -2968,38 +2993,52 @@
             btnDanger.style.background = cbModalSort === 'dangerosite' ? '#7c2d12' : 'transparent';
             btnDanger.style.color = cbModalSort === 'dangerosite' ? '#f4ecd8' : '#1c1917';
 
-            const all = Object.values(TRAME_Bestiaire.CREATURES);
+            const showBase = document.getElementById('cbSrcBase')?.checked !== false;
+            const showMod1 = document.getElementById('cbSrcMod1')?.checked !== false;
+            const showMod2 = document.getElementById('cbSrcMod2')?.checked !== false;
+
+            const all = Object.values(getAllCreaturesMerged()).filter(c => {
+                if (c.__source === 'base' && !showBase) return false;
+                if (c.__source === 'mod1' && !showMod1) return false;
+                if (c.__source === 'mod2' && !showMod2) return false;
+                return true;
+            });
+
             let html = '';
 
             if (cbModalSort === 'dangerosite') {
-                TRAME_Bestiaire.DANGER_ORDRE.forEach(d => {
-                    const list = all.filter(c => {
-                        if (d.code === '2+') return c.dangerosite === '2+' || c.dangerosite === '2+ var.';
-                        if (d.code === '1') return c.dangerosite === '1' || c.dangerosite === '1 (1+ barde)';
-                        return c.dangerosite === d.code;
-                    });
-                    if (list.length === 0) return;
-                    list.sort((a, b) => `${a.type} ${a.nom}`.localeCompare(`${b.type} ${b.nom}`, 'fr', { sensitivity: 'base' }));
-                    html += `<div style="font-family:'Cinzel',serif; font-size:0.8rem; font-weight:bold; color:#7c2d12; margin:8px 0 4px 0; border-bottom:1px solid rgba(124,45,18,0.25);">${d.label}</div>`;
-                    list.forEach(c => {
+                const groups = {};
+                all.forEach(c => {
+                    const key = c.dangerosite || 'Autre';
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(c);
+                });
+                Object.keys(groups).sort((a, b) => a.localeCompare(b, 'fr')).forEach(d => {
+                    groups[d].sort((a, b) => `${a.type} ${a.nom}`.localeCompare(`${b.type} ${b.nom}`, 'fr', { sensitivity: 'base' }));
+                    html += `<div style="font-family:'Cinzel',serif; font-size:0.8rem; font-weight:bold; color:#7c2d12; margin:8px 0 4px 0; border-bottom:1px solid rgba(124,45,18,0.25);">Dangerosité ${d}</div>`;
+                    groups[d].forEach(c => {
                         const checked = cbModalSelectedIds.has(c.id) ? 'checked' : '';
-                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.type} ${c.nom}</label>`;
+                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.type} ${c.nom} <span style="opacity:0.6; font-size:0.8rem;">(${c.__sourceLabel})</span></label>`;
                     });
                 });
             } else {
-                TRAME_Bestiaire.TYPES_ORDRE.forEach(t => {
-                    const cles = Array.isArray(t.typeKey) ? t.typeKey : [t.typeKey];
-                    const list = all.filter(c => cles.includes(c.type));
-                    if (list.length === 0) return;
-                    html += `<div style="font-family:'Cinzel',serif; font-size:0.8rem; font-weight:bold; color:#7c2d12; margin:8px 0 4px 0; border-bottom:1px solid rgba(124,45,18,0.25);">${t.label}</div>`;
-                    list.forEach(c => {
+                const groups = {};
+                all.forEach(c => {
+                    const key = c.type_label || c.type || 'Autres';
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(c);
+                });
+                Object.keys(groups).sort((a, b) => a.localeCompare(b, 'fr')).forEach(t => {
+                    groups[t].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+                    html += `<div style="font-family:'Cinzel',serif; font-size:0.8rem; font-weight:bold; color:#7c2d12; margin:8px 0 4px 0; border-bottom:1px solid rgba(124,45,18,0.25);">${t}</div>`;
+                    groups[t].forEach(c => {
                         const checked = cbModalSelectedIds.has(c.id) ? 'checked' : '';
-                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.nom} <span style="opacity:0.65; font-size:0.85rem;">(D: ${c.dangerosite})</span></label>`;
+                        html += `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:2px 0;"><input type="checkbox" ${checked} onchange="toggleCustomBestiaryCreature('${c.id}', this.checked)"> ${c.nom} <span style="opacity:0.6; font-size:0.8rem;">(D: ${c.dangerosite} · ${c.__sourceLabel})</span></label>`;
                     });
                 });
             }
 
-            container.innerHTML = html;
+            container.innerHTML = html || '<p style="opacity:0.7; font-style:italic; text-align:center;">Aucune source sélectionnée.</p>';
         }
 
         function saveCustomBestiaryList() {
@@ -3236,6 +3275,228 @@
                 } else {
                     scrollToElement('section-creatures-tm');
                 }
+            }
+        }
+
+        function getAllCreaturesMerged() {
+            const merged = {};
+            if (window.TRAME_Bestiaire && TRAME_Bestiaire.CREATURES) {
+                Object.entries(TRAME_Bestiaire.CREATURES).forEach(([k, v]) => {
+                    merged[k] = Object.assign({}, v, { __source: 'base', __sourceLabel: 'Base' });
+                });
+            }
+            if (window.TRAME_Bestiaire_TM && TRAME_Bestiaire_TM.CREATURES) {
+                Object.entries(TRAME_Bestiaire_TM.CREATURES).forEach(([k, v]) => {
+                    merged[k] = Object.assign({}, v, { __source: 'mod1', __sourceLabel: 'Mod. 1' });
+                });
+            }
+            if (window.TRAME_Bestiaire_Archipel && TRAME_Bestiaire_Archipel.CREATURES) {
+                Object.entries(TRAME_Bestiaire_Archipel.CREATURES).forEach(([k, v]) => {
+                    merged[k] = Object.assign({}, v, { __source: 'mod2', __sourceLabel: 'Mod. 2' });
+                });
+            }
+            return merged;
+        }
+
+        function renderAllCreatureCard(c, fields) {
+            if (!c) return '';
+            const f = fields || {};
+            let html = `<div class="card-start"></div>\n`;
+            html += `<div class="rule-item">\n`;
+            html += `    <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(0,0,0,0.2); margin-bottom: 1rem; padding-bottom: 0.5rem;">\n`;
+            html += `        <h4 id="${c.id}" style="margin: 0;">${c.nom} <span style="font-size:0.75em; opacity:0.65; font-weight:normal;">(${c.__sourceLabel})</span></h4>\n`;
+            html += `        <div style="display: flex; align-items: center; gap: 8px;">\n`;
+            if (c.echelon) html += `            <span class="tag-echelon">${c.echelon}</span>\n`;
+            html += `            <span class="tag-danger">Dangerosité : ${c.dangerosite}</span>\n`;
+            html += `        </div>\n`;
+            html += `    </div>\n`;
+            html += `</div>\n`;
+
+            if (f.description !== false && c.description) html += `<div class="rule-item"><p><strong>Description:</strong> ${c.description}</p></div>\n`;
+            if (f.allonge !== false && c.allonge) html += `<div class="rule-item"><p><strong>Allonge:</strong> ${c.allonge}</p></div>\n`;
+            if (f.stats !== false && c.stats) html += `<div class="rule-item"><p><strong>• Stats:</strong> ${c.stats}</p></div>\n`;
+            if (f.autre_details !== false && c.autre_details) html += `<div class="rule-item"><p>${c.autre_details}</p></div>\n`;
+            if (f.tactique !== false && c.tactique) html += `<div class="rule-item"><p><strong>• Tactique:</strong> ${c.tactique}</p></div>\n`;
+            if (f.butin !== false && c.butin) html += `<div class="rule-item"><p><strong>• Butin :</strong> ${c.butin}</p></div>\n`;
+            html += `<div class="card-end"></div>\n`;
+            return html;
+        }
+
+        function buildAllCreaturesView(mode) {
+            const all = Object.values(getAllCreaturesMerged());
+            let html = '';
+
+            if (mode === 'dangerosite') {
+                const groups = {};
+                all.forEach(c => {
+                    const key = c.dangerosite || 'Autre';
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(c);
+                });
+                Object.keys(groups).sort((a, b) => a.localeCompare(b, 'fr')).forEach(d => {
+                    const gid = 'all-danger-' + d.replace(/[^\w]/g, '_');
+                    html += `<h3 id="${gid}">Dangerosité ${d}</h3>\n`;
+                    groups[d].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+                    groups[d].forEach(c => { html += renderAllCreatureCard(c); });
+                });
+            } else {
+                const groups = {};
+                all.forEach(c => {
+                    const key = c.type_label || c.type || 'Autres';
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(c);
+                });
+                Object.keys(groups).sort((a, b) => a.localeCompare(b, 'fr')).forEach(t => {
+                    const gid = 'all-type-' + t.replace(/[^\w]/g, '_');
+                    html += `<h3 id="${gid}">${t}</h3>\n`;
+                    groups[t].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+                    groups[t].forEach(c => { html += renderAllCreatureCard(c); });
+                });
+            }
+            return html;
+        }
+
+        function getAllCreaturesIndex(mode) {
+            const all = Object.values(getAllCreaturesMerged());
+            const idx = [{ id: 'section-creatures-all', title: 'Toutes les créatures', level: 1 }];
+
+            if (mode === 'dangerosite') {
+                const groups = {};
+                all.forEach(c => {
+                    const key = c.dangerosite || 'Autre';
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(c);
+                });
+                Object.keys(groups).sort((a, b) => a.localeCompare(b, 'fr')).forEach(d => {
+                    const gid = 'all-danger-' + d.replace(/[^\w]/g, '_');
+                    idx.push({ id: gid, title: `Dangerosité ${d} (${groups[d].length})`, level: 2 });
+                    groups[d].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).forEach(c => {
+                        idx.push({ id: c.id, title: c.nom, level: 3 });
+                    });
+                });
+            } else {
+                const groups = {};
+                all.forEach(c => {
+                    const key = c.type_label || c.type || 'Autres';
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(c);
+                });
+                Object.keys(groups).sort((a, b) => a.localeCompare(b, 'fr')).forEach(t => {
+                    const gid = 'all-type-' + t.replace(/[^\w]/g, '_');
+                    idx.push({ id: gid, title: `${t} (${groups[t].length})`, level: 2 });
+                    groups[t].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).forEach(c => {
+                        idx.push({ id: c.id, title: c.nom, level: 3 });
+                    });
+                });
+            }
+            return idx;
+        }
+
+        function buildAllCreaturesCustomView(list) {
+            const all = getAllCreaturesMerged();
+            const selected = (list.creatureIds || []).map(id => Object.values(all).find(c => c.id === id)).filter(Boolean);
+            let html = `<h2 id="section-creatures-all">${list.name}</h2>\n`;
+            selected.forEach(c => { html += renderAllCreatureCard(c, list.fields); });
+            return html;
+        }
+
+        function getAllCreaturesCustomIndex(list) {
+            const all = getAllCreaturesMerged();
+            const selected = (list.creatureIds || []).map(id => Object.values(all).find(c => c.id === id)).filter(Boolean);
+            const idx = [{ id: 'section-creatures-all', title: list.name, level: 1 }];
+            selected.forEach(c => idx.push({ id: c.id, title: c.nom, level: 2 }));
+            return idx;
+        }
+
+        function renderLivret5AllMenu() {
+            const isTypeActive = currentLivret5AllView === 'type';
+            const isDangerActive = currentLivret5AllView === 'dangerosite';
+            let html = '';
+
+            html += `
+                <div class="index-item ${isTypeActive ? 'expanded' : ''}"
+                     style="padding-left:20px; font-size:0.85rem; cursor:pointer; font-weight:${isTypeActive ? 'bold' : 'normal'}; color:${isTypeActive ? '#7c2d12' : '#1c1917'}; background:${isTypeActive ? 'rgba(124,45,18,0.1)' : 'transparent'};"
+                     onclick="event.stopPropagation(); setLivret5AllView('type')">
+                    <span>🏷️ Type</span>
+                </div>
+            `;
+            if (isTypeActive && currentIndex) {
+                html += `<div style="margin-left:12px; padding-left:4px; border-left:2px solid rgba(124,45,18,0.25);">`;
+                currentIndex.filter(i => i.level >= 2).forEach((item, idx, arr) => {
+                    const nextItem = arr[idx + 1];
+                    const hasChildren = nextItem && nextItem.level > item.level;
+                    let isVisible = item.level === 2;
+                    if (item.level > 2) {
+                        for (let j = idx - 1; j >= 0; j--) {
+                            if (arr[j].level === item.level - 1) { isVisible = expandedSections.has(arr[j].id); break; }
+                        }
+                    }
+                    html += `<div class="index-item ${expandedSections.has(item.id) ? 'expanded' : ''}" style="padding-left:${(item.level - 2) * 12 + 6}px; display:${isVisible ? 'flex' : 'none'}; cursor:pointer;" onclick="event.stopPropagation(); toggleIndexItem('${item.id}', ${hasChildren})"><span style="flex:1;">${item.title}</span></div>`;
+                });
+                html += `</div>`;
+            }
+
+            html += `
+                <div class="index-item ${isDangerActive ? 'expanded' : ''}"
+                     style="padding-left:20px; font-size:0.85rem; cursor:pointer; font-weight:${isDangerActive ? 'bold' : 'normal'}; color:${isDangerActive ? '#7c2d12' : '#1c1917'}; background:${isDangerActive ? 'rgba(124,45,18,0.1)' : 'transparent'};"
+                     onclick="event.stopPropagation(); setLivret5AllView('dangerosite')">
+                    <span>⚠️ Dangerosité</span>
+                </div>
+            `;
+            if (isDangerActive && currentIndex) {
+                html += `<div style="margin-left:12px; padding-left:4px; border-left:2px solid rgba(124,45,18,0.25);">`;
+                currentIndex.filter(i => i.level >= 2).forEach((item, idx, arr) => {
+                    const nextItem = arr[idx + 1];
+                    const hasChildren = nextItem && nextItem.level > item.level;
+                    let isVisible = item.level === 2;
+                    if (item.level > 2) {
+                        for (let j = idx - 1; j >= 0; j--) {
+                            if (arr[j].level === item.level - 1) { isVisible = expandedSections.has(arr[j].id); break; }
+                        }
+                    }
+                    html += `<div class="index-item ${expandedSections.has(item.id) ? 'expanded' : ''}" style="padding-left:${(item.level - 2) * 12 + 6}px; display:${isVisible ? 'flex' : 'none'}; cursor:pointer;" onclick="event.stopPropagation(); toggleIndexItem('${item.id}', ${hasChildren})"><span style="flex:1;">${item.title}</span></div>`;
+                });
+                html += `</div>`;
+            }
+
+            const customLists = getLivret5CustomLists();
+            customLists.forEach(list => {
+                const viewKey = 'custom:' + list.id;
+                const isActive = currentLivret5AllView === viewKey;
+                html += `
+                    <div class="index-item ${isActive ? 'expanded' : ''}"
+                         style="padding-left:20px; padding-right:6px; font-size:0.85rem; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:4px; font-weight:${isActive ? 'bold' : 'normal'}; color:${isActive ? '#7c2d12' : '#1c1917'}; background:${isActive ? 'rgba(124,45,18,0.1)' : 'transparent'};"
+                         onclick="event.stopPropagation(); setLivret5AllView('${viewKey}')">
+                        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1;">📋 ${list.name}</span>
+                        <span style="display:flex; gap:4px; flex-shrink:0;">
+                            <span title="Modifier la liste" onclick="event.stopPropagation(); openCustomBestiaryModal('${list.id}')" style="cursor:pointer; font-size:0.8rem; opacity:0.8;">✏️</span>
+                            <span title="Supprimer la liste" onclick="event.stopPropagation(); deleteCustomBestiaryList('${list.id}')" style="cursor:pointer; font-size:0.8rem; opacity:0.8;">🗑️</span>
+                        </span>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="index-item"
+                     style="padding-left:20px; font-size:0.85rem; cursor:pointer; font-style:italic; color:#7c2d12; border-top:1px dashed rgba(0,0,0,0.15); margin-top:4px; padding-top:6px;"
+                     onclick="event.stopPropagation(); openCustomBestiaryModal(null)">
+                    <span>➕ Nouvelle liste</span>
+                </div>
+            `;
+            return html;
+        }
+
+        async function setLivret5AllView(viewMode) {
+            if (currentLivret5AllView === viewMode) {
+                currentLivret5AllView = null;
+                renderDocumentsList();
+                return;
+            }
+            currentLivret5AllView = viewMode;
+            expandedSections.clear();
+            if (currentDoc === 'livret5-all') {
+                await loadDocument('livret5-all', true);
+                scrollToElement('section-creatures-all');
             }
         }
         
