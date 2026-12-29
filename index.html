@@ -2657,7 +2657,7 @@
                     currentIndex = TRAME_Bestiaire_Archipel.getIndex(viewToRender);
                 } else if (docId === 'livret5-all') {
                     const customList = (currentLivret5AllView && currentLivret5AllView.startsWith('custom:'))
-                        ? getLivret5CustomLists().find(l => 'custom:' + l.id === currentLivret5AllView)
+                        ? getLivret5CustomLists('all').find(l => 'custom:' + l.id === currentLivret5AllView)
                         : null;
 
                     if (customList) {
@@ -2864,7 +2864,7 @@
                 }
 
                 // Listes personnalisées sauvegardées
-                const customLists = getLivret5CustomLists();
+                const customLists = getLivret5CustomLists('all');
                 customLists.forEach(list => {
                     const viewKey = 'custom:' + list.id;
                     const isActive = currentLivret5View === viewKey;
@@ -2927,20 +2927,31 @@
         }
 
         const LIVRET5_CUSTOM_STORAGE_KEY = 'trame_livret5_custom_lists';
+        const LIVRET5_ALL_CUSTOM_STORAGE_KEY = 'trame_livret5_all_custom_lists';
         let cbModalEditingId = null;
         let cbModalSort = 'type';
         let cbModalSelectedIds = new Set();
 
-        function getLivret5CustomLists() {
+        function getCustomStorageKey() {
+            return currentDoc === 'livret5-all' ? LIVRET5_ALL_CUSTOM_STORAGE_KEY : LIVRET5_CUSTOM_STORAGE_KEY;
+        }
+
+        function getLivret5CustomLists(scope) {
+            const key = scope === 'all' ? LIVRET5_ALL_CUSTOM_STORAGE_KEY
+                      : scope === 'base' ? LIVRET5_CUSTOM_STORAGE_KEY
+                      : getCustomStorageKey();
             try {
-                return JSON.parse(localStorage.getItem(LIVRET5_CUSTOM_STORAGE_KEY)) || [];
+                return JSON.parse(localStorage.getItem(key)) || [];
             } catch {
                 return [];
             }
         }
 
-        function persistLivret5CustomLists(lists) {
-            localStorage.setItem(LIVRET5_CUSTOM_STORAGE_KEY, JSON.stringify(lists));
+        function persistLivret5CustomLists(lists, scope) {
+            const key = scope === 'all' ? LIVRET5_ALL_CUSTOM_STORAGE_KEY
+                      : scope === 'base' ? LIVRET5_CUSTOM_STORAGE_KEY
+                      : getCustomStorageKey();
+            localStorage.setItem(key, JSON.stringify(lists));
         }
 
         function openCustomBestiaryModal(editId) {
@@ -3089,9 +3100,14 @@
 
             persistLivret5CustomLists(lists);
             closeCustomBestiaryModal();
-            currentLivret5View = 'custom:' + targetId;
-            expandedSections.add('section-creatures');
-            loadDocument('livret5', true);
+            if (currentDoc === 'livret5-all') {
+                currentLivret5AllView = 'custom:' + targetId;
+                loadDocument('livret5-all', true);
+            } else {
+                currentLivret5View = 'custom:' + targetId;
+                expandedSections.add('section-creatures');
+                loadDocument('livret5', true);
+            }
         }
 
         function deleteCustomBestiaryList(id) {
@@ -3099,9 +3115,12 @@
             const lists = getLivret5CustomLists().filter(l => l.id !== id);
             persistLivret5CustomLists(lists);
 
-            if (currentLivret5View === 'custom:' + id) {
+            if (currentDoc === 'livret5-all' && currentLivret5AllView === 'custom:' + id) {
+                currentLivret5AllView = 'type';
+                loadDocument('livret5-all', true);
+            } else if (currentDoc === 'livret5' && currentLivret5View === 'custom:' + id) {
                 currentLivret5View = 'type';
-                if (currentDoc === 'livret5') loadDocument('livret5', true);
+                loadDocument('livret5', true);
             } else {
                 renderDocumentsList();
             }
